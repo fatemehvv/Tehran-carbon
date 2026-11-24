@@ -150,6 +150,10 @@ METRIC = {"spearman": "Spearman", "pr_auc": "PR-AUC"}
 def verdict(v) -> str:
     return "--" if not isinstance(v, str) else v.replace("superior beyond margin", "superior$^\\dagger$")
 LABEL = {"q=0.8": "top 20\\,\\%", "q=0.95": "top 5\\,\\%", "5x5 cells": "superpixels"}
+# study years as printed: the result tables key them by their Solar Hijri number, the article uses Gregorian years
+YEAR = {1402: "2023--24", 1403: "2024--25", 1404: "2025--26"}
+# printed IDs of the two held-out-year comparisons (their result files keep the Solar Hijri name)
+SHOWN_ID = {"PR_c1404_r30": "PR_held_r30", "PR_c1404_r38": "PR_held_r38"}
 
 
 def table_s1() -> tuple[str, str, str]:
@@ -164,11 +168,11 @@ def table_s1() -> tuple[str, str, str]:
             heads[id(part)] = (len(part), f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\textbf{{{fam}. {title}}}}}\\\\[2pt]")
         for h in hyps:
             t = pd.read_csv(folder / f"paper_{h}.csv", encoding="utf-8-sig")
-            hid = h.replace("_", "\\_")
+            hid = SHOWN_ID.get(h, h).replace("_", "\\_")
             key.append(f"{hid} & {fam} & {PURPOSE[h]} \\\\")
             for _, r in t.iterrows():
                 cand, ref = name(r.candidate_run, reg, "candidate", h), name(r.reference_run, reg, "reference", h)
-                y, m = int(r.year), METRIC[r.metric]
+                y, m = YEAR[int(r.year)], METRIC[r.metric]
                 if r.part == "primary":
                     hp = holm[(holm.hypothesis == h) & (holm.year == r.year) & (holm.metric == r.metric)]
                     ph = float(hp.p_holm.iloc[0]) if len(hp) else float("nan")
@@ -260,7 +264,7 @@ HEAD = r"""%% Online Resource 1 of the Earth Science Informatics version. Writte
 \title[Online Resource 1]{Online Resource 1\\[4pt]\normalsize Reach, more than the graph, explains the skill of distance-based graph neural networks in mapping Tehran's NO₂ hotspots from TROPOMI}
 %% affiliation and corresponding author left out for now, as in the article
 \author{\fnm{Vahid} \sur{Khatibi}}
-\author{\fnm{Fatemeh} \sur{Vafaeian}}
+\author{\fnm{Fatemeh} \sur{Vafaiean}}
 \abstract{Supplementary material to the article in \emph{Earth Science Informatics}. Section S1 records the literature search behind the research gap stated in the Introduction. Table S3 lists every model comparison with its intervals, $p$-values, Holm family and verdict. Table S4 describes the years and processing of every predictor layer, Table S5 the settings of every model and Table S6 the runs of RQ1. References are those of the article.}
 \keywords{Literature search, Model comparisons, Predictor layers, Model settings}
 \maketitle
@@ -330,7 +334,7 @@ S1_TABLE = r"""
 
 Each comparison is candidate minus reference, computed from out-of-fold predictions for the same cells and months, as in Section 3.5 of the article. Neural candidates are five-seed ensembles; SLX references were run once. $\Delta$: difference of the metric averaged over months. CI: delete-one-block jackknife intervals ($K = 12$ blocks, $t$ with 11 degrees of freedom). Verdict: Eq.~(6) of the article with margin $\delta = 0.02$ (descriptive for PR-AUC); superior$^\dagger$, superior with the whole 95\,\% interval beyond the margin. $p$: one-sided block sign-flip randomisation test over all 4,096 assignments, pooled over cells; $p_{\mathrm{blk}}$: the same test on the cell-weighted mean of per-block differences; $p_{\mathrm{Holm}}$: Holm-adjusted $p$ within the family. Boot.: block-bootstrap interval, the inference of the initial design, reported for comparison. Families F1--F3 use the station layer rebuilt in every fold; F4 uses the predictions and pre-processing of the initial design.
 
-The verdicts in Tables S3a and S3b are taken from the unadjusted jackknife intervals; Holm's adjustment applies only to the one-sided randomisation tests ($p_{\mathrm{Holm}}$), so equivalence and non-inferiority verdicts are nominal. Tables S3b and S3c are descriptive and carry no tests. The reference of each comparison is the best of its candidate references by the comparison's metric, averaged over the years of the comparison and chosen after the results: by PR-AUC in F1 and F4, by Spearman in F2 and F3. For PR\_c1404\_r30 and PR\_c1404\_r38 this choice is made on the held-out year 1404 itself and favours the SLX reference.
+The verdicts in Tables S3a and S3b are taken from the unadjusted jackknife intervals; Holm's adjustment applies only to the one-sided randomisation tests ($p_{\mathrm{Holm}}$), so equivalence and non-inferiority verdicts are nominal. Tables S3b and S3c are descriptive and carry no tests. The reference of each comparison is the best of its candidate references by the comparison's metric, averaged over the years of the comparison and chosen after the results: by PR-AUC in F1 and F4, by Spearman in F2 and F3. For PR\_held\_r30 and PR\_held\_r38 this choice is made on the held-out year 2025--26 itself and favours the SLX reference.
 
 Model labels: GNN $L$L, multi-scale GraphSAGE with $L$ layers; No-graph, the same network fed box means; SLX-OLS, SLX-GBM, SLX-RF, spatial-lag-of-X models with ordinary least squares, gradient boosting or random forests; distances are reach. T, E and S: traffic, energy and station inputs. ``(init.)'': reference run with the initial station pre-processing. F3 models use driver inputs only.
 
@@ -350,7 +354,7 @@ ID & Family & Comparison \\
 \newgeometry{left=1.4cm,right=1.4cm,top=1.8cm,bottom=1.8cm}
 \begin{landscape}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.3pt}% S3a: 13 columns, the widest table
 \tabno{S3a}
 \begin{longtable}{@{}lllclrllllllll@{}}
 \caption{Primary comparisons}\label{tab:s1a}\\
@@ -367,6 +371,7 @@ ID & Candidate & Reference & Year & Metric & $\Delta$ & 95\,\% CI & 90\,\% CI & 
 %PRIM%
 \end{longtable}
 
+\setlength{\tabcolsep}{3pt}
 \tabno{S3b}
 \begin{longtable}{@{}lllcllrlll@{}}
 \caption{Other hotspot definitions (top 20\,\% and top 5\,\% of cells) and 5 × 5-cell superpixels}\label{tab:s1b}\\
@@ -406,7 +411,7 @@ S2_TABLE = r"""
 \clearpage
 \section*{S3 Predictor layers (Table S4)}
 
-All layers are on the 1/120° grid of the article (72 × 126 cells). The development years are 1402 and 1403. No inventory exists yet for 1404, so the held-out year uses the 1403 inventory and traffic layers, with its own station, weather and night-light data. The traffic and energy layers are estimates, not measurements. Every spatially varying layer also enters the SLX models and the no-graph network as box means (Section 3.1 of the article).
+All layers are on the 1/120° grid of the article (72 × 126 cells). The development years are 2023--24 and 2024--25. No inventory exists yet for 2025--26, so the held-out year uses the 2024--25 inventory and traffic layers, with its own station, weather and night-light data. The traffic and energy layers are estimates, not measurements. Every spatially varying layer also enters the SLX models and the no-graph network as box means (Section 3.1 of the article).
 
 \tabno{S4}
 {\footnotesize
@@ -431,9 +436,9 @@ Energy & Residential and commercial CO₂ & Monthly & Same inventory; monthly sh
  & Heating degree-days (base 18 °C) & Monthly & City-wide monthly value, the same in every cell \\
 Pollution & CO from the municipal monitoring network & Monthly & Daily means at 28 stations averaged to months (station-months with fewer than 15 valid days dropped), then interpolated by inverse distance (power 2, minimum distance 0.1 km); rebuilt in every fold without the stations within 2 km of the test block \\
 Context & Population, total and non-residential building volume & Static & GHSL 2020 at 100 m, summed to 1-km cells; the same for every year; $\log(1+x)$ \\
- & Night lights & Annual & Mean VIIRS monthly radiance (\texttt{avg\_rad}) from March to February of the Gregorian year that overlaps the Solar Hijri year most; negative values set to 0; $\log(1+x)$ \\
+ & Night lights & Annual & Mean VIIRS monthly radiance (\texttt{avg\_rad}) from March to February (March 2023 to February 2024 for 2023--24); negative values set to 0; $\log(1+x)$ \\
  & Industrial land share & Static & Share of each cell covered by OpenStreetMap industrial and power land use, areas in UTM zone 39N \\
- & Temperature and wind speed & Monthly & ERA5-Land daily means over the city averaged to months, the same in every cell; temperature with a constant bias correction. The 1404 values come from a later ERA5-Land export over a different area, mapped onto the earlier one by a linear fit on the overlapping days (correlation 0.999 for temperature and 0.85 for wind) \\
+ & Temperature and wind speed & Monthly & ERA5-Land daily means over the city averaged to months, the same in every cell; temperature with a constant bias correction. The 2025--26 values come from a later ERA5-Land export over a different area, mapped onto the earlier one by a linear fit on the overlapping days (correlation 0.999 for temperature and 0.85 for wind) \\
 \end{longtable}}
 \noindent{\scriptsize IPCC, Intergovernmental Panel on Climate Change; GHSL, Global Human Settlement Layer; VIIRS, Visible Infrared Imaging Radiometer Suite; ERA5-Land, land component of the fifth-generation reanalysis of the European Centre for Medium-Range Weather Forecasts\par}
 
@@ -469,20 +474,20 @@ Hardware & Networks on one NVIDIA RTX 4080 GPU; SLX models, the physical operato
 
 \section*{S5 Runs of RQ1 (Table S6)}
 
-The registration of RQ1 fixed the rule for the reference (the single input group with the highest mean PR-AUC over 1402 and 1403), not the group; under this rule the reference was energy. On the held-out year the registered design compares four-layer GNNs, with energy as the pre-specified single source. Every network also receives the context group. The pair energy + stations scored highest in cross-validation but was not part of a registered comparison and was not tested.
+The registration of RQ1 fixed the rule for the reference (the single input group with the highest mean PR-AUC over 2023--24 and 2024--25), not the group; under this rule the reference was energy. On the held-out year the registered design compares four-layer GNNs, with energy as the pre-specified single source. Every network also receives the context group. The pair energy + stations scored highest in cross-validation but was not part of a registered comparison and was not tested.
 
 \tabno{S6}
 \begin{table}[h]
-\caption{Five-seed ensembles of the RQ1 networks. Cross-validation (1402 / 1403): gated no-graph networks with box means up to 7.6 km. Held-out year 1404: gated four-layer GNNs (30.3 km). The traffic and energy layers are estimates}\label{tab:s4}
+\caption{Five-seed ensembles of the RQ1 networks. Cross-validation (2023--24 / 2024--25): gated no-graph networks with box means up to 7.6 km. Held-out year 2025--26: gated four-layer GNNs (30.3 km). The traffic and energy layers are estimates}\label{tab:s4}
 \footnotesize
 \begin{tabular}{@{}L{5.2cm}ll@{}}
 \toprule
 Input groups besides context & PR-AUC & Spearman \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Cross-validation, 1402 / 1403}} \\
+\multicolumn{3}{@{}l}{\textit{Cross-validation, 2023--24 / 2024--25}} \\
 %S4CV%
 \midrule
-\multicolumn{3}{@{}l}{\textit{Held-out year 1404}} \\
+\multicolumn{3}{@{}l}{\textit{Held-out year 2025--26}} \\
 %S4HELD%
 \botrule
 \end{tabular}

@@ -43,6 +43,19 @@ COMPARISONS = [("shorter", "paper_PA_H2.csv", 1402, "CV 1402"),
                ("matched", "paper_PA_H2_reach.csv", 1403, "CV 1403"),
                ("matched", "paper_PA_H2c_all.csv", 1404, "Held-out 1404")]
 GROUP = {"shorter": "Pre-specified reference (SLX, 12.6 km)", "matched": "Reference with extended reach"}
+# how a study year is printed: empty = its Solar Hijri number (1402); a caller may set e.g. {1402: "2023–24", ...}
+YEAR_LABEL: dict[int, str] = {}
+
+
+def year_label(y) -> str:
+    return YEAR_LABEL.get(int(y), str(int(y)))
+
+
+def with_years(text: str) -> str:
+    """text with every Solar Hijri study year replaced by its YEAR_LABEL."""
+    for y, lab in YEAR_LABEL.items():
+        text = text.replace(str(y), lab)
+    return text
 
 
 def style():
@@ -112,7 +125,7 @@ def reach_figure(table: pd.DataFrame, zc: float, stem: Path, metrics=("spearman"
                         mec="white", mew=1, label=lab, zorder=4)
             if np.isfinite(zc):
                 ax.axvline(zc, color=INK2, ls=(0, (4, 3)), lw=0.9, zorder=1)
-            ax.set_title(f"{LETTERS[i * len(years) + j]}   {y} · {METRIC.get(m, m)}")
+            ax.set_title(f"{LETTERS[i * len(years) + j]}   {year_label(y)} · {METRIC.get(m, m)}")
             ax.set_xlim(-2.5, 41)
             if i == len(metrics) - 1:
                 ax.set_xlabel("reach (km)")
@@ -182,7 +195,7 @@ class PaperFigures:
         looks = [dict(color=INK2, ls="-", marker="o"), dict(color=MUTED, ls=(0, (4, 2)), marker="s")]
         for k, (_, r) in enumerate(t.iterrows()):
             ax.plot(mid, r[cols].to_numpy(float), ms=3.8, mec="white", mew=0.6, zorder=3,
-                    label=f"{int(r['year'])}  (effective n = {r['n_eff_correlogram']:.1f})", **looks[k % len(looks)])
+                    label=f"{year_label(r['year'])}  (effective n = {r['n_eff_correlogram']:.1f})", **looks[k % len(looks)])
         ax.axvline(zc, color=INK2, ls=(0, (4, 3)), lw=0.9, zorder=2)
         # the curve is positive left of the crossing and negative right of it: text goes bottom left, legend top right
         ax.annotate(f"zero crossing\n{zc:.1f} km", xy=(zc, 0), xytext=(zc - 2.5, -0.35), fontsize=7.5, color=INK2,
@@ -231,7 +244,7 @@ class PaperFigures:
             axes[0].text(0.01, y, GROUP[g], transform=axes[0].get_yaxis_transform(), ha="left", va="center",
                          fontsize=7.5, fontweight="bold", color=INK2, zorder=5,
                          bbox=dict(facecolor="white", edgecolor="none", pad=1.5))   # over the band and zero line
-        labels = {ypos[(g, y)]: lab for g, _, y, lab in COMPARISONS}
+        labels = {ypos[(g, y)]: with_years(lab) for g, _, y, lab in COMPARISONS}
         axes[0].set_yticks(list(labels), list(labels.values()))
         axes[0].set_ylim(8.2, -0.7)
         h = [Line2D([], [], ls="none", marker="o", ms=6, color=SERIES[0], mec="white", label="difference"),
@@ -267,7 +280,7 @@ class PaperFigures:
             ax.set_title(f"{LETTERS[k]}   {METRIC[m]}")
             ax.set_xlabel(METRIC[m])
             ax.grid(axis="y", visible=False)
-        axes[0].set_yticks(range(len(years)), ["CV 1402", "CV 1403", "Held-out 1404"])
+        axes[0].set_yticks(range(len(years)), [with_years(t) for t in ["CV 1402", "CV 1403", "Held-out 1404"]])
         axes[0].set_ylim(len(years) - 0.45, -0.55)
         for ax in axes:                                          # faint separators between the years
             for b in range(1, len(years)):
@@ -275,7 +288,7 @@ class PaperFigures:
         h = [Line2D([], [], color=SERIES[0], lw=7, alpha=0.3, label="GNN, five single seeds (range)"),
              Line2D([], [], ls="none", marker="|", ms=11, mew=1.6, color=SERIES[0], label="GNN, mean of single seeds"),
              Line2D([], [], ls="none", marker="o", ms=6.5, color=SERIES[0], mec="white", label="GNN, 5-seed ensemble"),
-             Line2D([], [], ls="none", marker="D", ms=5.5, color=INK, mec="white", label="SLX, extended reach (1404: 22.7 km)"),
+             Line2D([], [], ls="none", marker="D", ms=5.5, color=INK, mec="white", label=with_years("SLX, extended reach (1404: 22.7 km)")),
              Line2D([], [], ls="none", marker="D", ms=5.5, mfc="white", mec=MUTED, mew=1.2, label="SLX, 12.6 km (pre-specified)")]
         fig.legend(handles=h, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
         fig.tight_layout(rect=(0, 0.16, 1, 1), w_pad=1.5)

@@ -167,7 +167,7 @@ def build() -> Path:
     # evaluation
     EY = H - 70
     c.rect(26, EY, W - 52, 56, fill="#ffffff", stroke="#cfd8e3", sw=1.2, r=8)
-    c.text(40, EY + 23, "Same evaluation for all: 12 blocks of 22 km, 2-km buffer · held-out year 1404 · five seeds",
+    c.text(40, EY + 23, "Same evaluation for all: 12 blocks of 22 km, 2-km buffer · held-out year 2025–26 · five seeds",
            size=S1)
     c.text(40, EY + 46, "Spearman (primary), PR-AUC · sign-flip test, jackknife, ±0.02 equivalence, Holm",
            size=S1, fill=INK2)

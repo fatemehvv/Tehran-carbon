@@ -76,6 +76,24 @@ def ltr_parentheses(text: str) -> str:
     return "\n".join(out)
 
 
+YEAR = re.compile(r"(?<![\d–])(20\d\d–\d\d)(?![\d–])")      # study years such as 2023–24
+
+
+def ltr_years(text: str) -> str:
+    """Wrap study years (2023–24) in an LTR span: inside a Persian line the bidi algorithm would show them as 24–2023.
+    Math and image lines are left alone."""
+    out = []
+    for line in text.splitlines():
+        if line.startswith("$$") or line.startswith("!["):
+            out.append(line)
+            continue
+        parts = line.split("$")
+        for i in range(0, len(parts), 2):
+            parts[i] = YEAR.sub(r'<span dir="ltr">\1</span>', parts[i])
+        out.append("$".join(parts))
+    return "\n".join(out)
+
+
 def bib_entries(path: Path) -> list[dict]:
     text = path.read_text(encoding="utf-8")
     entries = []
@@ -145,7 +163,7 @@ def main() -> None:
             else:
                 shutil.copy(png, tmp / "figures" / f"Fig{n}.png")
         (tmp / "style.css").write_text(CSS, encoding="utf-8")
-        md = ltr_parentheses(SRC.read_text(encoding="utf-8")) + references_md()
+        md = ltr_years(ltr_parentheses(SRC.read_text(encoding="utf-8"))) + references_md()
         (tmp / "paper.md").write_text(md, encoding="utf-8")
         subprocess.run(["pandoc", "paper.md", "-f", "markdown+raw_html+fenced_divs+pipe_tables", "-t", "html5", "-s",
                         "--mathml", "--css", "style.css", "-o", "paper.html"], cwd=tmp, check=True)
