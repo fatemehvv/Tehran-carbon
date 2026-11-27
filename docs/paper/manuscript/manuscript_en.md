@@ -1,6 +1,6 @@
 # Reach, not the graph, explains the skill of distance-based graph neural networks in mapping Tehran's NO₂ hotspots from TROPOMI
 
-**Fatemeh Vafaeian¹, Vahid Khatibi¹**\*
+**Fatemeh Vafaiean¹, Vahid Khatibi¹**\*
 
 ¹ [Affiliation to be completed]  
 \* Corresponding author: [e-mail to be completed]
@@ -359,7 +359,7 @@ the target field; it indicates, but does not equal, the information available to
 
 ### 3.6 Pre-registration and transparency
 
-This paper re-examines the model comparison of a master's thesis, the "original study" (Vafaeian, 2026), whose
+This paper re-examines the model comparison of a master's thesis, the "original study" (Vafaiean, 2026), whose
 models, windows, folds and hyper-parameters are reused unless stated. Its decision rules, including a held-out-year
 test on 1404, were written before any model was evaluated. The checks of this paper (reach-matched SLX models, the
 leakage control, the physical operator and the inference rules) were registered before the corresponding runs, and the
@@ -687,7 +687,7 @@ baselines and skill-against-reach curves as standard practice for graph models i
 
 *[Draft: to be confirmed by both authors.]*
 
-- **Fatemeh Vafaeian:** Conceptualization, Methodology, Software, Data curation, Formal analysis, Investigation,
+- **Fatemeh Vafaiean:** Conceptualization, Methodology, Software, Data curation, Formal analysis, Investigation,
   Visualization, Writing – original draft.
 - **Vahid Khatibi:** Conceptualization, Methodology, Supervision, Validation, Writing – review & editing.
 
@@ -720,7 +720,7 @@ appeared to influence the work reported in this paper.
 ## References
 
 All DOIs were checked against Crossref (arXiv DOIs against arXiv) on 12 November 2026. Six entries have no DOI:
-four conference papers (NeurIPS, ICLR, MLSys), Holm (1979) and the thesis (Vafaeian, 2026).
+four conference papers (NeurIPS, ICLR, MLSys), Holm (1979) and the thesis (Vafaiean, 2026).
 
 - Abémgnigni Njifon, M., & Schuhmacher, D. (2024). Graph convolutional networks for spatial interpolation of correlated data. *Spatial Statistics*, 60, 100822. https://doi.org/10.1016/j.spasta.2024.100822
 - Ahn, D., Goldberg, D., Liu, F., Anderson, D., Coombes, T., Loughner, C., et al. (2025). Satellite-based analysis of CO₂ emissions from global cities: regional, economic, and demographic attributes. *AGU Advances*, 6, e2025AV001747. https://doi.org/10.1029/2025AV001747
@@ -779,7 +779,7 @@ four conference papers (NeurIPS, ICLR, MLSys), Holm (1979) and the thesis (Vafae
 - Shao, W., Tu, Y., Yue, T., Zhao, N., Zhou, H., Zhang, L., et al. (2026). Mapping Chinese urban carbon emissions with a graph-based multi-branch deep learning framework. *GIScience & Remote Sensing*, 63, 2631837. https://doi.org/10.1080/15481603.2026.2631837
 - Shchur, O., Mumme, M., Bojchevski, A., & Günnemann, S. (2018). Pitfalls of graph neural network evaluation. *Relational Representation Learning Workshop, NeurIPS 2018*. arXiv:1811.05868. https://doi.org/10.48550/arXiv.1811.05868
 - Teng, M., Liang, M., Wang, S., & Ding, Y. (2026). Seamless hourly PM2.5 mapping across China with a graph spatiotemporal deep neural network. *Environmental Modelling & Software*, 198, 106915. https://doi.org/10.1016/j.envsoft.2026.106915
-- Vafaeian, F. (2026). [Thesis title to be completed]. MSc thesis, [university to be completed]. Supervisor: V. Khatibi.
+- Vafaiean, F. (2026). [Thesis title to be completed]. MSc thesis, [university to be completed]. Supervisor: V. Khatibi.
 - Valavi, R., Elith, J., Lahoz-Monfort, J. J., & Guillera-Arroita, G. (2019). blockCV: an R package for generating spatially or environmentally separated folds for k-fold cross-validation of species distribution models. *Methods in Ecology and Evolution*, 10, 225–232. https://doi.org/10.1111/2041-210X.13107
 - Wadoux, A. M. J.-C., Heuvelink, G. B. M., de Bruin, S., & Brus, D. J. (2021). Spatial cross-validation is not the right way to evaluate map accuracy. *Ecological Modelling*, 457, 109692. https://doi.org/10.1016/j.ecolmodel.2021.109692
 - Wang, S., Li, Y., Zhang, J., Meng, Q., Meng, L., & Gao, F. (2020). PM2.5-GNN: a domain knowledge enhanced graph neural network for PM2.5 forecasting. *Proceedings of the 28th International Conference on Advances in Geographic Information Systems (SIGSPATIAL)*, 163–166. https://doi.org/10.1145/3397536.3422208

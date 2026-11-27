@@ -24,7 +24,7 @@
 \title[Online Resource 1]{Online Resource 1\\[4pt]\normalsize Reach, more than the graph, explains the skill of distance-based graph neural networks in mapping Tehran's NO₂ hotspots from TROPOMI}
 %% affiliation and corresponding author left out for now, as in the article
 \author{\fnm{Vahid} \sur{Khatibi}}
-\author{\fnm{Fatemeh} \sur{Vafaeian}}
+\author{\fnm{Fatemeh} \sur{Vafaiean}}
 \abstract{Supplementary material to the article in \emph{Earth Science Informatics}. Section S1 records the literature search behind the research gap stated in the Introduction. Table S3 lists every model comparison with its intervals, $p$-values, Holm family and verdict. Table S4 describes the years and processing of every predictor layer, Table S5 the settings of every model and Table S6 the runs of RQ1. References are those of the article.}
 \keywords{Literature search, Model comparisons, Predictor layers, Model settings}
 \maketitle
@@ -90,7 +90,7 @@ Freitas et al. (2026) & Receptive field of a GNN for turbulent transport, from t
 
 Each comparison is candidate minus reference, computed from out-of-fold predictions for the same cells and months, as in Section 3.5 of the article. Neural candidates are five-seed ensembles; SLX references were run once. $\Delta$: difference of the metric averaged over months. CI: delete-one-block jackknife intervals ($K = 12$ blocks, $t$ with 11 degrees of freedom). Verdict: Eq.~(6) of the article with margin $\delta = 0.02$ (descriptive for PR-AUC); superior$^\dagger$, superior with the whole 95\,\% interval beyond the margin. $p$: one-sided block sign-flip randomisation test over all 4,096 assignments, pooled over cells; $p_{\mathrm{blk}}$: the same test on the cell-weighted mean of per-block differences; $p_{\mathrm{Holm}}$: Holm-adjusted $p$ within the family. Boot.: block-bootstrap interval, the inference of the initial design, reported for comparison. Families F1--F3 use the station layer rebuilt in every fold; F4 uses the predictions and pre-processing of the initial design.
 
-The verdicts in Tables S3a and S3b are taken from the unadjusted jackknife intervals; Holm's adjustment applies only to the one-sided randomisation tests ($p_{\mathrm{Holm}}$), so equivalence and non-inferiority verdicts are nominal. Tables S3b and S3c are descriptive and carry no tests. The reference of each comparison is the best of its candidate references by the comparison's metric, averaged over the years of the comparison and chosen after the results: by PR-AUC in F1 and F4, by Spearman in F2 and F3. For PR\_c1404\_r30 and PR\_c1404\_r38 this choice is made on the held-out year 1404 itself and favours the SLX reference.
+The verdicts in Tables S3a and S3b are taken from the unadjusted jackknife intervals; Holm's adjustment applies only to the one-sided randomisation tests ($p_{\mathrm{Holm}}$), so equivalence and non-inferiority verdicts are nominal. Tables S3b and S3c are descriptive and carry no tests. The reference of each comparison is the best of its candidate references by the comparison's metric, averaged over the years of the comparison and chosen after the results: by PR-AUC in F1 and F4, by Spearman in F2 and F3. For PR\_held\_r30 and PR\_held\_r38 this choice is made on the held-out year 2025--26 itself and favours the SLX reference.
 
 Model labels: GNN $L$L, multi-scale GraphSAGE with $L$ layers; No-graph, the same network fed box means; SLX-OLS, SLX-GBM, SLX-RF, spatial-lag-of-X models with ordinary least squares, gradient boosting or random forests; distances are reach. T, E and S: traffic, energy and station inputs. ``(init.)'': reference run with the initial station pre-processing. F3 models use driver inputs only.
 
@@ -116,8 +116,8 @@ PR\_depth\_L4 & F2 & GNN with four layers against SLX at the same reach \\
 PR\_depth\_L5 & F2 & GNN with five layers against SLX at the same reach \\
 PR\_graph\_r23 & F2 & GNN against the same network fed box means, 22.7 km \\
 PR\_graph\_r38 & F2 & GNN against the same network fed box means, 37.8 km \\
-PR\_c1404\_r30 & F2 & Held-out year: GNN against SLX at 30.3 km \\
-PR\_c1404\_r38 & F2 & Held-out year: GNN against SLX at 37.8 km \\
+PR\_held\_r30 & F2 & Held-out year: GNN against SLX at 30.3 km \\
+PR\_held\_r38 & F2 & Held-out year: GNN against SLX at 37.8 km \\
 PR\_buffer02 & F3 & GNN against SLX at 22.7 km, driver inputs, 2-km buffer \\
 PR\_buffer10 & F3 & GNN against SLX at 22.7 km, driver inputs, 10-km buffer \\
 PR\_buffer20 & F3 & GNN against SLX at 22.7 km, driver inputs, 20-km buffer \\
@@ -134,7 +134,7 @@ P2c\_reach & F4 & Held-out year of the initial design: GNN against the best SLX 
 \newgeometry{left=1.4cm,right=1.4cm,top=1.8cm,bottom=1.8cm}
 \begin{landscape}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.3pt}% S3a: 13 columns, the widest table
 \tabno{S3a}
 \begin{longtable}{@{}lllclrllllllll@{}}
 \caption{Primary comparisons}\label{tab:s1a}\\
@@ -149,95 +149,96 @@ ID & Candidate & Reference & Year & Metric & $\Delta$ & 95\,\% CI & 90\,\% CI & 
 \bottomrule
 \endfoot
 \multicolumn{13}{@{}l}{\textbf{F1. Registered comparisons (Holm family of 22 tests)}}\\[2pt]
-PA\_H1 & Fusion T+E+S & E only & 1402 & PR-AUC & +0.022 & [−0.013, +0.057] & [−0.007, +0.050] & non-inferior & 0.078 & 0.53 & 1 & [−0.011, +0.165] \\
-PA\_H1 & Fusion T+E+S & E only & 1402 & Spearman & −0.021 & [−0.073, +0.031] & [−0.063, +0.021] & inconclusive & 0.89 & 0.88 & 1 & [−0.100, +0.007] \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & PR-AUC & +0.040 & [−0.010, +0.091] & [−0.001, +0.081] & non-inferior & 0.092 & 0.41 & 1 & [+0.000, +0.126] \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & Spearman & −0.022 & [−0.092, +0.048] & [−0.079, +0.036] & inconclusive & 0.79 & 0.88 & 1 & [−0.118, +0.010] \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & PR-AUC & −0.021 & [−0.172, +0.129] & [−0.144, +0.101] & inconclusive & 0.59 & 0.41 & 1 & [−0.093, +0.092] \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & Spearman & −0.028 & [−0.095, +0.039] & [−0.082, +0.026] & inconclusive & 0.91 & 0.76 & 1 & [−0.136, +0.004] \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & PR-AUC & −0.007 & [−0.039, +0.024] & [−0.033, +0.018] & inconclusive & 0.84 & 0.44 & 1 & [−0.018, +0.109] \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & Spearman & −0.026 & [−0.111, +0.059] & [−0.096, +0.043] & inconclusive & 0.81 & 0.89 & 1 & [−0.153, +0.008] \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & PR-AUC & +0.037 & [+0.021, +0.053] & [+0.024, +0.050] & superior$^\dagger$ & 0.031 & 0.75 & 0.59 & [+0.007, +0.144] \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & Spearman & +0.025 & [−0.003, +0.052] & [+0.002, +0.047] & non-inferior & 0.00098 & 0.058 & 0.021 & [+0.010, +0.085] \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & PR-AUC & +0.051 & [+0.025, +0.077] & [+0.029, +0.072] & superior$^\dagger$ & 0.10 & 0.59 & 1 & [+0.013, +0.139] \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & Spearman & +0.035 & [−0.013, +0.082] & [−0.004, +0.073] & non-inferior & 0.00073 & 0.055 & 0.016 & [+0.013, +0.127] \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & PR-AUC & +0.019 & [−0.058, +0.096] & [−0.044, +0.082] & inconclusive & 0.094 & 0.44 & 1 & [−0.012, +0.093] \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & Spearman & −0.001 & [−0.034, +0.032] & [−0.028, +0.026] & inconclusive & 0.58 & 0.96 & 1 & [−0.047, +0.022] \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & PR-AUC & +0.053 & [−0.023, +0.130] & [−0.009, +0.116] & inconclusive & 0.11 & 0.66 & 1 & [+0.003, +0.140] \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & Spearman & +0.010 & [−0.028, +0.048] & [−0.021, +0.041] & inconclusive & 0.13 & 0.85 & 1 & [−0.039, +0.039] \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & PR-AUC & −0.011 & [−0.025, +0.002] & [−0.022, −0.000] & inconclusive & 0.84 & 0.12 & 1 & [−0.014, +0.108] \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & Spearman & −0.007 & [−0.022, +0.007] & [−0.019, +0.005] & equivalent & 0.91 & 0.37 & 1 & [−0.031, +0.007] \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & PR-AUC & +0.046 & [+0.011, +0.082] & [+0.017, +0.075] & superior & 0.098 & 0.031 & 1 & [+0.009, +0.153] \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & Spearman & +0.029 & [+0.001, +0.056] & [+0.007, +0.051] & superior & 0.0095 & 0.015 & 0.19 & [+0.003, +0.103] \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & PR-AUC & −0.003 & [−0.190, +0.183] & [−0.156, +0.149] & inconclusive & 0.63 & 0.062 & 1 & [−0.028, +0.117] \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & Spearman & +0.004 & [−0.026, +0.035] & [−0.021, +0.029] & inconclusive & 0.30 & 0.86 & 1 & [−0.013, +0.035] \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & PR-AUC & +0.022 & [−0.013, +0.057] & [−0.007, +0.050] & non-inferior & 0.078 & 0.53 & 1 & [−0.011, +0.165] \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & Spearman & −0.021 & [−0.073, +0.031] & [−0.063, +0.021] & inconclusive & 0.89 & 0.88 & 1 & [−0.100, +0.007] \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & PR-AUC & +0.040 & [−0.010, +0.091] & [−0.001, +0.081] & non-inferior & 0.092 & 0.41 & 1 & [+0.000, +0.126] \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & Spearman & −0.022 & [−0.092, +0.048] & [−0.079, +0.036] & inconclusive & 0.79 & 0.88 & 1 & [−0.118, +0.010] \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & PR-AUC & −0.021 & [−0.172, +0.129] & [−0.144, +0.101] & inconclusive & 0.59 & 0.41 & 1 & [−0.093, +0.092] \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & Spearman & −0.028 & [−0.095, +0.039] & [−0.082, +0.026] & inconclusive & 0.91 & 0.76 & 1 & [−0.136, +0.004] \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & PR-AUC & −0.007 & [−0.039, +0.024] & [−0.033, +0.018] & inconclusive & 0.84 & 0.44 & 1 & [−0.018, +0.109] \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & Spearman & −0.026 & [−0.111, +0.059] & [−0.096, +0.043] & inconclusive & 0.81 & 0.89 & 1 & [−0.153, +0.008] \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & PR-AUC & +0.037 & [+0.021, +0.053] & [+0.024, +0.050] & superior$^\dagger$ & 0.031 & 0.75 & 0.59 & [+0.007, +0.144] \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & Spearman & +0.025 & [−0.003, +0.052] & [+0.002, +0.047] & non-inferior & 0.00098 & 0.058 & 0.021 & [+0.010, +0.085] \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & PR-AUC & +0.051 & [+0.025, +0.077] & [+0.029, +0.072] & superior$^\dagger$ & 0.10 & 0.59 & 1 & [+0.013, +0.139] \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & Spearman & +0.035 & [−0.013, +0.082] & [−0.004, +0.073] & non-inferior & 0.00073 & 0.055 & 0.016 & [+0.013, +0.127] \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & PR-AUC & +0.019 & [−0.058, +0.096] & [−0.044, +0.082] & inconclusive & 0.094 & 0.44 & 1 & [−0.012, +0.093] \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & Spearman & −0.001 & [−0.034, +0.032] & [−0.028, +0.026] & inconclusive & 0.58 & 0.96 & 1 & [−0.047, +0.022] \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & PR-AUC & +0.053 & [−0.023, +0.130] & [−0.009, +0.116] & inconclusive & 0.11 & 0.66 & 1 & [+0.003, +0.140] \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & Spearman & +0.010 & [−0.028, +0.048] & [−0.021, +0.041] & inconclusive & 0.13 & 0.85 & 1 & [−0.039, +0.039] \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & PR-AUC & −0.011 & [−0.025, +0.002] & [−0.022, −0.000] & inconclusive & 0.84 & 0.12 & 1 & [−0.014, +0.108] \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & Spearman & −0.007 & [−0.022, +0.007] & [−0.019, +0.005] & equivalent & 0.91 & 0.37 & 1 & [−0.031, +0.007] \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & PR-AUC & +0.046 & [+0.011, +0.082] & [+0.017, +0.075] & superior & 0.098 & 0.031 & 1 & [+0.009, +0.153] \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & Spearman & +0.029 & [+0.001, +0.056] & [+0.007, +0.051] & superior & 0.0095 & 0.015 & 0.19 & [+0.003, +0.103] \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & PR-AUC & −0.003 & [−0.190, +0.183] & [−0.156, +0.149] & inconclusive & 0.63 & 0.062 & 1 & [−0.028, +0.117] \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & Spearman & +0.004 & [−0.026, +0.035] & [−0.021, +0.029] & inconclusive & 0.30 & 0.86 & 1 & [−0.013, +0.035] \\
 \multicolumn{13}{@{}l}{\textbf{F2. Exploratory comparisons at equal reach (Holm family of 32 tests)}}\\[2pt]
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & PR-AUC & +0.030 & [−0.052, +0.113] & [−0.037, +0.098] & inconclusive & 0.047 & 1 & 1 & [−0.022, +0.165] \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & Spearman & +0.036 & [−0.024, +0.096] & [−0.013, +0.085] & inconclusive & 0.033 & 0.21 & 0.97 & [+0.000, +0.135] \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & PR-AUC & −0.015 & [−0.120, +0.090] & [−0.101, +0.071] & inconclusive & 0.68 & 1 & 1 & [−0.084, +0.114] \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & Spearman & +0.040 & [−0.021, +0.100] & [−0.010, +0.089] & inconclusive & 0.027 & 0.24 & 0.87 & [+0.002, +0.148] \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & PR-AUC & +0.056 & [−0.094, +0.206] & [−0.066, +0.178] & inconclusive & 0.17 & 0.25 & 1 & [−0.002, +0.140] \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & Spearman & +0.022 & [−0.041, +0.085] & [−0.030, +0.074] & inconclusive & 0.15 & 0.51 & 1 & [−0.023, +0.107] \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & PR-AUC & +0.073 & [+0.032, +0.113] & [+0.040, +0.106] & superior$^\dagger$ & 0.12 & 0.031 & 1 & [+0.038, +0.102] \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & Spearman & +0.018 & [−0.035, +0.072] & [−0.026, +0.062] & inconclusive & 0.17 & 0.52 & 1 & [−0.033, +0.097] \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & PR-AUC & +0.068 & [+0.016, +0.119] & [+0.026, +0.110] & superior & 0.031 & 0.31 & 0.97 & [−0.041, +0.113] \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & Spearman & +0.011 & [−0.034, +0.056] & [−0.026, +0.048] & inconclusive & 0.11 & 0.59 & 1 & [−0.040, +0.047] \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & PR-AUC & +0.073 & [+0.015, +0.130] & [+0.026, +0.119] & superior & 0.11 & 0.31 & 1 & [+0.013, +0.163] \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & Spearman & +0.013 & [−0.028, +0.053] & [−0.021, +0.046] & inconclusive & 0.056 & 0.46 & 1 & [−0.022, +0.047] \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & PR-AUC & +0.038 & [−0.012, +0.087] & [−0.003, +0.078] & non-inferior & 0.031 & 0.44 & 0.97 & [−0.045, +0.095] \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & Spearman & +0.011 & [−0.023, +0.046] & [−0.017, +0.039] & inconclusive & 0.084 & 0.61 & 1 & [−0.032, +0.041] \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & PR-AUC & +0.114 & [+0.016, +0.212] & [+0.034, +0.194] & superior & 0.12 & 0.16 & 1 & [+0.015, +0.199] \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & Spearman & +0.016 & [−0.026, +0.059] & [−0.018, +0.051] & inconclusive & 0.042 & 0.26 & 1 & [−0.019, +0.052] \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & PR-AUC & +0.024 & [−0.036, +0.084] & [−0.025, +0.073] & inconclusive & 0.047 & 0.47 & 1 & [−0.035, +0.091] \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & Spearman & −0.004 & [−0.035, +0.028] & [−0.029, +0.022] & inconclusive & 0.79 & 0.89 & 1 & [−0.041, +0.014] \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & PR-AUC & +0.083 & [−0.021, +0.187] & [−0.002, +0.168] & inconclusive & 0.12 & 0.38 & 1 & [+0.011, +0.162] \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & Spearman & +0.009 & [−0.031, +0.050] & [−0.023, +0.042] & inconclusive & 0.14 & 0.58 & 1 & [−0.032, +0.039] \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & PR-AUC & +0.014 & [−0.027, +0.054] & [−0.019, +0.047] & inconclusive & 0.23 & 0.84 & 1 & [−0.150, +0.017] \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & Spearman & −0.005 & [−0.017, +0.007] & [−0.015, +0.005] & equivalent & 0.93 & 0.93 & 1 & [−0.045, +0.009] \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & PR-AUC & −0.032 & [−0.092, +0.028] & [−0.081, +0.016] & inconclusive & 0.91 & 0.47 & 1 & [−0.052, +0.109] \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & Spearman & −0.008 & [−0.016, −0.001] & [−0.014, −0.002] & equivalent & 0.92 & 0.96 & 1 & [−0.044, +0.004] \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & PR-AUC & +0.030 & [−0.032, +0.092] & [−0.021, +0.081] & inconclusive & 0.23 & 0.53 & 1 & [−0.120, +0.083] \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & Spearman & −0.012 & [−0.030, +0.005] & [−0.026, +0.002] & inconclusive & 0.995 & 0.94 & 1 & [−0.050, −0.000] \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & PR-AUC & −0.010 & [−0.035, +0.015] & [−0.030, +0.010] & inconclusive & 0.66 & 0.47 & 1 & [−0.020, +0.040] \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & Spearman & −0.010 & [−0.017, −0.003] & [−0.015, −0.004] & equivalent & 0.98 & 0.98 & 1 & [−0.029, +0.002] \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & PR-AUC & +0.086 & [−0.122, +0.294] & [−0.084, +0.256] & inconclusive & 0.16 & 0.031 & 1 & [+0.029, +0.208] \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & Spearman & −0.003 & [−0.019, +0.014] & [−0.016, +0.011] & equivalent & 0.63 & 0.67 & 1 & [−0.033, +0.026] \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & PR-AUC & +0.049 & [+0.014, +0.085] & [+0.020, +0.078] & superior & 0.11 & 0.31 & 1 & [−0.026, +0.090] \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & Spearman & +0.002 & [−0.026, +0.029] & [−0.021, +0.024] & inconclusive & 0.43 & 0.78 & 1 & [−0.027, +0.025] \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & PR-AUC & +0.030 & [−0.052, +0.113] & [−0.037, +0.098] & inconclusive & 0.047 & 1 & 1 & [−0.022, +0.165] \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & Spearman & +0.036 & [−0.024, +0.096] & [−0.013, +0.085] & inconclusive & 0.033 & 0.21 & 0.97 & [+0.000, +0.135] \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & PR-AUC & −0.015 & [−0.120, +0.090] & [−0.101, +0.071] & inconclusive & 0.68 & 1 & 1 & [−0.084, +0.114] \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & Spearman & +0.040 & [−0.021, +0.100] & [−0.010, +0.089] & inconclusive & 0.027 & 0.24 & 0.87 & [+0.002, +0.148] \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & PR-AUC & +0.056 & [−0.094, +0.206] & [−0.066, +0.178] & inconclusive & 0.17 & 0.25 & 1 & [−0.002, +0.140] \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & Spearman & +0.022 & [−0.041, +0.085] & [−0.030, +0.074] & inconclusive & 0.15 & 0.51 & 1 & [−0.023, +0.107] \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & PR-AUC & +0.073 & [+0.032, +0.113] & [+0.040, +0.106] & superior$^\dagger$ & 0.12 & 0.031 & 1 & [+0.038, +0.102] \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & Spearman & +0.018 & [−0.035, +0.072] & [−0.026, +0.062] & inconclusive & 0.17 & 0.52 & 1 & [−0.033, +0.097] \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & PR-AUC & +0.068 & [+0.016, +0.119] & [+0.026, +0.110] & superior & 0.031 & 0.31 & 0.97 & [−0.041, +0.113] \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & Spearman & +0.011 & [−0.034, +0.056] & [−0.026, +0.048] & inconclusive & 0.11 & 0.59 & 1 & [−0.040, +0.047] \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & PR-AUC & +0.073 & [+0.015, +0.130] & [+0.026, +0.119] & superior & 0.11 & 0.31 & 1 & [+0.013, +0.163] \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & Spearman & +0.013 & [−0.028, +0.053] & [−0.021, +0.046] & inconclusive & 0.056 & 0.46 & 1 & [−0.022, +0.047] \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & PR-AUC & +0.038 & [−0.012, +0.087] & [−0.003, +0.078] & non-inferior & 0.031 & 0.44 & 0.97 & [−0.045, +0.095] \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & Spearman & +0.011 & [−0.023, +0.046] & [−0.017, +0.039] & inconclusive & 0.084 & 0.61 & 1 & [−0.032, +0.041] \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & PR-AUC & +0.114 & [+0.016, +0.212] & [+0.034, +0.194] & superior & 0.12 & 0.16 & 1 & [+0.015, +0.199] \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & Spearman & +0.016 & [−0.026, +0.059] & [−0.018, +0.051] & inconclusive & 0.042 & 0.26 & 1 & [−0.019, +0.052] \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & PR-AUC & +0.024 & [−0.036, +0.084] & [−0.025, +0.073] & inconclusive & 0.047 & 0.47 & 1 & [−0.035, +0.091] \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & Spearman & −0.004 & [−0.035, +0.028] & [−0.029, +0.022] & inconclusive & 0.79 & 0.89 & 1 & [−0.041, +0.014] \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & PR-AUC & +0.083 & [−0.021, +0.187] & [−0.002, +0.168] & inconclusive & 0.12 & 0.38 & 1 & [+0.011, +0.162] \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & Spearman & +0.009 & [−0.031, +0.050] & [−0.023, +0.042] & inconclusive & 0.14 & 0.58 & 1 & [−0.032, +0.039] \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & PR-AUC & +0.014 & [−0.027, +0.054] & [−0.019, +0.047] & inconclusive & 0.23 & 0.84 & 1 & [−0.150, +0.017] \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & Spearman & −0.005 & [−0.017, +0.007] & [−0.015, +0.005] & equivalent & 0.93 & 0.93 & 1 & [−0.045, +0.009] \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & PR-AUC & −0.032 & [−0.092, +0.028] & [−0.081, +0.016] & inconclusive & 0.91 & 0.47 & 1 & [−0.052, +0.109] \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & Spearman & −0.008 & [−0.016, −0.001] & [−0.014, −0.002] & equivalent & 0.92 & 0.96 & 1 & [−0.044, +0.004] \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & PR-AUC & +0.030 & [−0.032, +0.092] & [−0.021, +0.081] & inconclusive & 0.23 & 0.53 & 1 & [−0.120, +0.083] \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & Spearman & −0.012 & [−0.030, +0.005] & [−0.026, +0.002] & inconclusive & 0.995 & 0.94 & 1 & [−0.050, −0.000] \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & PR-AUC & −0.010 & [−0.035, +0.015] & [−0.030, +0.010] & inconclusive & 0.66 & 0.47 & 1 & [−0.020, +0.040] \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & Spearman & −0.010 & [−0.017, −0.003] & [−0.015, −0.004] & equivalent & 0.98 & 0.98 & 1 & [−0.029, +0.002] \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & PR-AUC & +0.086 & [−0.122, +0.294] & [−0.084, +0.256] & inconclusive & 0.16 & 0.031 & 1 & [+0.029, +0.208] \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & Spearman & −0.003 & [−0.019, +0.014] & [−0.016, +0.011] & equivalent & 0.63 & 0.67 & 1 & [−0.033, +0.026] \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & PR-AUC & +0.049 & [+0.014, +0.085] & [+0.020, +0.078] & superior & 0.11 & 0.31 & 1 & [−0.026, +0.090] \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & Spearman & +0.002 & [−0.026, +0.029] & [−0.021, +0.024] & inconclusive & 0.43 & 0.78 & 1 & [−0.027, +0.025] \\
 \multicolumn{13}{@{}l}{\textbf{F3. Exploratory comparisons with larger buffers, driver inputs (Holm family of 12 tests)}}\\[2pt]
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & PR-AUC & −0.002 & [−0.122, +0.118] & [−0.100, +0.096] & inconclusive & 0.61 & 0.69 & 0.75 & [−0.117, +0.059] \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & Spearman & +0.003 & [−0.019, +0.025] & [−0.015, +0.021] & non-inferior & 0.29 & 0.54 & 0.75 & [−0.029, +0.024] \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & PR-AUC & +0.090 & [+0.013, +0.166] & [+0.027, +0.152] & superior & 0.12 & 0.12 & 0.62 & [+0.032, +0.100] \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & Spearman & +0.010 & [−0.013, +0.033] & [−0.009, +0.028] & non-inferior & 0.098 & 0.51 & 0.59 & [−0.008, +0.037] \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & PR-AUC & +0.195 & [−0.328, +0.719] & [−0.232, +0.623] & inconclusive & 0.13 & 0.22 & 0.62 & [−0.001, +0.442] \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & Spearman & +0.057 & [+0.026, +0.088] & [+0.032, +0.082] & superior$^\dagger$ & 0.0034 & 0.013 & 0.038 & [+0.023, +0.148] \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & PR-AUC & +0.131 & [−0.658, +0.919] & [−0.513, +0.774] & inconclusive & 0.25 & 0.16 & 0.75 & [−0.089, +0.519] \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & Spearman & +0.066 & [−0.016, +0.148] & [−0.000, +0.133] & non-inferior & 0.010 & 0.00024 & 0.094 & [+0.025, +0.209] \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & PR-AUC & +0.108 & [−0.104, +0.320] & [−0.065, +0.281] & inconclusive & 0.026 & 0.062 & 0.21 & [+0.070, +0.392] \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & Spearman & +0.444 & [−0.337, +1.224] & [−0.193, +1.081] & inconclusive & 0.0083 & 0.050 & 0.083 & [+0.064, +1.005] \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & PR-AUC & +0.119 & [+0.030, +0.207] & [+0.046, +0.191] & superior$^\dagger$ & 0.026 & 0.031 & 0.21 & [+0.099, +0.463] \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & Spearman & +0.587 & [−0.309, +1.483] & [−0.144, +1.318] & inconclusive & 0.0012 & 0.015 & 0.015 & [+0.095, +1.080] \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & PR-AUC & −0.002 & [−0.122, +0.118] & [−0.100, +0.096] & inconclusive & 0.61 & 0.69 & 0.75 & [−0.117, +0.059] \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & Spearman & +0.003 & [−0.019, +0.025] & [−0.015, +0.021] & non-inferior & 0.29 & 0.54 & 0.75 & [−0.029, +0.024] \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & PR-AUC & +0.090 & [+0.013, +0.166] & [+0.027, +0.152] & superior & 0.12 & 0.12 & 0.62 & [+0.032, +0.100] \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & Spearman & +0.010 & [−0.013, +0.033] & [−0.009, +0.028] & non-inferior & 0.098 & 0.51 & 0.59 & [−0.008, +0.037] \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & PR-AUC & +0.195 & [−0.328, +0.719] & [−0.232, +0.623] & inconclusive & 0.13 & 0.22 & 0.62 & [−0.001, +0.442] \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & Spearman & +0.057 & [+0.026, +0.088] & [+0.032, +0.082] & superior$^\dagger$ & 0.0034 & 0.013 & 0.038 & [+0.023, +0.148] \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & PR-AUC & +0.131 & [−0.658, +0.919] & [−0.513, +0.774] & inconclusive & 0.25 & 0.16 & 0.75 & [−0.089, +0.519] \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & Spearman & +0.066 & [−0.016, +0.148] & [−0.000, +0.133] & non-inferior & 0.010 & 0.00024 & 0.094 & [+0.025, +0.209] \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & PR-AUC & +0.108 & [−0.104, +0.320] & [−0.065, +0.281] & inconclusive & 0.026 & 0.062 & 0.21 & [+0.070, +0.392] \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & Spearman & +0.444 & [−0.337, +1.224] & [−0.193, +1.081] & inconclusive & 0.0083 & 0.050 & 0.083 & [+0.064, +1.005] \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & PR-AUC & +0.119 & [+0.030, +0.207] & [+0.046, +0.191] & superior$^\dagger$ & 0.026 & 0.031 & 0.21 & [+0.099, +0.463] \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & Spearman & +0.587 & [−0.309, +1.483] & [−0.144, +1.318] & inconclusive & 0.0012 & 0.015 & 0.015 & [+0.095, +1.080] \\
 \multicolumn{13}{@{}l}{\textbf{F4. Predictions of the initial design, with its pre-processing (Holm family of 18 tests)}}\\[2pt]
-H1 & Fusion T+E+S & Best single source & 1402 & PR-AUC & −0.021 & [−0.049, +0.006] & [−0.044, +0.001] & inconclusive & 0.84 & 0.69 & 1 & [−0.032, +0.069] \\
-H1 & Fusion T+E+S & Best single source & 1402 & Spearman & −0.021 & [−0.057, +0.016] & [−0.050, +0.009] & inconclusive & 0.92 & 0.69 & 1 & [−0.084, +0.008] \\
-H1 & Fusion T+E+S & Best single source & 1403 & PR-AUC & +0.101 & [−0.088, +0.289] & [−0.053, +0.255] & inconclusive & 0.092 & 0.66 & 1 & [−0.023, +0.185] \\
-H1 & Fusion T+E+S & Best single source & 1403 & Spearman & −0.021 & [−0.085, +0.044] & [−0.073, +0.032] & inconclusive & 0.84 & 0.87 & 1 & [−0.106, +0.011] \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & PR-AUC & +0.012 & [−0.041, +0.066] & [−0.031, +0.056] & inconclusive & 0.094 & 0.47 & 1 & [−0.000, +0.114] \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & Spearman & +0.023 & [−0.004, +0.050] & [+0.001, +0.045] & non-inferior & 0.0029 & 0.041 & 0.050 & [+0.008, +0.081] \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & PR-AUC & +0.040 & [+0.008, +0.071] & [+0.014, +0.065] & superior & 0.080 & 0.38 & 1 & [−0.005, +0.164] \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & Spearman & +0.034 & [−0.013, +0.081] & [−0.004, +0.072] & non-inferior & 0.0024 & 0.037 & 0.044 & [+0.012, +0.127] \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & PR-AUC & −0.004 & [−0.097, +0.090] & [−0.080, +0.072] & inconclusive & 0.53 & 0.47 & 1 & [−0.024, +0.079] \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & Spearman & −0.003 & [−0.034, +0.029] & [−0.029, +0.023] & inconclusive & 0.70 & 0.86 & 1 & [−0.051, +0.023] \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & PR-AUC & +0.038 & [−0.097, +0.173] & [−0.072, +0.148] & inconclusive & 0.24 & 0.78 & 1 & [−0.033, +0.148] \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & Spearman & +0.008 & [−0.026, +0.043] & [−0.020, +0.036] & inconclusive & 0.16 & 0.81 & 1 & [−0.038, +0.037] \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & PR-AUC & +0.002 & [−0.010, +0.014] & [−0.008, +0.012] & equivalent & 0.19 & 0.31 & 1 & [−0.010, +0.161] \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & Spearman & −0.006 & [−0.023, +0.012] & [−0.020, +0.009] & inconclusive & 0.88 & 0.43 & 1 & [−0.030, +0.006] \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & PR-AUC & +0.065 & [−0.019, +0.149] & [−0.004, +0.133] & non-inferior & 0.10 & 0.031 & 1 & [+0.013, +0.163] \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & Spearman & +0.030 & [−0.001, +0.060] & [+0.005, +0.055] & non-inferior & 0.011 & 0.010 & 0.18 & [+0.004, +0.115] \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & PR-AUC & −0.006 & [−0.221, +0.209] & [−0.181, +0.170] & inconclusive & 0.52 & 0.19 & 1 & [−0.024, +0.135] \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & Spearman & +0.007 & [−0.024, +0.037] & [−0.018, +0.031] & inconclusive & 0.19 & 0.74 & 1 & [−0.010, +0.038] \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & PR-AUC & −0.021 & [−0.049, +0.006] & [−0.044, +0.001] & inconclusive & 0.84 & 0.69 & 1 & [−0.032, +0.069] \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & Spearman & −0.021 & [−0.057, +0.016] & [−0.050, +0.009] & inconclusive & 0.92 & 0.69 & 1 & [−0.084, +0.008] \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & PR-AUC & +0.101 & [−0.088, +0.289] & [−0.053, +0.255] & inconclusive & 0.092 & 0.66 & 1 & [−0.023, +0.185] \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & Spearman & −0.021 & [−0.085, +0.044] & [−0.073, +0.032] & inconclusive & 0.84 & 0.87 & 1 & [−0.106, +0.011] \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & PR-AUC & +0.012 & [−0.041, +0.066] & [−0.031, +0.056] & inconclusive & 0.094 & 0.47 & 1 & [−0.000, +0.114] \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & Spearman & +0.023 & [−0.004, +0.050] & [+0.001, +0.045] & non-inferior & 0.0029 & 0.041 & 0.050 & [+0.008, +0.081] \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & PR-AUC & +0.040 & [+0.008, +0.071] & [+0.014, +0.065] & superior & 0.080 & 0.38 & 1 & [−0.005, +0.164] \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & Spearman & +0.034 & [−0.013, +0.081] & [−0.004, +0.072] & non-inferior & 0.0024 & 0.037 & 0.044 & [+0.012, +0.127] \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & PR-AUC & −0.004 & [−0.097, +0.090] & [−0.080, +0.072] & inconclusive & 0.53 & 0.47 & 1 & [−0.024, +0.079] \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & Spearman & −0.003 & [−0.034, +0.029] & [−0.029, +0.023] & inconclusive & 0.70 & 0.86 & 1 & [−0.051, +0.023] \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & PR-AUC & +0.038 & [−0.097, +0.173] & [−0.072, +0.148] & inconclusive & 0.24 & 0.78 & 1 & [−0.033, +0.148] \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & Spearman & +0.008 & [−0.026, +0.043] & [−0.020, +0.036] & inconclusive & 0.16 & 0.81 & 1 & [−0.038, +0.037] \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & PR-AUC & +0.002 & [−0.010, +0.014] & [−0.008, +0.012] & equivalent & 0.19 & 0.31 & 1 & [−0.010, +0.161] \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & Spearman & −0.006 & [−0.023, +0.012] & [−0.020, +0.009] & inconclusive & 0.88 & 0.43 & 1 & [−0.030, +0.006] \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & PR-AUC & +0.065 & [−0.019, +0.149] & [−0.004, +0.133] & non-inferior & 0.10 & 0.031 & 1 & [+0.013, +0.163] \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & Spearman & +0.030 & [−0.001, +0.060] & [+0.005, +0.055] & non-inferior & 0.011 & 0.010 & 0.18 & [+0.004, +0.115] \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & PR-AUC & −0.006 & [−0.221, +0.209] & [−0.181, +0.170] & inconclusive & 0.52 & 0.19 & 1 & [−0.024, +0.135] \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & Spearman & +0.007 & [−0.024, +0.037] & [−0.018, +0.031] & inconclusive & 0.19 & 0.74 & 1 & [−0.010, +0.038] \\
 \end{longtable}
 
+\setlength{\tabcolsep}{3pt}
 \tabno{S3b}
 \begin{longtable}{@{}lllcllrlll@{}}
 \caption{Other hotspot definitions (top 20\,\% and top 5\,\% of cells) and 5 × 5-cell superpixels}\label{tab:s1b}\\
@@ -252,177 +253,177 @@ ID & Candidate & Reference & Year & Label & Metric & $\Delta$ & 95\,\% CI & 90\,
 \bottomrule
 \endfoot
 \multicolumn{10}{@{}l}{\textbf{F1. Registered comparisons (Holm family of 22 tests)}}\\[2pt]
-PA\_H1 & Fusion T+E+S & E only & 1402 & top 20\,\% & PR-AUC & +0.005 & [−0.039, +0.049] & [−0.031, +0.041] & inconclusive \\
-PA\_H1 & Fusion T+E+S & E only & 1402 & top 5\,\% & PR-AUC & +0.006 & [−0.027, +0.038] & [−0.021, +0.032] & inconclusive \\
-PA\_H1 & Fusion T+E+S & E only & 1402 & superpixels & PR-AUC & +0.007 & [−0.057, +0.070] & [−0.046, +0.059] & inconclusive \\
-PA\_H1 & Fusion T+E+S & E only & 1402 & superpixels & Spearman & −0.030 & [−0.094, +0.034] & [−0.082, +0.022] & inconclusive \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & top 20\,\% & PR-AUC & +0.023 & [−0.010, +0.056] & [−0.004, +0.050] & non-inferior \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & top 5\,\% & PR-AUC & +0.042 & [−0.060, +0.144] & [−0.041, +0.125] & inconclusive \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & superpixels & PR-AUC & +0.033 & [−0.009, +0.076] & [−0.001, +0.068] & non-inferior \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & superpixels & Spearman & −0.035 & [−0.115, +0.046] & [−0.100, +0.031] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & top 20\,\% & PR-AUC & −0.002 & [−0.059, +0.054] & [−0.048, +0.044] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & top 5\,\% & PR-AUC & −0.059 & [−0.317, +0.199] & [−0.270, +0.152] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & superpixels & PR-AUC & +0.008 & [−0.049, +0.064] & [−0.038, +0.053] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & superpixels & Spearman & −0.037 & [−0.114, +0.041] & [−0.100, +0.026] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & top 20\,\% & PR-AUC & +0.031 & [−0.020, +0.083] & [−0.011, +0.074] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & top 5\,\% & PR-AUC & −0.061 & [−0.207, +0.085] & [−0.180, +0.058] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & superpixels & PR-AUC & +0.029 & [−0.022, +0.079] & [−0.013, +0.070] & inconclusive \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & superpixels & Spearman & −0.041 & [−0.132, +0.050] & [−0.116, +0.033] & inconclusive \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & top 20\,\% & PR-AUC & +0.025 & [+0.009, +0.042] & [+0.012, +0.038] & superior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & top 5\,\% & PR-AUC & +0.044 & [−0.015, +0.103] & [−0.004, +0.092] & non-inferior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & superpixels & PR-AUC & +0.026 & [+0.006, +0.047] & [+0.010, +0.043] & superior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & superpixels & Spearman & +0.026 & [−0.019, +0.071] & [−0.011, +0.062] & non-inferior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & top 20\,\% & PR-AUC & +0.027 & [+0.006, +0.048] & [+0.010, +0.044] & superior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & top 5\,\% & PR-AUC & +0.144 & [+0.059, +0.230] & [+0.075, +0.214] & superior$^\dagger$ \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & superpixels & PR-AUC & +0.024 & [−0.009, +0.057] & [−0.002, +0.051] & non-inferior \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & superpixels & Spearman & +0.041 & [−0.038, +0.119] & [−0.023, +0.105] & inconclusive \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & top 20\,\% & PR-AUC & +0.014 & [−0.031, +0.058] & [−0.023, +0.050] & inconclusive \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & top 5\,\% & PR-AUC & +0.028 & [−0.001, +0.058] & [+0.004, +0.052] & non-inferior \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & superpixels & PR-AUC & +0.011 & [−0.039, +0.061] & [−0.030, +0.051] & inconclusive \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & superpixels & Spearman & −0.027 & [−0.092, +0.038] & [−0.080, +0.026] & inconclusive \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & top 20\,\% & PR-AUC & +0.040 & [+0.006, +0.073] & [+0.013, +0.067] & superior \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & top 5\,\% & PR-AUC & +0.115 & [+0.056, +0.175] & [+0.067, +0.164] & superior$^\dagger$ \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & superpixels & PR-AUC & +0.035 & [−0.010, +0.081] & [−0.002, +0.072] & non-inferior \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & superpixels & Spearman & −0.017 & [−0.074, +0.040] & [−0.064, +0.030] & inconclusive \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & top 20\,\% & PR-AUC & −0.009 & [−0.040, +0.022] & [−0.034, +0.016] & inconclusive \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & top 5\,\% & PR-AUC & −0.013 & [−0.094, +0.068] & [−0.079, +0.053] & inconclusive \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & superpixels & PR-AUC & −0.015 & [−0.059, +0.029] & [−0.051, +0.021] & inconclusive \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & superpixels & Spearman & −0.016 & [−0.043, +0.011] & [−0.038, +0.006] & inconclusive \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & top 20\,\% & PR-AUC & +0.025 & [−0.022, +0.072] & [−0.014, +0.064] & inconclusive \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & top 5\,\% & PR-AUC & +0.049 & [−0.043, +0.141] & [−0.026, +0.124] & inconclusive \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & superpixels & PR-AUC & +0.021 & [−0.045, +0.088] & [−0.033, +0.076] & inconclusive \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & superpixels & Spearman & +0.033 & [−0.030, +0.097] & [−0.019, +0.085] & inconclusive \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & top 20\,\% & PR-AUC & −0.013 & [−0.103, +0.077] & [−0.086, +0.060] & inconclusive \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & top 5\,\% & PR-AUC & +0.002 & [−0.291, +0.294] & [−0.237, +0.241] & inconclusive \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & superpixels & PR-AUC & −0.025 & [−0.142, +0.092] & [−0.121, +0.071] & inconclusive \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & superpixels & Spearman & +0.008 & [−0.028, +0.043] & [−0.021, +0.037] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & top 20\,\% & PR-AUC & +0.005 & [−0.039, +0.049] & [−0.031, +0.041] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & top 5\,\% & PR-AUC & +0.006 & [−0.027, +0.038] & [−0.021, +0.032] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & superpixels & PR-AUC & +0.007 & [−0.057, +0.070] & [−0.046, +0.059] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & superpixels & Spearman & −0.030 & [−0.094, +0.034] & [−0.082, +0.022] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & top 20\,\% & PR-AUC & +0.023 & [−0.010, +0.056] & [−0.004, +0.050] & non-inferior \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & top 5\,\% & PR-AUC & +0.042 & [−0.060, +0.144] & [−0.041, +0.125] & inconclusive \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & superpixels & PR-AUC & +0.033 & [−0.009, +0.076] & [−0.001, +0.068] & non-inferior \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & superpixels & Spearman & −0.035 & [−0.115, +0.046] & [−0.100, +0.031] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & top 20\,\% & PR-AUC & −0.002 & [−0.059, +0.054] & [−0.048, +0.044] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & top 5\,\% & PR-AUC & −0.059 & [−0.317, +0.199] & [−0.270, +0.152] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & superpixels & PR-AUC & +0.008 & [−0.049, +0.064] & [−0.038, +0.053] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & superpixels & Spearman & −0.037 & [−0.114, +0.041] & [−0.100, +0.026] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & top 20\,\% & PR-AUC & +0.031 & [−0.020, +0.083] & [−0.011, +0.074] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & top 5\,\% & PR-AUC & −0.061 & [−0.207, +0.085] & [−0.180, +0.058] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & superpixels & PR-AUC & +0.029 & [−0.022, +0.079] & [−0.013, +0.070] & inconclusive \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & superpixels & Spearman & −0.041 & [−0.132, +0.050] & [−0.116, +0.033] & inconclusive \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & top 20\,\% & PR-AUC & +0.025 & [+0.009, +0.042] & [+0.012, +0.038] & superior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & top 5\,\% & PR-AUC & +0.044 & [−0.015, +0.103] & [−0.004, +0.092] & non-inferior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & superpixels & PR-AUC & +0.026 & [+0.006, +0.047] & [+0.010, +0.043] & superior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & superpixels & Spearman & +0.026 & [−0.019, +0.071] & [−0.011, +0.062] & non-inferior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & top 20\,\% & PR-AUC & +0.027 & [+0.006, +0.048] & [+0.010, +0.044] & superior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & top 5\,\% & PR-AUC & +0.144 & [+0.059, +0.230] & [+0.075, +0.214] & superior$^\dagger$ \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & superpixels & PR-AUC & +0.024 & [−0.009, +0.057] & [−0.002, +0.051] & non-inferior \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & superpixels & Spearman & +0.041 & [−0.038, +0.119] & [−0.023, +0.105] & inconclusive \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & top 20\,\% & PR-AUC & +0.014 & [−0.031, +0.058] & [−0.023, +0.050] & inconclusive \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & top 5\,\% & PR-AUC & +0.028 & [−0.001, +0.058] & [+0.004, +0.052] & non-inferior \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & superpixels & PR-AUC & +0.011 & [−0.039, +0.061] & [−0.030, +0.051] & inconclusive \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & superpixels & Spearman & −0.027 & [−0.092, +0.038] & [−0.080, +0.026] & inconclusive \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & top 20\,\% & PR-AUC & +0.040 & [+0.006, +0.073] & [+0.013, +0.067] & superior \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & top 5\,\% & PR-AUC & +0.115 & [+0.056, +0.175] & [+0.067, +0.164] & superior$^\dagger$ \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & superpixels & PR-AUC & +0.035 & [−0.010, +0.081] & [−0.002, +0.072] & non-inferior \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & superpixels & Spearman & −0.017 & [−0.074, +0.040] & [−0.064, +0.030] & inconclusive \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & top 20\,\% & PR-AUC & −0.009 & [−0.040, +0.022] & [−0.034, +0.016] & inconclusive \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & top 5\,\% & PR-AUC & −0.013 & [−0.094, +0.068] & [−0.079, +0.053] & inconclusive \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & superpixels & PR-AUC & −0.015 & [−0.059, +0.029] & [−0.051, +0.021] & inconclusive \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & superpixels & Spearman & −0.016 & [−0.043, +0.011] & [−0.038, +0.006] & inconclusive \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & top 20\,\% & PR-AUC & +0.025 & [−0.022, +0.072] & [−0.014, +0.064] & inconclusive \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & top 5\,\% & PR-AUC & +0.049 & [−0.043, +0.141] & [−0.026, +0.124] & inconclusive \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & superpixels & PR-AUC & +0.021 & [−0.045, +0.088] & [−0.033, +0.076] & inconclusive \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & superpixels & Spearman & +0.033 & [−0.030, +0.097] & [−0.019, +0.085] & inconclusive \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & top 20\,\% & PR-AUC & −0.013 & [−0.103, +0.077] & [−0.086, +0.060] & inconclusive \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & top 5\,\% & PR-AUC & +0.002 & [−0.291, +0.294] & [−0.237, +0.241] & inconclusive \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & superpixels & PR-AUC & −0.025 & [−0.142, +0.092] & [−0.121, +0.071] & inconclusive \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & superpixels & Spearman & +0.008 & [−0.028, +0.043] & [−0.021, +0.037] & inconclusive \\
 \multicolumn{10}{@{}l}{\textbf{F2. Exploratory comparisons at equal reach (Holm family of 32 tests)}}\\[2pt]
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & top 20\,\% & PR-AUC & +0.022 & [−0.008, +0.052] & [−0.002, +0.046] & non-inferior \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & top 5\,\% & PR-AUC & +0.006 & [−0.067, +0.078] & [−0.054, +0.065] & inconclusive \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & superpixels & PR-AUC & +0.049 & [+0.002, +0.095] & [+0.011, +0.087] & superior \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & superpixels & Spearman & +0.073 & [−0.058, +0.203] & [−0.034, +0.179] & inconclusive \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & top 20\,\% & PR-AUC & +0.024 & [−0.002, +0.050] & [+0.003, +0.046] & non-inferior \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & top 5\,\% & PR-AUC & −0.087 & [−0.422, +0.248] & [−0.360, +0.186] & inconclusive \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & superpixels & PR-AUC & +0.039 & [−0.002, +0.080] & [+0.006, +0.073] & non-inferior \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & superpixels & Spearman & +0.070 & [−0.061, +0.202] & [−0.037, +0.178] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & top 20\,\% & PR-AUC & −0.014 & [−0.076, +0.047] & [−0.065, +0.036] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & top 5\,\% & PR-AUC & +0.082 & [−0.224, +0.389] & [−0.168, +0.332] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & superpixels & PR-AUC & −0.016 & [−0.051, +0.018] & [−0.045, +0.012] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & superpixels & Spearman & +0.048 & [−0.041, +0.138] & [−0.025, +0.121] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & top 20\,\% & PR-AUC & −0.007 & [−0.046, +0.033] & [−0.039, +0.025] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & top 5\,\% & PR-AUC & +0.152 & [−0.072, +0.376] & [−0.031, +0.335] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & superpixels & PR-AUC & −0.015 & [−0.055, +0.024] & [−0.047, +0.017] & inconclusive \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & superpixels & Spearman & +0.030 & [−0.048, +0.108] & [−0.034, +0.094] & inconclusive \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & top 20\,\% & PR-AUC & +0.043 & [+0.028, +0.059] & [+0.030, +0.056] & superior$^\dagger$ \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & top 5\,\% & PR-AUC & +0.074 & [−0.054, +0.203] & [−0.030, +0.179] & inconclusive \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & superpixels & PR-AUC & +0.044 & [+0.030, +0.059] & [+0.032, +0.056] & superior$^\dagger$ \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & superpixels & Spearman & −0.017 & [−0.074, +0.041] & [−0.064, +0.030] & inconclusive \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & top 20\,\% & PR-AUC & +0.047 & [+0.013, +0.082] & [+0.019, +0.075] & superior \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & top 5\,\% & PR-AUC & +0.154 & [+0.078, +0.230] & [+0.092, +0.216] & superior$^\dagger$ \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & superpixels & PR-AUC & +0.037 & [−0.005, +0.079] & [+0.003, +0.072] & non-inferior \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & superpixels & Spearman & −0.013 & [−0.061, +0.035] & [−0.052, +0.026] & inconclusive \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & top 20\,\% & PR-AUC & +0.026 & [+0.004, +0.047] & [+0.008, +0.044] & superior \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & top 5\,\% & PR-AUC & +0.052 & [+0.010, +0.095] & [+0.018, +0.087] & superior \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & superpixels & PR-AUC & +0.022 & [−0.012, +0.057] & [−0.006, +0.050] & non-inferior \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & superpixels & Spearman & −0.009 & [−0.063, +0.045] & [−0.053, +0.035] & inconclusive \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & top 20\,\% & PR-AUC & +0.066 & [+0.002, +0.129] & [+0.013, +0.118] & superior \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & top 5\,\% & PR-AUC & +0.193 & [+0.066, +0.320] & [+0.089, +0.297] & superior$^\dagger$ \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & superpixels & PR-AUC & +0.051 & [−0.020, +0.122] & [−0.007, +0.109] & non-inferior \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & superpixels & Spearman & −0.012 & [−0.060, +0.036] & [−0.052, +0.027] & inconclusive \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & top 20\,\% & PR-AUC & +0.014 & [−0.026, +0.055] & [−0.019, +0.047] & inconclusive \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & top 5\,\% & PR-AUC & +0.035 & [−0.076, +0.145] & [−0.055, +0.125] & inconclusive \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & superpixels & PR-AUC & +0.013 & [−0.044, +0.070] & [−0.034, +0.060] & inconclusive \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & superpixels & Spearman & −0.029 & [−0.089, +0.031] & [−0.078, +0.020] & inconclusive \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & top 20\,\% & PR-AUC & +0.053 & [+0.026, +0.079] & [+0.031, +0.074] & superior$^\dagger$ \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & top 5\,\% & PR-AUC & +0.140 & [+0.072, +0.207] & [+0.085, +0.194] & superior$^\dagger$ \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & superpixels & PR-AUC & +0.048 & [−0.015, +0.111] & [−0.004, +0.100] & non-inferior \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & superpixels & Spearman & −0.019 & [−0.072, +0.034] & [−0.062, +0.024] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & top 20\,\% & PR-AUC & +0.001 & [−0.025, +0.027] & [−0.021, +0.022] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & top 5\,\% & PR-AUC & +0.048 & [−0.050, +0.145] & [−0.032, +0.127] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & superpixels & PR-AUC & −0.008 & [−0.039, +0.023] & [−0.033, +0.018] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & superpixels & Spearman & −0.013 & [−0.041, +0.015] & [−0.036, +0.010] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & top 20\,\% & PR-AUC & −0.023 & [−0.077, +0.032] & [−0.067, +0.022] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & top 5\,\% & PR-AUC & +0.002 & [−0.041, +0.046] & [−0.033, +0.038] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & superpixels & PR-AUC & −0.027 & [−0.092, +0.039] & [−0.080, +0.027] & inconclusive \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & superpixels & Spearman & −0.010 & [−0.028, +0.007] & [−0.025, +0.004] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & top 20\,\% & PR-AUC & +0.001 & [−0.018, +0.021] & [−0.014, +0.017] & equivalent \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & top 5\,\% & PR-AUC & +0.051 & [−0.193, +0.296] & [−0.148, +0.251] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & superpixels & PR-AUC & −0.009 & [−0.031, +0.012] & [−0.027, +0.008] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & superpixels & Spearman & −0.025 & [−0.063, +0.013] & [−0.056, +0.006] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & top 20\,\% & PR-AUC & −0.016 & [−0.041, +0.009] & [−0.036, +0.005] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & top 5\,\% & PR-AUC & +0.041 & [−0.021, +0.102] & [−0.010, +0.091] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & superpixels & PR-AUC & −0.019 & [−0.047, +0.009] & [−0.042, +0.004] & inconclusive \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & superpixels & Spearman & −0.016 & [−0.041, +0.009] & [−0.037, +0.005] & inconclusive \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & top 20\,\% & PR-AUC & +0.007 & [−0.135, +0.149] & [−0.109, +0.123] & inconclusive \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & top 5\,\% & PR-AUC & +0.142 & [−0.109, +0.392] & [−0.063, +0.346] & inconclusive \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & superpixels & PR-AUC & −0.012 & [−0.162, +0.138] & [−0.135, +0.110] & inconclusive \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & superpixels & Spearman & −0.017 & [−0.067, +0.033] & [−0.058, +0.024] & inconclusive \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & top 20\,\% & PR-AUC & +0.003 & [−0.090, +0.096] & [−0.073, +0.079] & inconclusive \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & top 5\,\% & PR-AUC & +0.067 & [−0.045, +0.180] & [−0.024, +0.159] & inconclusive \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & superpixels & PR-AUC & +0.002 & [−0.128, +0.131] & [−0.104, +0.108] & inconclusive \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & superpixels & Spearman & −0.017 & [−0.069, +0.035] & [−0.060, +0.025] & inconclusive \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & top 20\,\% & PR-AUC & +0.022 & [−0.008, +0.052] & [−0.002, +0.046] & non-inferior \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & top 5\,\% & PR-AUC & +0.006 & [−0.067, +0.078] & [−0.054, +0.065] & inconclusive \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & superpixels & PR-AUC & +0.049 & [+0.002, +0.095] & [+0.011, +0.087] & superior \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & superpixels & Spearman & +0.073 & [−0.058, +0.203] & [−0.034, +0.179] & inconclusive \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & top 20\,\% & PR-AUC & +0.024 & [−0.002, +0.050] & [+0.003, +0.046] & non-inferior \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & top 5\,\% & PR-AUC & −0.087 & [−0.422, +0.248] & [−0.360, +0.186] & inconclusive \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & superpixels & PR-AUC & +0.039 & [−0.002, +0.080] & [+0.006, +0.073] & non-inferior \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & superpixels & Spearman & +0.070 & [−0.061, +0.202] & [−0.037, +0.178] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & top 20\,\% & PR-AUC & −0.014 & [−0.076, +0.047] & [−0.065, +0.036] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & top 5\,\% & PR-AUC & +0.082 & [−0.224, +0.389] & [−0.168, +0.332] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & superpixels & PR-AUC & −0.016 & [−0.051, +0.018] & [−0.045, +0.012] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & superpixels & Spearman & +0.048 & [−0.041, +0.138] & [−0.025, +0.121] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & top 20\,\% & PR-AUC & −0.007 & [−0.046, +0.033] & [−0.039, +0.025] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & top 5\,\% & PR-AUC & +0.152 & [−0.072, +0.376] & [−0.031, +0.335] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & superpixels & PR-AUC & −0.015 & [−0.055, +0.024] & [−0.047, +0.017] & inconclusive \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & superpixels & Spearman & +0.030 & [−0.048, +0.108] & [−0.034, +0.094] & inconclusive \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & top 20\,\% & PR-AUC & +0.043 & [+0.028, +0.059] & [+0.030, +0.056] & superior$^\dagger$ \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & top 5\,\% & PR-AUC & +0.074 & [−0.054, +0.203] & [−0.030, +0.179] & inconclusive \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & superpixels & PR-AUC & +0.044 & [+0.030, +0.059] & [+0.032, +0.056] & superior$^\dagger$ \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & superpixels & Spearman & −0.017 & [−0.074, +0.041] & [−0.064, +0.030] & inconclusive \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & top 20\,\% & PR-AUC & +0.047 & [+0.013, +0.082] & [+0.019, +0.075] & superior \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & top 5\,\% & PR-AUC & +0.154 & [+0.078, +0.230] & [+0.092, +0.216] & superior$^\dagger$ \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & superpixels & PR-AUC & +0.037 & [−0.005, +0.079] & [+0.003, +0.072] & non-inferior \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & superpixels & Spearman & −0.013 & [−0.061, +0.035] & [−0.052, +0.026] & inconclusive \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & top 20\,\% & PR-AUC & +0.026 & [+0.004, +0.047] & [+0.008, +0.044] & superior \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & top 5\,\% & PR-AUC & +0.052 & [+0.010, +0.095] & [+0.018, +0.087] & superior \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & superpixels & PR-AUC & +0.022 & [−0.012, +0.057] & [−0.006, +0.050] & non-inferior \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & superpixels & Spearman & −0.009 & [−0.063, +0.045] & [−0.053, +0.035] & inconclusive \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & top 20\,\% & PR-AUC & +0.066 & [+0.002, +0.129] & [+0.013, +0.118] & superior \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & top 5\,\% & PR-AUC & +0.193 & [+0.066, +0.320] & [+0.089, +0.297] & superior$^\dagger$ \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & superpixels & PR-AUC & +0.051 & [−0.020, +0.122] & [−0.007, +0.109] & non-inferior \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & superpixels & Spearman & −0.012 & [−0.060, +0.036] & [−0.052, +0.027] & inconclusive \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & top 20\,\% & PR-AUC & +0.014 & [−0.026, +0.055] & [−0.019, +0.047] & inconclusive \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & top 5\,\% & PR-AUC & +0.035 & [−0.076, +0.145] & [−0.055, +0.125] & inconclusive \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & superpixels & PR-AUC & +0.013 & [−0.044, +0.070] & [−0.034, +0.060] & inconclusive \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & superpixels & Spearman & −0.029 & [−0.089, +0.031] & [−0.078, +0.020] & inconclusive \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & top 20\,\% & PR-AUC & +0.053 & [+0.026, +0.079] & [+0.031, +0.074] & superior$^\dagger$ \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & top 5\,\% & PR-AUC & +0.140 & [+0.072, +0.207] & [+0.085, +0.194] & superior$^\dagger$ \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & superpixels & PR-AUC & +0.048 & [−0.015, +0.111] & [−0.004, +0.100] & non-inferior \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & superpixels & Spearman & −0.019 & [−0.072, +0.034] & [−0.062, +0.024] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & top 20\,\% & PR-AUC & +0.001 & [−0.025, +0.027] & [−0.021, +0.022] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & top 5\,\% & PR-AUC & +0.048 & [−0.050, +0.145] & [−0.032, +0.127] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & superpixels & PR-AUC & −0.008 & [−0.039, +0.023] & [−0.033, +0.018] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & superpixels & Spearman & −0.013 & [−0.041, +0.015] & [−0.036, +0.010] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & top 20\,\% & PR-AUC & −0.023 & [−0.077, +0.032] & [−0.067, +0.022] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & top 5\,\% & PR-AUC & +0.002 & [−0.041, +0.046] & [−0.033, +0.038] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & superpixels & PR-AUC & −0.027 & [−0.092, +0.039] & [−0.080, +0.027] & inconclusive \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & superpixels & Spearman & −0.010 & [−0.028, +0.007] & [−0.025, +0.004] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & top 20\,\% & PR-AUC & +0.001 & [−0.018, +0.021] & [−0.014, +0.017] & equivalent \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & top 5\,\% & PR-AUC & +0.051 & [−0.193, +0.296] & [−0.148, +0.251] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & superpixels & PR-AUC & −0.009 & [−0.031, +0.012] & [−0.027, +0.008] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & superpixels & Spearman & −0.025 & [−0.063, +0.013] & [−0.056, +0.006] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & top 20\,\% & PR-AUC & −0.016 & [−0.041, +0.009] & [−0.036, +0.005] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & top 5\,\% & PR-AUC & +0.041 & [−0.021, +0.102] & [−0.010, +0.091] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & superpixels & PR-AUC & −0.019 & [−0.047, +0.009] & [−0.042, +0.004] & inconclusive \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & superpixels & Spearman & −0.016 & [−0.041, +0.009] & [−0.037, +0.005] & inconclusive \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & top 20\,\% & PR-AUC & +0.007 & [−0.135, +0.149] & [−0.109, +0.123] & inconclusive \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & top 5\,\% & PR-AUC & +0.142 & [−0.109, +0.392] & [−0.063, +0.346] & inconclusive \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & superpixels & PR-AUC & −0.012 & [−0.162, +0.138] & [−0.135, +0.110] & inconclusive \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & superpixels & Spearman & −0.017 & [−0.067, +0.033] & [−0.058, +0.024] & inconclusive \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & top 20\,\% & PR-AUC & +0.003 & [−0.090, +0.096] & [−0.073, +0.079] & inconclusive \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & top 5\,\% & PR-AUC & +0.067 & [−0.045, +0.180] & [−0.024, +0.159] & inconclusive \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & superpixels & PR-AUC & +0.002 & [−0.128, +0.131] & [−0.104, +0.108] & inconclusive \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & superpixels & Spearman & −0.017 & [−0.069, +0.035] & [−0.060, +0.025] & inconclusive \\
 \multicolumn{10}{@{}l}{\textbf{F3. Exploratory comparisons with larger buffers, driver inputs (Holm family of 12 tests)}}\\[2pt]
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & top 20\,\% & PR-AUC & −0.018 & [−0.083, +0.047] & [−0.071, +0.035] & inconclusive \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & top 5\,\% & PR-AUC & −0.027 & [−0.264, +0.210] & [−0.221, +0.166] & inconclusive \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & superpixels & PR-AUC & −0.028 & [−0.080, +0.024] & [−0.071, +0.015] & inconclusive \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & superpixels & Spearman & +0.010 & [−0.027, +0.046] & [−0.020, +0.040] & inconclusive \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & top 20\,\% & PR-AUC & +0.015 & [−0.013, +0.044] & [−0.008, +0.039] & non-inferior \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & top 5\,\% & PR-AUC & +0.173 & [+0.047, +0.299] & [+0.071, +0.276] & superior$^\dagger$ \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & superpixels & PR-AUC & +0.008 & [−0.017, +0.033] & [−0.013, +0.029] & non-inferior \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & superpixels & Spearman & +0.007 & [−0.026, +0.040] & [−0.020, +0.034] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & top 20\,\% & PR-AUC & +0.127 & [−0.177, +0.431] & [−0.121, +0.375] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & top 5\,\% & PR-AUC & +0.162 & [−0.382, +0.707] & [−0.282, +0.607] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & superpixels & PR-AUC & +0.163 & [−0.223, +0.548] & [−0.152, +0.477] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & superpixels & Spearman & +0.048 & [−0.020, +0.116] & [−0.007, +0.103] & non-inferior \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & top 20\,\% & PR-AUC & +0.111 & [−0.382, +0.605] & [−0.291, +0.514] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & top 5\,\% & PR-AUC & +0.072 & [−0.751, +0.894] & [−0.600, +0.743] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & superpixels & PR-AUC & +0.080 & [−0.446, +0.607] & [−0.349, +0.510] & inconclusive \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & superpixels & Spearman & +0.057 & [−0.039, +0.153] & [−0.021, +0.135] & inconclusive \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & top 20\,\% & PR-AUC & +0.147 & [−0.366, +0.659] & [−0.272, +0.565] & inconclusive \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & top 5\,\% & PR-AUC & +0.079 & [+0.005, +0.153] & [+0.019, +0.139] & superior \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & superpixels & PR-AUC & +0.063 & [+0.023, +0.102] & [+0.030, +0.095] & superior$^\dagger$ \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & superpixels & Spearman & +0.264 & [−0.072, +0.599] & [−0.010, +0.538] & inconclusive \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & top 20\,\% & PR-AUC & +0.130 & [−0.422, +0.682] & [−0.320, +0.580] & inconclusive \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & top 5\,\% & PR-AUC & +0.065 & [−0.001, +0.131] & [+0.011, +0.118] & non-inferior \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & superpixels & PR-AUC & +0.015 & [−0.028, +0.059] & [−0.020, +0.051] & inconclusive \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & superpixels & Spearman & +0.353 & [−0.014, +0.719] & [+0.053, +0.652] & non-inferior \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & top 20\,\% & PR-AUC & −0.018 & [−0.083, +0.047] & [−0.071, +0.035] & inconclusive \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & top 5\,\% & PR-AUC & −0.027 & [−0.264, +0.210] & [−0.221, +0.166] & inconclusive \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & superpixels & PR-AUC & −0.028 & [−0.080, +0.024] & [−0.071, +0.015] & inconclusive \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & superpixels & Spearman & +0.010 & [−0.027, +0.046] & [−0.020, +0.040] & inconclusive \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & top 20\,\% & PR-AUC & +0.015 & [−0.013, +0.044] & [−0.008, +0.039] & non-inferior \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & top 5\,\% & PR-AUC & +0.173 & [+0.047, +0.299] & [+0.071, +0.276] & superior$^\dagger$ \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & superpixels & PR-AUC & +0.008 & [−0.017, +0.033] & [−0.013, +0.029] & non-inferior \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & superpixels & Spearman & +0.007 & [−0.026, +0.040] & [−0.020, +0.034] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & top 20\,\% & PR-AUC & +0.127 & [−0.177, +0.431] & [−0.121, +0.375] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & top 5\,\% & PR-AUC & +0.162 & [−0.382, +0.707] & [−0.282, +0.607] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & superpixels & PR-AUC & +0.163 & [−0.223, +0.548] & [−0.152, +0.477] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & superpixels & Spearman & +0.048 & [−0.020, +0.116] & [−0.007, +0.103] & non-inferior \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & top 20\,\% & PR-AUC & +0.111 & [−0.382, +0.605] & [−0.291, +0.514] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & top 5\,\% & PR-AUC & +0.072 & [−0.751, +0.894] & [−0.600, +0.743] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & superpixels & PR-AUC & +0.080 & [−0.446, +0.607] & [−0.349, +0.510] & inconclusive \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & superpixels & Spearman & +0.057 & [−0.039, +0.153] & [−0.021, +0.135] & inconclusive \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & top 20\,\% & PR-AUC & +0.147 & [−0.366, +0.659] & [−0.272, +0.565] & inconclusive \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & top 5\,\% & PR-AUC & +0.079 & [+0.005, +0.153] & [+0.019, +0.139] & superior \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & superpixels & PR-AUC & +0.063 & [+0.023, +0.102] & [+0.030, +0.095] & superior$^\dagger$ \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & superpixels & Spearman & +0.264 & [−0.072, +0.599] & [−0.010, +0.538] & inconclusive \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & top 20\,\% & PR-AUC & +0.130 & [−0.422, +0.682] & [−0.320, +0.580] & inconclusive \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & top 5\,\% & PR-AUC & +0.065 & [−0.001, +0.131] & [+0.011, +0.118] & non-inferior \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & superpixels & PR-AUC & +0.015 & [−0.028, +0.059] & [−0.020, +0.051] & inconclusive \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & superpixels & Spearman & +0.353 & [−0.014, +0.719] & [+0.053, +0.652] & non-inferior \\
 \multicolumn{10}{@{}l}{\textbf{F4. Predictions of the initial design, with its pre-processing (Holm family of 18 tests)}}\\[2pt]
-H1 & Fusion T+E+S & Best single source & 1402 & top 20\,\% & PR-AUC & −0.016 & [−0.092, +0.061] & [−0.078, +0.047] & inconclusive \\
-H1 & Fusion T+E+S & Best single source & 1402 & top 5\,\% & PR-AUC & −0.063 & [−0.096, −0.030] & [−0.090, −0.036] & inferior \\
-H1 & Fusion T+E+S & Best single source & 1402 & superpixels & PR-AUC & −0.019 & [−0.123, +0.086] & [−0.104, +0.067] & inconclusive \\
-H1 & Fusion T+E+S & Best single source & 1402 & superpixels & Spearman & −0.019 & [−0.072, +0.034] & [−0.063, +0.024] & inconclusive \\
-H1 & Fusion T+E+S & Best single source & 1403 & top 20\,\% & PR-AUC & +0.041 & [−0.016, +0.099] & [−0.006, +0.089] & non-inferior \\
-H1 & Fusion T+E+S & Best single source & 1403 & top 5\,\% & PR-AUC & +0.137 & [−0.212, +0.486] & [−0.148, +0.422] & inconclusive \\
-H1 & Fusion T+E+S & Best single source & 1403 & superpixels & PR-AUC & +0.050 & [−0.031, +0.131] & [−0.016, +0.117] & inconclusive \\
-H1 & Fusion T+E+S & Best single source & 1403 & superpixels & Spearman & −0.027 & [−0.093, +0.039] & [−0.081, +0.027] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & top 20\,\% & PR-AUC & +0.017 & [−0.025, +0.060] & [−0.017, +0.052] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & top 5\,\% & PR-AUC & +0.049 & [−0.024, +0.122] & [−0.010, +0.108] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & superpixels & PR-AUC & +0.016 & [−0.033, +0.065] & [−0.024, +0.056] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & superpixels & Spearman & +0.024 & [−0.022, +0.070] & [−0.014, +0.061] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & top 20\,\% & PR-AUC & +0.028 & [+0.009, +0.047] & [+0.012, +0.043] & superior \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & top 5\,\% & PR-AUC & +0.127 & [+0.085, +0.170] & [+0.093, +0.162] & superior$^\dagger$ \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & superpixels & PR-AUC & +0.027 & [−0.029, +0.082] & [−0.018, +0.072] & inconclusive \\
-H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & superpixels & Spearman & +0.039 & [−0.040, +0.117] & [−0.025, +0.103] & inconclusive \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & top 20\,\% & PR-AUC & +0.005 & [−0.061, +0.071] & [−0.048, +0.059] & inconclusive \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & top 5\,\% & PR-AUC & +0.033 & [−0.057, +0.123] & [−0.040, +0.107] & inconclusive \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & superpixels & PR-AUC & −0.002 & [−0.072, +0.067] & [−0.059, +0.054] & inconclusive \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1402 & superpixels & Spearman & −0.029 & [−0.095, +0.038] & [−0.083, +0.026] & inconclusive \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & top 20\,\% & PR-AUC & +0.038 & [−0.001, +0.077] & [+0.006, +0.070] & non-inferior \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & top 5\,\% & PR-AUC & +0.100 & [−0.010, +0.209] & [+0.010, +0.189] & non-inferior \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & superpixels & PR-AUC & +0.025 & [+0.008, +0.042] & [+0.011, +0.039] & superior \\
-P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 1403 & superpixels & Spearman & −0.018 & [−0.074, +0.037] & [−0.064, +0.027] & inconclusive \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & top 20\,\% & PR-AUC & −0.005 & [−0.034, +0.024] & [−0.029, +0.019] & inconclusive \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & top 5\,\% & PR-AUC & +0.025 & [−0.011, +0.061] & [−0.005, +0.055] & non-inferior \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & superpixels & PR-AUC & +0.002 & [−0.016, +0.020] & [−0.012, +0.017] & equivalent \\
-H1c & GNN 4L, T+E+S & GNN 4L, E only & 1404 & superpixels & Spearman & −0.018 & [−0.051, +0.016] & [−0.045, +0.010] & inconclusive \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & top 20\,\% & PR-AUC & +0.019 & [−0.009, +0.046] & [−0.004, +0.041] & non-inferior \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & top 5\,\% & PR-AUC & +0.073 & [−0.060, +0.206] & [−0.036, +0.182] & inconclusive \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & superpixels & PR-AUC & +0.011 & [−0.025, +0.047] & [−0.018, +0.040] & inconclusive \\
-H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & superpixels & Spearman & +0.034 & [−0.033, +0.101] & [−0.020, +0.088] & inconclusive \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & top 20\,\% & PR-AUC & −0.017 & [−0.136, +0.102] & [−0.114, +0.080] & inconclusive \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & top 5\,\% & PR-AUC & −0.008 & [−0.382, +0.367] & [−0.313, +0.298] & inconclusive \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & superpixels & PR-AUC & −0.026 & [−0.155, +0.103] & [−0.131, +0.079] & inconclusive \\
-P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 1404 & superpixels & Spearman & +0.010 & [−0.021, +0.040] & [−0.016, +0.035] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & top 20\,\% & PR-AUC & −0.016 & [−0.092, +0.061] & [−0.078, +0.047] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & top 5\,\% & PR-AUC & −0.063 & [−0.096, −0.030] & [−0.090, −0.036] & inferior \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & superpixels & PR-AUC & −0.019 & [−0.123, +0.086] & [−0.104, +0.067] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2023--24 & superpixels & Spearman & −0.019 & [−0.072, +0.034] & [−0.063, +0.024] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & top 20\,\% & PR-AUC & +0.041 & [−0.016, +0.099] & [−0.006, +0.089] & non-inferior \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & top 5\,\% & PR-AUC & +0.137 & [−0.212, +0.486] & [−0.148, +0.422] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & superpixels & PR-AUC & +0.050 & [−0.031, +0.131] & [−0.016, +0.117] & inconclusive \\
+H1 & Fusion T+E+S & Best single source & 2024--25 & superpixels & Spearman & −0.027 & [−0.093, +0.039] & [−0.081, +0.027] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & top 20\,\% & PR-AUC & +0.017 & [−0.025, +0.060] & [−0.017, +0.052] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & top 5\,\% & PR-AUC & +0.049 & [−0.024, +0.122] & [−0.010, +0.108] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & superpixels & PR-AUC & +0.016 & [−0.033, +0.065] & [−0.024, +0.056] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & superpixels & Spearman & +0.024 & [−0.022, +0.070] & [−0.014, +0.061] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & top 20\,\% & PR-AUC & +0.028 & [+0.009, +0.047] & [+0.012, +0.043] & superior \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & top 5\,\% & PR-AUC & +0.127 & [+0.085, +0.170] & [+0.093, +0.162] & superior$^\dagger$ \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & superpixels & PR-AUC & +0.027 & [−0.029, +0.082] & [−0.018, +0.072] & inconclusive \\
+H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & superpixels & Spearman & +0.039 & [−0.040, +0.117] & [−0.025, +0.103] & inconclusive \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & top 20\,\% & PR-AUC & +0.005 & [−0.061, +0.071] & [−0.048, +0.059] & inconclusive \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & top 5\,\% & PR-AUC & +0.033 & [−0.057, +0.123] & [−0.040, +0.107] & inconclusive \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & superpixels & PR-AUC & −0.002 & [−0.072, +0.067] & [−0.059, +0.054] & inconclusive \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2023--24 & superpixels & Spearman & −0.029 & [−0.095, +0.038] & [−0.083, +0.026] & inconclusive \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & top 20\,\% & PR-AUC & +0.038 & [−0.001, +0.077] & [+0.006, +0.070] & non-inferior \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & top 5\,\% & PR-AUC & +0.100 & [−0.010, +0.209] & [+0.010, +0.189] & non-inferior \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & superpixels & PR-AUC & +0.025 & [+0.008, +0.042] & [+0.011, +0.039] & superior \\
+P2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km (init.) & 2024--25 & superpixels & Spearman & −0.018 & [−0.074, +0.037] & [−0.064, +0.027] & inconclusive \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & top 20\,\% & PR-AUC & −0.005 & [−0.034, +0.024] & [−0.029, +0.019] & inconclusive \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & top 5\,\% & PR-AUC & +0.025 & [−0.011, +0.061] & [−0.005, +0.055] & non-inferior \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & superpixels & PR-AUC & +0.002 & [−0.016, +0.020] & [−0.012, +0.017] & equivalent \\
+H1c & GNN 4L, T+E+S & GNN 4L, E only & 2025--26 & superpixels & Spearman & −0.018 & [−0.051, +0.016] & [−0.045, +0.010] & inconclusive \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & top 20\,\% & PR-AUC & +0.019 & [−0.009, +0.046] & [−0.004, +0.041] & non-inferior \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & top 5\,\% & PR-AUC & +0.073 & [−0.060, +0.206] & [−0.036, +0.182] & inconclusive \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & superpixels & PR-AUC & +0.011 & [−0.025, +0.047] & [−0.018, +0.040] & inconclusive \\
+H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & superpixels & Spearman & +0.034 & [−0.033, +0.101] & [−0.020, +0.088] & inconclusive \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & top 20\,\% & PR-AUC & −0.017 & [−0.136, +0.102] & [−0.114, +0.080] & inconclusive \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & top 5\,\% & PR-AUC & −0.008 & [−0.382, +0.367] & [−0.313, +0.298] & inconclusive \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & superpixels & PR-AUC & −0.026 & [−0.155, +0.103] & [−0.131, +0.079] & inconclusive \\
+P2c\_reach & GNN 5L, 37.8 km & SLX-OLS, 22.7 km (init.) & 2025--26 & superpixels & Spearman & +0.010 & [−0.021, +0.040] & [−0.016, +0.035] & inconclusive \\
 \end{longtable}
 
 \tabno{S3c}
@@ -439,74 +440,74 @@ ID & Candidate & Reference & Year & Metric & Mean $\Delta$ & Min $\Delta$ & Max 
 \bottomrule
 \endfoot
 \multicolumn{8}{@{}l}{\textbf{F1. Registered comparisons (Holm family of 22 tests)}}\\[2pt]
-PA\_H1 & Fusion T+E+S & E only & 1402 & PR-AUC & +0.008 & −0.021 & +0.064 \\
-PA\_H1 & Fusion T+E+S & E only & 1402 & Spearman & −0.022 & −0.042 & −0.008 \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & PR-AUC & +0.045 & −0.021 & +0.087 \\
-PA\_H1 & Fusion T+E+S & E only & 1403 & Spearman & −0.025 & −0.032 & −0.018 \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & PR-AUC & +0.013 & −0.116 & +0.074 \\
-PA\_H1\_drivers & Fusion T+E & E only & 1402 & Spearman & −0.027 & −0.036 & −0.017 \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & PR-AUC & +0.020 & −0.142 & +0.099 \\
-PA\_H1\_drivers & Fusion T+E & E only & 1403 & Spearman & −0.027 & −0.037 & −0.009 \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & PR-AUC & +0.008 & −0.015 & +0.043 \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1402 & Spearman & +0.021 & +0.014 & +0.026 \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & PR-AUC & +0.013 & −0.034 & +0.068 \\
-PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 1403 & Spearman & +0.030 & +0.021 & +0.035 \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & PR-AUC & −0.010 & −0.033 & +0.025 \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1402 & Spearman & −0.005 & −0.012 & +0.000 \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & PR-AUC & +0.016 & −0.032 & +0.070 \\
-PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 1403 & Spearman & +0.006 & −0.004 & +0.010 \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & PR-AUC & −0.025 & −0.043 & +0.003 \\
-PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 1404 & Spearman & −0.010 & −0.015 & −0.003 \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & PR-AUC & +0.005 & −0.120 & +0.066 \\
-PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 1404 & Spearman & +0.024 & +0.017 & +0.027 \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & PR-AUC & −0.045 & −0.169 & +0.017 \\
-PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 1404 & Spearman & −0.001 & −0.007 & +0.003 \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & PR-AUC & +0.008 & −0.021 & +0.064 \\
+PA\_H1 & Fusion T+E+S & E only & 2023--24 & Spearman & −0.022 & −0.042 & −0.008 \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & PR-AUC & +0.045 & −0.021 & +0.087 \\
+PA\_H1 & Fusion T+E+S & E only & 2024--25 & Spearman & −0.025 & −0.032 & −0.018 \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & PR-AUC & +0.013 & −0.116 & +0.074 \\
+PA\_H1\_drivers & Fusion T+E & E only & 2023--24 & Spearman & −0.027 & −0.036 & −0.017 \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & PR-AUC & +0.020 & −0.142 & +0.099 \\
+PA\_H1\_drivers & Fusion T+E & E only & 2024--25 & Spearman & −0.027 & −0.037 & −0.009 \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & PR-AUC & +0.008 & −0.015 & +0.043 \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2023--24 & Spearman & +0.021 & +0.014 & +0.026 \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & PR-AUC & +0.013 & −0.034 & +0.068 \\
+PA\_H2 & GNN 3L, 22.7 km & SLX-GBM, 12.6 km & 2024--25 & Spearman & +0.030 & +0.021 & +0.035 \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & PR-AUC & −0.010 & −0.033 & +0.025 \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2023--24 & Spearman & −0.005 & −0.012 & +0.000 \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & PR-AUC & +0.016 & −0.032 & +0.070 \\
+PA\_H2\_reach & GNN 3L, 22.7 km & SLX-GBM, 37.8 km & 2024--25 & Spearman & +0.006 & −0.004 & +0.010 \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & PR-AUC & −0.025 & −0.043 & +0.003 \\
+PA\_H1c & GNN 4L, 30.3 km & GNN 4L, E only & 2025--26 & Spearman & −0.010 & −0.015 & −0.003 \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & PR-AUC & +0.005 & −0.120 & +0.066 \\
+PA\_H2c & GNN 5L, 37.8 km & SLX-RF, 12.6 km & 2025--26 & Spearman & +0.024 & +0.017 & +0.027 \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & PR-AUC & −0.045 & −0.169 & +0.017 \\
+PA\_H2c\_all & GNN 5L, 37.8 km & SLX-OLS, 22.7 km & 2025--26 & Spearman & −0.001 & −0.007 & +0.003 \\
 \multicolumn{8}{@{}l}{\textbf{F2. Exploratory comparisons at equal reach (Holm family of 32 tests)}}\\[2pt]
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & PR-AUC & −0.008 & −0.032 & +0.011 \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1402 & Spearman & +0.028 & +0.023 & +0.036 \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & PR-AUC & −0.041 & −0.136 & +0.022 \\
-PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 1403 & Spearman & +0.033 & +0.026 & +0.041 \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & PR-AUC & +0.026 & −0.029 & +0.073 \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1402 & Spearman & +0.017 & +0.010 & +0.022 \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & PR-AUC & +0.031 & −0.027 & +0.112 \\
-PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 1403 & Spearman & +0.014 & +0.005 & +0.022 \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & PR-AUC & +0.039 & +0.016 & +0.073 \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & Spearman & +0.007 & +0.000 & +0.012 \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & PR-AUC & +0.035 & −0.012 & +0.090 \\
-PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & Spearman & +0.008 & −0.001 & +0.013 \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & PR-AUC & +0.007 & −0.025 & +0.024 \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1402 & Spearman & +0.006 & +0.001 & +0.010 \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & PR-AUC & +0.073 & −0.032 & +0.121 \\
-PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 1403 & Spearman & +0.012 & +0.007 & +0.017 \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & PR-AUC & −0.007 & −0.046 & +0.014 \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1402 & Spearman & −0.008 & −0.015 & −0.003 \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & PR-AUC & +0.055 & +0.014 & +0.095 \\
-PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 1403 & Spearman & +0.005 & −0.004 & +0.009 \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & PR-AUC & +0.021 & −0.002 & +0.056 \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1402 & Spearman & −0.003 & −0.010 & +0.002 \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & PR-AUC & −0.015 & −0.063 & +0.039 \\
-PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 1403 & Spearman & −0.005 & −0.015 & −0.001 \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & PR-AUC & +0.037 & −0.002 & +0.058 \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1402 & Spearman & −0.011 & −0.019 & −0.006 \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & PR-AUC & +0.011 & −0.030 & +0.051 \\
-PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 1403 & Spearman & −0.007 & −0.016 & −0.004 \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & PR-AUC & +0.060 & +0.041 & +0.087 \\
-PR\_c1404\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 1404 & Spearman & −0.008 & −0.014 & −0.001 \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & PR-AUC & +0.008 & −0.117 & +0.069 \\
-PR\_c1404\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 1404 & Spearman & −0.003 & −0.010 & +0.000 \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & PR-AUC & −0.008 & −0.032 & +0.011 \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2023--24 & Spearman & +0.028 & +0.023 & +0.036 \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & PR-AUC & −0.041 & −0.136 & +0.022 \\
+PR\_depth\_L1 & GNN 1L, 7.6 km & SLX-RF, 7.6 km & 2024--25 & Spearman & +0.033 & +0.026 & +0.041 \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & PR-AUC & +0.026 & −0.029 & +0.073 \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2023--24 & Spearman & +0.017 & +0.010 & +0.022 \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & PR-AUC & +0.031 & −0.027 & +0.112 \\
+PR\_depth\_L2 & GNN 2L, 15.1 km & SLX-OLS, 15.1 km & 2024--25 & Spearman & +0.014 & +0.005 & +0.022 \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & PR-AUC & +0.039 & +0.016 & +0.073 \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & Spearman & +0.007 & +0.000 & +0.012 \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & PR-AUC & +0.035 & −0.012 & +0.090 \\
+PR\_depth\_L3 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & Spearman & +0.008 & −0.001 & +0.013 \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & PR-AUC & +0.007 & −0.025 & +0.024 \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2023--24 & Spearman & +0.006 & +0.001 & +0.010 \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & PR-AUC & +0.073 & −0.032 & +0.121 \\
+PR\_depth\_L4 & GNN 4L, 30.3 km & SLX-GBM, 30.3 km & 2024--25 & Spearman & +0.012 & +0.007 & +0.017 \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & PR-AUC & −0.007 & −0.046 & +0.014 \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2023--24 & Spearman & −0.008 & −0.015 & −0.003 \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & PR-AUC & +0.055 & +0.014 & +0.095 \\
+PR\_depth\_L5 & GNN 5L, 37.8 km & SLX-GBM, 37.8 km & 2024--25 & Spearman & +0.005 & −0.004 & +0.009 \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & PR-AUC & +0.021 & −0.002 & +0.056 \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2023--24 & Spearman & −0.003 & −0.010 & +0.002 \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & PR-AUC & −0.015 & −0.063 & +0.039 \\
+PR\_graph\_r23 & GNN 3L, 22.7 km & No-graph, 22.7 km & 2024--25 & Spearman & −0.005 & −0.015 & −0.001 \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & PR-AUC & +0.037 & −0.002 & +0.058 \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2023--24 & Spearman & −0.011 & −0.019 & −0.006 \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & PR-AUC & +0.011 & −0.030 & +0.051 \\
+PR\_graph\_r38 & GNN 5L, 37.8 km & No-graph, 37.8 km & 2024--25 & Spearman & −0.007 & −0.016 & −0.004 \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & PR-AUC & +0.060 & +0.041 & +0.087 \\
+PR\_held\_r30 & GNN 4L, 30.3 km & SLX-OLS, 30.3 km & 2025--26 & Spearman & −0.008 & −0.014 & −0.001 \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & PR-AUC & +0.008 & −0.117 & +0.069 \\
+PR\_held\_r38 & GNN 5L, 37.8 km & SLX-RF, 37.8 km & 2025--26 & Spearman & −0.003 & −0.010 & +0.000 \\
 \multicolumn{8}{@{}l}{\textbf{F3. Exploratory comparisons with larger buffers, driver inputs (Holm family of 12 tests)}}\\[2pt]
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & PR-AUC & −0.042 & −0.075 & −0.007 \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & Spearman & −0.001 & −0.005 & +0.003 \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & PR-AUC & +0.056 & +0.029 & +0.073 \\
-PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & Spearman & +0.004 & −0.001 & +0.009 \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & PR-AUC & +0.155 & +0.080 & +0.239 \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1402 & Spearman & +0.047 & +0.032 & +0.055 \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & PR-AUC & +0.085 & +0.042 & +0.178 \\
-PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 1403 & Spearman & +0.058 & +0.046 & +0.065 \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & PR-AUC & +0.051 & −0.175 & +0.138 \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1402 & Spearman & +0.407 & +0.270 & +0.466 \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & PR-AUC & +0.086 & −0.104 & +0.187 \\
-PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & Spearman & +0.549 & +0.340 & +0.630 \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & PR-AUC & −0.042 & −0.075 & −0.007 \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & Spearman & −0.001 & −0.005 & +0.003 \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & PR-AUC & +0.056 & +0.029 & +0.073 \\
+PR\_buffer02 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & Spearman & +0.004 & −0.001 & +0.009 \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & PR-AUC & +0.155 & +0.080 & +0.239 \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2023--24 & Spearman & +0.047 & +0.032 & +0.055 \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & PR-AUC & +0.085 & +0.042 & +0.178 \\
+PR\_buffer10 & GNN 3L, 22.7 km & SLX-GBM, 22.7 km & 2024--25 & Spearman & +0.058 & +0.046 & +0.065 \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & PR-AUC & +0.051 & −0.175 & +0.138 \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2023--24 & Spearman & +0.407 & +0.270 & +0.466 \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & PR-AUC & +0.086 & −0.104 & +0.187 \\
+PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 2024--25 & Spearman & +0.549 & +0.340 & +0.630 \\
 \end{longtable}
 \end{landscape}
 \restoregeometry
@@ -514,7 +515,7 @@ PR\_buffer20 & GNN 3L, 22.7 km & SLX-OLS, 22.7 km & 1403 & Spearman & +0.549 & +
 \clearpage
 \section*{S3 Predictor layers (Table S4)}
 
-All layers are on the 1/120° grid of the article (72 × 126 cells). The development years are 1402 and 1403. No inventory exists yet for 1404, so the held-out year uses the 1403 inventory and traffic layers, with its own station, weather and night-light data. The traffic and energy layers are estimates, not measurements. Every spatially varying layer also enters the SLX models and the no-graph network as box means (Section 3.1 of the article).
+All layers are on the 1/120° grid of the article (72 × 126 cells). The development years are 2023--24 and 2024--25. No inventory exists yet for 2025--26, so the held-out year uses the 2024--25 inventory and traffic layers, with its own station, weather and night-light data. The traffic and energy layers are estimates, not measurements. Every spatially varying layer also enters the SLX models and the no-graph network as box means (Section 3.1 of the article).
 
 \tabno{S4}
 {\footnotesize
@@ -539,9 +540,9 @@ Energy & Residential and commercial CO₂ & Monthly & Same inventory; monthly sh
  & Heating degree-days (base 18 °C) & Monthly & City-wide monthly value, the same in every cell \\
 Pollution & CO from the municipal monitoring network & Monthly & Daily means at 28 stations averaged to months (station-months with fewer than 15 valid days dropped), then interpolated by inverse distance (power 2, minimum distance 0.1 km); rebuilt in every fold without the stations within 2 km of the test block \\
 Context & Population, total and non-residential building volume & Static & GHSL 2020 at 100 m, summed to 1-km cells; the same for every year; $\log(1+x)$ \\
- & Night lights & Annual & Mean VIIRS monthly radiance (\texttt{avg\_rad}) from March to February of the Gregorian year that overlaps the Solar Hijri year most; negative values set to 0; $\log(1+x)$ \\
+ & Night lights & Annual & Mean VIIRS monthly radiance (\texttt{avg\_rad}) from March to February (March 2023 to February 2024 for 2023--24); negative values set to 0; $\log(1+x)$ \\
  & Industrial land share & Static & Share of each cell covered by OpenStreetMap industrial and power land use, areas in UTM zone 39N \\
- & Temperature and wind speed & Monthly & ERA5-Land daily means over the city averaged to months, the same in every cell; temperature with a constant bias correction. The 1404 values come from a later ERA5-Land export over a different area, mapped onto the earlier one by a linear fit on the overlapping days (correlation 0.999 for temperature and 0.85 for wind) \\
+ & Temperature and wind speed & Monthly & ERA5-Land daily means over the city averaged to months, the same in every cell; temperature with a constant bias correction. The 2025--26 values come from a later ERA5-Land export over a different area, mapped onto the earlier one by a linear fit on the overlapping days (correlation 0.999 for temperature and 0.85 for wind) \\
 \end{longtable}}
 \noindent{\scriptsize IPCC, Intergovernmental Panel on Climate Change; GHSL, Global Human Settlement Layer; VIIRS, Visible Infrared Imaging Radiometer Suite; ERA5-Land, land component of the fifth-generation reanalysis of the European Centre for Medium-Range Weather Forecasts\par}
 
@@ -577,17 +578,17 @@ Hardware & Networks on one NVIDIA RTX 4080 GPU; SLX models, the physical operato
 
 \section*{S5 Runs of RQ1 (Table S6)}
 
-The registration of RQ1 fixed the rule for the reference (the single input group with the highest mean PR-AUC over 1402 and 1403), not the group; under this rule the reference was energy. On the held-out year the registered design compares four-layer GNNs, with energy as the pre-specified single source. Every network also receives the context group. The pair energy + stations scored highest in cross-validation but was not part of a registered comparison and was not tested.
+The registration of RQ1 fixed the rule for the reference (the single input group with the highest mean PR-AUC over 2023--24 and 2024--25), not the group; under this rule the reference was energy. On the held-out year the registered design compares four-layer GNNs, with energy as the pre-specified single source. Every network also receives the context group. The pair energy + stations scored highest in cross-validation but was not part of a registered comparison and was not tested.
 
 \tabno{S6}
 \begin{table}[h]
-\caption{Five-seed ensembles of the RQ1 networks. Cross-validation (1402 / 1403): gated no-graph networks with box means up to 7.6 km. Held-out year 1404: gated four-layer GNNs (30.3 km). The traffic and energy layers are estimates}\label{tab:s4}
+\caption{Five-seed ensembles of the RQ1 networks. Cross-validation (2023--24 / 2024--25): gated no-graph networks with box means up to 7.6 km. Held-out year 2025--26: gated four-layer GNNs (30.3 km). The traffic and energy layers are estimates}\label{tab:s4}
 \footnotesize
 \begin{tabular}{@{}L{5.2cm}ll@{}}
 \toprule
 Input groups besides context & PR-AUC & Spearman \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Cross-validation, 1402 / 1403}} \\
+\multicolumn{3}{@{}l}{\textit{Cross-validation, 2023--24 / 2024--25}} \\
 Traffic & 0.683 / 0.585 & 0.893 / 0.886 \\
 Energy & 0.770 / 0.757 & 0.918 / 0.927 \\
 Stations & 0.715 / 0.726 & 0.914 / 0.921 \\
@@ -597,7 +598,7 @@ Energy + stations & 0.793 / 0.824 & 0.922 / 0.930 \\
 Traffic + energy + stations & 0.792 / 0.797 & 0.898 / 0.906 \\
 None (context only) & 0.576 / 0.592 & 0.914 / 0.914 \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{Held-out year 1404}} \\
+\multicolumn{3}{@{}l}{\textit{Held-out year 2025--26}} \\
 Traffic & 0.768 & 0.930 \\
 Energy & 0.796 & 0.939 \\
 Stations & 0.770 & 0.932 \\
