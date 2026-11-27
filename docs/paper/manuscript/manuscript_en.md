@@ -143,7 +143,7 @@ million people at the foot of the Alborz mountains with one of the highest NO₂
 (Huber et al., 2026). RQ1 asks whether fusing traffic, energy and station data improves the maps over the best single
 source. RQ2 asks whether a GNN improves on conventional spatial models, and whether any improvement comes from the graph
 or from reach. RQ2 is the main question of this paper; RQ1 is answered with the same models and the same evaluation,
-and its result is explained by the same scale argument. Our contribution is a reach-matched evaluation: SLX baselines, and the same network without a graph, are
+and its result is consistent with the same scale argument. Our contribution is a reach-matched evaluation: SLX baselines, and the same network without a graph, are
 given the GNN's reach, and reach is varied for all of them, under spatial block cross-validation and on a held-out
 year. Matching is by maximum nominal reach: the models see up to the same distance, though not always the same cells. We
 relate the reach at which skill levels off to the correlation length of the target, quantify how seed
