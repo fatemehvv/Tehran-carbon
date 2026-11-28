@@ -9,6 +9,9 @@ caption of Table 21 changed), then build_rq12.py for the review copy. The items 
 
   A2  3-4-2: the yellow note under Table 3 replaced: the energy and transport statistics come from the public data
       portals of Tehran Municipality (the student's answer); applied later than the others: apply_fixes.py <dir> A2
+  A3  3-4-2: the temperature bias correction: 3.49 C, the constant of column bias_delta_C of
+      weather/weather_daily_era5_both.csv (set in the first phase), and what it does (annual mean 1402 from 14.4 to
+      17.8 C; no effect on the standardised temperature; heating degree-days of 1402 from 2335 to 1631)
   A4  3-4-5: the speed -> fuel factor (speed_fuel.py of the first phase) described, with a new reference
       (Barth and Boriboonsomsin 2008) that becomes [157]; references 157-166 move to 158-167
   B1  4-2-5, Table 10, 4-3-1: the question 1 comparator is the single domain with the best mean over the two years
@@ -48,6 +51,11 @@ SPEED_FUEL = (
 DATA_NOTE = ("آمار انرژی و حمل‌ونقل این جدول از درگاه‌های دادۀ عمومی شهرداری تهران دریافت شد؛ ستون منبع، نام هر "
              "مجموعۀ آماری را نشان می‌دهد.")
 
+BIAS_VALUE = "برابر ۳٫۴۹ درجۀ سلسیوس که در مرحلۀ نخست پژوهش تعیین شد"
+BIAS_EFFECT = (" این تصحیح میانگین سالانۀ دمای ارا۵–لند را در ۱۴۰۲ از ۱۴٫۴ به ۱۷٫۸ درجه می‌رساند. چون همۀ ویژگی‌ها پیش "
+               "از آموزش استاندارد می‌شوند، تصحیح ثابت بر ویژگی دما اثری ندارد و تنها درجه–روز گرمایش را تغییر می‌دهد "
+               "(در ۱۴۰۲ از ۲۳۳۵ به ۱۶۳۱ درجه–روز).")
+
 ANSWERS_INTRO = "پاسخ کوتاه هر پرسش:"
 ANSWERS = [
     ("پرسش اول:", " همجوشی دروازه‌ای بهترین شیوۀ همجوشی بود، ولی همجوشی سه حوزه در هیچ آزمونی به‌طور قطعی از بهترین "
@@ -81,7 +89,7 @@ def replace_text(seg, old, new):
     return seg
 
 
-ALL = ("A2", "A4", "B1", "B2", "B3", "B4", "B5", "B6", "C2", "C3")
+ALL = ("A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "B6", "C2", "C3")
 
 
 def main(D, want):
@@ -180,6 +188,16 @@ def main(D, want):
         assert P[i].count('<w:highlight w:val="yellow"/>') == 1 and P[i].count("<w:t>") == 1
         new[i] = re.sub(r"<w:t>[^<]*</w:t>", lambda m: f"<w:t>{esc(DATA_NOTE)}</w:t>",
                         P[i].replace('<w:highlight w:val="yellow"/>', ""))
+
+    # ---- A3: temperature bias correction
+    if "A3" in want:
+        i = one(lambda p: "(مقدار و مبنای این تصحیح را ذکر کنید)" in ptext(p), "temperature note")
+        run = re.search(r'<w:r>(?:(?!</w:r>).)*?\(مقدار و مبنای این تصحیح را ذکر کنید\)(?:(?!</w:r>).)*?</w:r>', P[i], flags=re.S).group(0)
+        assert 'w:highlight w:val="yellow"' in run and ptext(run) == "(مقدار و مبنای این تصحیح را ذکر کنید)"
+        plain = re.sub(r"<w:t(?: [^>]*)?>[^<]*</w:t>", lambda m: f"<w:t>{esc(BIAS_VALUE)}</w:t>",
+                       run.replace('<w:highlight w:val="yellow"/>', ""))
+        new[i] = P[i].replace(run, plain)
+        new[i] = replace_text(new[i], "از دمای روزانه محاسبه شد.", "از دمای روزانه محاسبه شد." + BIAS_EFFECT)
 
     # ---- assemble
     parts, pos = [], 0
