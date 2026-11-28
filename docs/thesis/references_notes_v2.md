@@ -564,32 +564,36 @@
 **[156]** Bureau of Public Roads, Traffic Assignment Manual. Washington, DC: U.S. Department of Commerce, 1964.
 - کجا: ۳-۴-۴، ۳-۴-۱۵
 
-**[157]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
+**[157]** M. Barth and K. Boriboonsomsin, "Real-world carbon dioxide impacts of traffic congestion," Transportation Research Record, no. 2058, pp. 163–171, 2008.
+- کجا: ۳-۴-۵
+- چرا: منحنی تجربی CO₂ بر حسب میانگین سرعت خودروهای سبک؛ شکل ضریب نسبی مصرف سوخت در تخصیص انتشار جاده‌ای سطح دوم سیاهه (پروندۀ speed_fuel.py مرحلۀ نخست). در بازبینی فصل‌های ۳ و ۴ افزوده شد (docs/thesis/review).
+
+**[158]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
 - کجا: ۳-۴-۱۰، ۳-۴-۱۱
 
-**[158]** I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. Conf. Learning Representations (ICLR), 2019.
+**[159]** I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. Conf. Learning Representations (ICLR), 2019.
 - کجا: ۳-۴-۱۰
 
-**[159]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
+**[160]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
 - کجا: ۳-۴-۱۱
 
-**[160]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
+**[161]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
 - کجا: ۳-۴-۱۱
 
-**[161]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
+**[162]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
 - کجا: ۳-۴-۱۱
 
-**[162]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
+**[163]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
 - کجا: ۳-۴-۱۱
 
-**[163]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
+**[164]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
 - کجا: ۳-۴-۱۵
 
-**[164]** J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, "High-dimensional continuous control using generalized advantage estimation," in Proc. Int. Conf. Learning Representations (ICLR), 2016.
+**[165]** J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, "High-dimensional continuous control using generalized advantage estimation," in Proc. Int. Conf. Learning Representations (ICLR), 2016.
 - کجا: ۳-۴-۱۶
 
-**[165]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
+**[166]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
 - کجا: ۳-۴-۱۹
 
-**[166]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
+**[167]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
 - کجا: ۴-۲-۶

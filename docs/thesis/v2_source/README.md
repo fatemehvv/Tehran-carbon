@@ -1,5 +1,7 @@
 # نسخهٔ دوم پایان‌نامه (`thesis_v2_chapters_1-5.docx`)
 
+> **اصلاح‌های بازبینی (آذر ۱۴۰۵).** پس از ساختن این نسخه، اصلاح‌های بازبینی فصل‌های ۳ و ۴ (پرسش‌های اول و دوم) با `docs/thesis/review/source/apply_fixes.py` روی همین فایل اعمال شدند. فهرست و دلیل هر اصلاح در `docs/thesis/review/issues.md` آمده است. یکی از اصلاح‌ها منبع تازهٔ [157] است (بارث و بوریبونسومسین ۲۰۰۸، برای منحنی مصرف سوخت بر حسب سرعت در بخش ۳-۴-۵). منابع ۱۵۷ تا ۱۶۶ یک شماره جلو رفتند و شمار منابع ۱۶۷ شد. `references_notes_v2.md` و `references_v2.ris` هم به‌روز شدند. برای ساختن دوباره، پس از گام ۶ پایین، گام ۷ را هم اجرا کنید.
+
 فایل `docs/thesis/thesis_v2_chapters_1-5.docx` نسخهٔ تازهٔ پایان‌نامه است و فایل‌های پیشین (`thesis_chapters_2-5.docx`، `thesis_chapters_3-5.docx` و فایل پرسش ۱ و ۲) دست نخورده‌اند. پایهٔ آن همان فایل کامل فصل‌های ۳ تا ۵ با اصلاح‌های داوری است (گام ۱ و ۲ پایین)، به‌علاوهٔ:
 
 1. **جلد و چکیده‌ها**: عنوان «همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانۀ کاهش ردپای کربن در تهران»، نام دانشجو و استاد راهنما، چکیده و واژگان کلیدی فارسی و انگلیسی، و عنوان در سربرگ صفحه‌ها. دانشکده، گرایش، تاریخ، تقدیم و تشکر برای پر کردن شما مانده‌اند.
@@ -42,6 +44,13 @@ python ../docs/thesis/v2_source/tocfix_v2.py pages final thesis.pdf
 rm thesis.docx && (cd final && zip -qXrD ../thesis_v2_chapters_1-5.docx .)
 # 6) یادداشت منابع
 python ../docs/thesis/v2_source/notes_v2.py final references_notes_v2.md build_log.json
+# 7) اصلاح‌های بازبینی فصل‌های ۳ و ۴، سپس فهرست‌ها و شمارهٔ صفحه از نو
+rm -rf fixed && mkdir fixed && (cd fixed && unzip -q ../thesis_v2_chapters_1-5.docx)
+python ../docs/thesis/review/source/apply_fixes.py fixed
+python ../docs/thesis/v2_source/tocfix_v2.py structure fixed
+(cd fixed && zip -qXrD ../fixed.docx .) && soffice --headless --convert-to pdf fixed.docx
+python ../docs/thesis/v2_source/tocfix_v2.py pages fixed fixed.pdf
+rm fixed.docx thesis_v2_chapters_1-5.docx && (cd fixed && zip -qXrD ../thesis_v2_chapters_1-5.docx .)
 ```
 
 `reach_curve.csv` رونوشت `docs/paper/results_stageA/reach/reach_curve.csv` از شاخهٔ `paper_TC` است. شکل‌های ۱ و ۹ با کیفیت بالا برای اسلاید در پوشهٔ `figures/` هستند.

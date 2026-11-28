@@ -9,7 +9,8 @@ build:
     chapter 4 and the reference list; drops the forms, abstracts, chapters 1, 2 and 5 and the appendices
   * drops what belongs only to questions 3 and 4: sections 3-4-15 to 3-4-18 (simulator, policies, daily simulator,
     scorecard), the paragraph on choosing simulation and reinforcement learning in 3-3, sections 4-2-10 to 4-2-12,
-    sections 4-3-4 and 4-3-5, and the rows of questions 3 and 4 in the comparisons table and the summary table
+    sections 4-3-4 and 4-3-5, the rows of questions 3 and 4 in the comparisons table and the summary table, and the
+    short answers to questions 3 and 4 under the summary table
   * the text of every kept paragraph is the text of version 2; only numbers change: figures, tables, section
     references, citations (renumbered by first appearance, IEEE) and footnotes; chapter numbers stay 3 and 4
   * rebuilds the table of contents and the lists of figures and tables (page numbers come from the pages step)
@@ -250,6 +251,11 @@ def build(SRC, OUT):
     drop.add(find(lambda p: ptext(p).startswith("انتخاب شبیه‌سازی و یادگیری تقویتی"), i_ch3, i_ch3_end))
     drop |= set(range(h3("پرسش سوم: یادگیری تقویتی در طرح ماهانه", i_ch4, i_ch4_end),
                       h3("خلاصۀ یافته‌ها", i_ch4, i_ch4_end)))
+    i_sum = h3("خلاصۀ یافته‌ها", i_ch4, i_ch4_end)                   # short answers under the summary table
+    i_disc = find(lambda p: is_h(p, 2, "بحث و تفسیر"), i_sum, i_ch4_end)
+    gone_answers = {i for i in range(i_sum, i_disc) if ptext(P[i]).startswith(("پرسش سوم:", "پرسش چهارم:"))}
+    assert len(gone_answers) in (0, 2)
+    drop |= gone_answers
     drop |= set(range(h3("یادگیری تقویتی: چه زمانی ارزش دارد", i_ch4, i_ch4_end),
                       h3("اعتبار و تعمیم‌پذیری یافته‌ها", i_ch4, i_ch4_end)))
     drop |= set(range(i_ch4_end + 1, i_ref_start))                 # chapter 5
