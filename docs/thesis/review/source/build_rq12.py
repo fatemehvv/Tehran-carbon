@@ -9,8 +9,8 @@ build:
     chapter 4 and the reference list; drops the forms, abstracts, chapters 1, 2 and 5 and the appendices
   * drops what belongs only to questions 3 and 4: sections 3-4-15 to 3-4-18 (simulator, policies, daily simulator,
     scorecard), the paragraph on choosing simulation and reinforcement learning in 3-3, sections 4-2-10 to 4-2-12,
-    sections 4-3-4 and 4-3-5, the rows of questions 3 and 4 in the comparisons table and the summary table, and the
-    short answers to questions 3 and 4 under the summary table
+    sections 4-3-4 and 4-3-5, the rows of questions 3 and 4 in the comparisons table, the summary table and the table
+    of differences from the proposal, and the short answers to questions 3 and 4 under the summary table
   * the text of every kept paragraph is the text of version 2; only numbers change: figures, tables, section
     references, citations (renumbered by first appearance, IEEE) and footnotes; chapter numbers stay 3 and 4
   * rebuilds the table of contents and the lists of figures and tables (page numbers come from the pages step)
@@ -273,7 +273,7 @@ def build(SRC, OUT):
             pos = nd.end(2)
         return "".join(out) + p[pos:]
 
-    k_field = find(lambda p: ptext(p).startswith("در رشته مهندسي عمران"), 0, i_cover_end)
+    k_field = find(lambda p: ptext(p).startswith(("در رشته مهندسي", "در رشتۀ مهندسی")), 0, i_cover_end)
     k_date = find(lambda p: ptext(p).strip().startswith("........ماه"), 0, i_cover_end)
     assert ptext(P[k_field + 1]).strip() == ""
     sub = re.sub(r"<w:t>[^<]*</w:t>", "<w:t>⟦S⟧</w:t>", P[k_field], count=1)
@@ -293,14 +293,20 @@ def build(SRC, OUT):
                 gone += 1
         return "".join(out) + el[pos:], gone
 
-    for cap_start in ("جدول 10-", "جدول 27-"):
-        k = find(lambda p: ptext(p).startswith(cap_start) and "CaptionforTables" in p, i_ch3)
+    # tables found by their caption (numbers change when a table is added), and the least number of rows dropped
+    for cap_end, least in (("- مقایسه‌های اصلی پژوهش", 3), ("- خلاصۀ مقایسه‌های اصلی", 3),
+                           ("- تفاوت روش این پژوهش با طرح تحقیق مصوب و دلیل هر کدام", 0)):
+        hits = [i for i in range(i_ch3, n) if "CaptionforTables" in P[i] and ptext(P[i]).strip().endswith(cap_end)]
+        if not hits and least == 0:                      # the proposal table is added by apply_proposal.py
+            continue
+        assert len(hits) == 1, cap_end
+        k = hits[0]
         assert E[k + 1][2] == "tbl"
-        new[k + 1], gone = drop_rows(P[k + 1], {"سوم", "چهارم"})
-        assert gone >= 3, (cap_start, gone)
+        new[k + 1], gone = drop_rows(P[k + 1], {"سوم", "چهارم", "سوم و چهارم"})
+        assert gone >= least, (cap_end, gone)
 
     # ---------------------------------------------------------------- the one reference to a dropped section
-    k = find(lambda p: "(بخش ۳-۴-۱۵)" in ptext(p), i_ch3, i_ch3_end)
+    k = find(lambda p: "گرفته شد (بخش ۳-۴-۱۵)." in ptext(p), i_ch3, i_ch3_end)
     new[k] = replace_text(P[k], "گرفته شد (بخش ۳-۴-۱۵).", "گرفته شد.")
 
     def cur(i):
@@ -447,6 +453,7 @@ def pages(D, PDF):
         t = t.replace("لا", "ال").replace("ﻻ", "ال").replace("ؤ", "و").replace("أ", "ا")
         return re.sub(r"[^\w]|_|\d|[۰-۹]", "", t)
     pg, labels, heads, is_list = [], [], [], []
+    page_lines = []                  # a heading sits on a line of its own: matched whole, not inside body text
     for k in range(1, n + 1):
         t = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), str(PDF), "-"], capture_output=True, text=True).stdout
         lines = [l.translate(BIDI).strip() for l in t.splitlines() if l.translate(BIDI).strip()]
@@ -455,6 +462,7 @@ def pages(D, PDF):
                 if float(y) > 740]
         labels.append(next((w for w in foot if re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,2}", w)), ""))
         pg.append(norm(t))
+        page_lines.append({norm(l).replace("ـ", "") for l in lines})
         heads.append(norm(lines[0]) if lines else "")
         is_list.append(t.count("......") >= 5)
     E = elems(x)
@@ -472,14 +480,20 @@ def pages(D, PDF):
         if x.rfind("</w:p>", ps, m.start()) >= 0:
             ps = min(i for i in (x.find("<w:p ", m.start()), x.find("<w:p>", m.start())) if i >= 0)
         pe = x.index("</w:p>", ps)
-        targets[i] = (m.start(), norm(ptext(x[ps:pe]))[:24], m.start() < body0)
+        full = norm(ptext(x[ps:pe])).replace("ـ", "")
+        heading = bool(re.search(r'w:pStyle w:val="TOC\d"', p))
+        targets[i] = (m.start(), norm(ptext(x[ps:pe]))[:24], m.start() < body0, full, heading)
     first_body = next(k for k, l in enumerate(labels) if l == "1")
     found, missing, cur = {}, [], first_body
-    for i, (pos, key, front) in sorted(targets.items(), key=lambda kv: kv[1][0]):
+    for i, (pos, key, front, full, heading) in sorted(targets.items(), key=lambda kv: kv[1][0]):
         if front:
             k = next((k for k in range(0, first_body) if key and key[:12] in heads[k]), None)
         else:
-            k = next((k for k in range(cur, n) if key and key in pg[k] and not is_list[k]), None)
+            k = None
+            if heading:
+                k = next((k for k in range(cur, n) if full in page_lines[k] and not is_list[k]), None)
+            if k is None:
+                k = next((k for k in range(cur, n) if key and key in pg[k] and not is_list[k]), None)
             if k is not None:
                 cur = k
         if k is None:

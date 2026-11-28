@@ -142,6 +142,7 @@ elif mode == "pages":
         t = t.replace("لا", "ال").replace("ﻻ", "ال").replace("ؤ", "و").replace("أ", "ا")      # PDF text splits the lam-alef
         return re.sub(r"[^\w]|_|\d|[۰-۹]", "", t)
     pages, labels, heads, is_list = [], [], [], []
+    page_lines = []                  # a heading sits on a line of its own: matched whole, not inside body text
     for k in range(1, n + 1):
         t = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), str(PDF), "-"], capture_output=True, text=True).stdout
         lines = [l.translate(BIDI).strip() for l in t.splitlines() if l.translate(BIDI).strip()]
@@ -151,6 +152,7 @@ elif mode == "pages":
         lab = next((w for w in foot if re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,2}", w)), "")
         labels.append(lab)
         pages.append(norm(t))
+        page_lines.append({norm(l).replace("ـ", "") for l in lines})
         heads.append(norm(lines[0]) if lines else "")         # a front-matter heading opens its page: its first line
         is_list.append(t.count("......") >= 5)                # table of contents and the lists of figures and tables
     E = elems()
@@ -166,16 +168,22 @@ elif mode == "pages":
         if x.rfind("</w:p>", ps, m.start()) >= 0:            # bookmark between paragraphs: it marks the next one
             ps = min(i for i in (x.find("<w:p ", m.start()), x.find("<w:p>", m.start())) if i >= 0)
         pe = x.index("</w:p>", ps)
-        targets[i] = (m.start(), norm(ptext(x[ps:pe]))[:24], m.start() < body0)
+        full = norm(ptext(x[ps:pe])).replace("ـ", "")
+        heading = bool(re.search(r'w:pStyle w:val="TOC\d"', p))
+        targets[i] = (m.start(), norm(ptext(x[ps:pe]))[:24], m.start() < body0, full, heading)
     first_body = next(k for k, l in enumerate(labels) if l == "1")
     order = sorted(targets.items(), key=lambda kv: kv[1][0])        # by position of the target in the document
     found, missing = {}, []
     cur = first_body
-    for i, (pos, key, front) in order:
+    for i, (pos, key, front, full, heading) in order:
         if front:                                                    # front matter: the page that opens with it
             k = next((k for k in range(0, first_body) if key and key[:12] in heads[k]), None)
         else:
-            k = next((k for k in range(cur, n) if key and key in pages[k] and not is_list[k]), None)
+            k = None
+            if heading:
+                k = next((k for k in range(cur, n) if full in page_lines[k] and not is_list[k]), None)
+            if k is None:
+                k = next((k for k in range(cur, n) if key and key in pages[k] and not is_list[k]), None)
             if k is not None:
                 cur = k
         if k is None:
