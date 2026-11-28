@@ -6,7 +6,8 @@
 
 build:
   * keeps the cover page (with a subtitle and the date), the table of contents and the two lists, chapter 3,
-    chapter 4 and the reference list; drops the forms, abstracts, chapters 1, 2 and 5 and the appendices
+    chapter 4, the reference list and the appendices (Appendix A: details of the supplementary checks); drops the
+    forms, abstracts, chapters 1, 2 and 5 and the English pages
   * drops what belongs only to questions 3 and 4: sections 3-4-15 to 3-4-18 (simulator, policies, daily simulator,
     scorecard), the paragraph on choosing simulation and reinforcement learning in 3-3, sections 4-2-10 to 4-2-12,
     sections 4-3-4 and 4-3-5, the rows of questions 3 and 4 in the comparisons table, the summary table and the table
@@ -181,6 +182,7 @@ def toc_structure(x):
     new += [set_entry(E[i][3], page="0") for i in front[1:]]
     new += [set_entry(tmpl[lv], anchor=a, text=label, page="0") for lv, a, label in heads]
     new += [set_entry(E[refs_entry][3], page="0")]
+    new += [set_entry(E[i][3], page="0") for i in T if label(E[i][3]).startswith(("پیوست", "پيوست"))]
     edits[first] = "".join(new)
     for i in T[1:]:
         edits[i] = ""
@@ -238,6 +240,8 @@ def build(SRC, OUT):
     i_ref = find(lambda p: is_h(p, 1, "مراجع"), i_ch4_end)
     i_ref_start = max(i for i in sects if i < i_ref) + 1
     i_ref_end = find(has_sect, i_ref)
+    i_app = find(lambda p: is_h(p, 1, "پیوست‌ها"), i_ref_end)          # appendices: kept (Appendix A holds the details
+    i_app_end = find(has_sect, i_app)                                 # of the supplementary checks)
     assert i_cover_end < i_abs < i_toc < i_front_end < i_ch3_start < i_ch3 < i_ch3_end < i_ch4 < i_ch4_end < i_ref_start
 
     def h3(text, start, stop):
@@ -259,9 +263,10 @@ def build(SRC, OUT):
     drop |= set(range(h3("یادگیری تقویتی: چه زمانی ارزش دارد", i_ch4, i_ch4_end),
                       h3("اعتبار و تعمیم‌پذیری یافته‌ها", i_ch4, i_ch4_end)))
     drop |= set(range(i_ch4_end + 1, i_ref_start))                 # chapter 5
-    drop |= set(range(i_ref_end + 1, n))                            # appendices, English abstract and cover
-    assert not drop & {i_cover_end, i_front_end, i_ch3_end, i_ch4_end, i_ref_end}
-    body = [i for i in range(i_ch3_start, i_ch4_end + 1) if i not in drop]
+    drop |= set(range(i_app_end + 1, n))                            # English abstract and cover
+    assert not drop & {i_cover_end, i_front_end, i_ch3_end, i_ch4_end, i_ref_end, i_app_end}
+    body = [i for i in list(range(i_ch3_start, i_ch4_end + 1)) + list(range(i_ref_end + 1, i_app_end + 1))
+            if i not in drop]
     new = {}
 
     # ---------------------------------------------------------------- cover
@@ -389,12 +394,12 @@ def build(SRC, OUT):
     s3_new = re.sub(r"(<w:sectPr[^>]*>)", r"\1" + heads, s3, count=1)
     s3_new = s3_new.replace("<w:cols ", '<w:pgNumType w:start="1"/><w:cols ', 1)
     new[i_ch3_end] = cur(i_ch3_end).replace(s3, s3_new)
-    ref_sect = sp(P[i_ref_end])
-    new[i_ref_end] = P[i_ref_end].replace(ref_sect, "")
+    app_sect = sp(cur(i_app_end))
+    new[i_app_end] = cur(i_app_end).replace(app_sect, "")
     k_body_sect = n - 1
     assert E[k_body_sect][2] == "sectPr"                            # properties of the last section of the body
     drop.discard(k_body_sect)
-    new[k_body_sect] = ref_sect                                      # the reference list is now the last section
+    new[k_body_sect] = app_sect                                      # the appendices are now the last section
 
     # ---------------------------------------------------------------- assemble
     parts, pos = [], 0
@@ -404,7 +409,7 @@ def build(SRC, OUT):
         parts.append("" if k in drop else new.get(k, P[k]))
         pos = e
     x2 = "".join(parts) + x[pos:]
-    assert x2.count("<w:sectPr") == 5
+    assert x2.count("<w:sectPr") == 6
 
     # unpaired bookmarks (their other half was in a dropped paragraph)
     starts = set(re.findall(r'<w:bookmarkStart w:id="(\d+)"', x2))
