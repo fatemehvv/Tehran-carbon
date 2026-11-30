@@ -1,0 +1,749 @@
+<title>ارائهٔ فصل سوم و چهارم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE work: a research walkthrough shown to a thesis supervisor
+   IDEA the research as one metro line: data, prediction layer, decision layer, dashboard; the line colours run through every section
+   PICTURE the route of the whole study on the first screen; later the real 1404 NO2 map of Tehran and the district policies in 3D
+   COLOUR white ground, near-black ink, prediction blue #2a78d6, decision orange #eb6834, supported green #1baf7a (the thesis figure palette)
+   TYPE Vazirmatn 800 for titles, Vazirmatn for text
+   LAYOUT laptop: title band, then the route across the full width; sections below as full-width bands with text beside figures; phone: everything stacks, the route turns vertical */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121519);--bg2:light-dark(#f4f5f6,#1a1e23);--ink:light-dark(#1b1c1e,#ecebe7);--ink2:light-dark(#50545a,#b3b6bb);--line:light-dark(#dcdfe2,#2f353c);
+--data:light-dark(#3d4f63,#9fb2c6);--pred:light-dark(#1f6fd1,#6aa7ef);--dec:light-dark(#d75a26,#f08a5b);--ok:light-dark(#128a5f,#3fcf95);--no:light-dark(#7c7f84,#9a9da2);
+--pred-t:light-dark(#e6f0fb,#14263b);--dec-t:light-dark(#fcebe3,#33201a);--ok-t:light-dark(#e2f4ec,#12301f);--no-t:light-dark(#eeeff0,#24282d);--data-t:light-dark(#e8ecf0,#1d252e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+.rtl{direction:rtl}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.25;font-weight:800;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;line-height:1.5;font-weight:800;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;color:var(--ink2);max-width:70ch}
+.sec-no{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;margin-left:10px;vertical-align:4px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav.top .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.top a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;padding:5px 12px;border-radius:99px;white-space:nowrap}
+nav.top a:hover{background:var(--bg2);color:var(--ink)}
+nav.top a.on{background:var(--ink);color:var(--bg)}
+.hero{border-top:0;padding-top:clamp(28px,4vw,56px)}
+.who{color:var(--ink2);font-size:15px;margin-bottom:6px}
+.en{direction:ltr;unicode-bidi:isolate;color:var(--ink2);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:22px 0 0}
+.figs div{border-inline-start:3px solid var(--line);padding:2px 12px}
+.figs b{display:block;font-size:26px;font-weight:800;line-height:1.3}
+.figs span{font-size:14px;color:var(--ink2)}
+/* route */
+.route{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.layers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:26px;font-size:14px;font-weight:700}
+.layers span{padding:2px 10px;border-radius:6px 6px 0 0}
+.layers .ld{grid-column:1/3;color:var(--data)}.layers .lp{grid-column:3/5;color:var(--pred)}.layers .lx{grid-column:5/7;color:var(--dec)}
+.st{position:relative;padding:34px 10px 0 14px}
+.st::before{content:"";position:absolute;top:11px;right:0;left:0;height:10px;background:var(--c)}
+.st:first-child::before{right:14px;border-radius:0 6px 6px 0}
+.st:last-child::before{left:14px;border-radius:6px 0 0 6px}
+.st::after{content:"";position:absolute;top:4px;right:14px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.st[data-l=d]{--c:var(--data);--t:var(--data-t)}.st[data-l=p]{--c:var(--pred);--t:var(--pred-t)}.st[data-l=x]{--c:var(--dec);--t:var(--dec-t)}
+.st .q{font-size:13px;font-weight:700;color:var(--c)}
+.st h4{margin:2px 0 4px;font-size:17px;line-height:1.5;font-weight:800}
+.st p{font-size:14.5px;color:var(--ink2);margin:0 0 8px}
+.st .ans{display:block;background:var(--t);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.6}
+.link-note{margin-top:18px;font-size:14px;color:var(--ink2)}
+.link-note i{display:inline-block;width:28px;border-top:2px dashed var(--ink2);vertical-align:4px;margin-left:6px}
+/* chips */
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap;line-height:1.8}
+.y{background:var(--ok-t);color:var(--ok)}.n{background:var(--no-t);color:var(--no)}.m{background:var(--dec-t);color:var(--dec)}.b{background:var(--pred-t);color:var(--pred)}
+/* question grid */
+.qgrid{margin-top:22px;border-top:2px solid var(--ink)}
+.qrow{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.qhead{font-size:14px;color:var(--ink2);font-weight:700;padding:10px 0}
+.qn{font-size:30px;font-weight:800;line-height:1.1;color:var(--c)}
+.qn small{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin-top:4px}
+.qrow p{font-size:15.5px;margin:0}
+.verd{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.verd div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+/* cards and two-column */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:24px}
+.two.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.alt .card{background:var(--bg)}
+.card h3{font-size:18px}
+.card p{font-size:15px;margin:0 0 8px}
+.from-to{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:8px 0 10px;font-size:14.5px}
+.from-to span{border-radius:8px;padding:6px 10px;line-height:1.55}
+.from-to .f{background:var(--no-t)}.from-to .t{background:var(--ok-t);font-weight:700}
+.from-to b{color:var(--ink2);font-size:18px}
+ul.tight{margin:6px 0 0;padding-inline-start:20px}ul.tight li{margin:2px 0;font-size:15px}
+/* figures */
+figure.paper{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;color:#1b1c1e}
+figure.paper img{display:block;width:100%;height:auto}
+figure.paper figcaption{font-size:13.5px;color:#55585d;padding:6px 4px 0;line-height:1.6}
+/* tables */
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:right;font-weight:700;color:var(--ink2);font-size:13.5px;border-bottom:2px solid var(--ink);padding:6px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--pred-t);font-weight:700}
+tr.hlx td{background:var(--dec-t);font-weight:700}
+.tcap{font-size:14px;font-weight:800;margin:18px 0 0}
+.note{font-size:14px;color:var(--ink2)}
+/* pipelines */
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px;counter-reset:s}
+.pipe div{position:relative;border:1.5px solid var(--c,var(--data));border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;background:var(--bg)}
+.pipe div b{display:block;font-size:15px;color:var(--c,var(--data))}
+.pipe div::before{counter-increment:s;content:counter(s,persian);position:absolute;top:-11px;right:10px;background:var(--bg);padding:0 6px;font-weight:800;font-size:13px;color:var(--c,var(--data))}
+.eq{direction:ltr;text-align:center;font-family:"Times New Roman",serif;font-size:19px;margin:10px 0;padding:8px;background:var(--bg2);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.alt .eq{background:var(--bg)}
+.eq i{font-style:italic}
+/* svg diagrams */
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;height:100%;direction:ltr}
+svg text{font-family:Vazirmatn,Tahoma,sans-serif}
+/* model spec */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:16px}
+.spec div{border-top:3px solid var(--c,var(--pred));padding:8px 2px 0}
+.spec b{display:block;font-size:15px}
+.spec span{font-size:14.5px;color:var(--ink2)}
+/* results */
+.res{margin-top:34px;padding-top:26px;border-top:2px solid var(--ink)}
+.res:first-of-type{margin-top:18px}
+.res .tag{font-size:14px;font-weight:800;color:var(--c)}
+.res h3{font-size:clamp(20px,2.3vw,26px);line-height:1.45;margin:2px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+/* 3D stages */
+.stage{position:relative;height:min(62vh,540px);min-height:340px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#1d2329),light-dark(#e9edf1,#0e1114));border:1px solid var(--line);touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#fff}
+.stage .fallback img{max-height:100%;width:auto;max-width:100%}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.stage .hint{position:absolute;bottom:8px;left:10px;font-size:12.5px;color:var(--ink2);pointer-events:none;background:color-mix(in srgb,var(--bg) 85%,transparent);border-radius:6px;padding:1px 8px;max-width:calc(100% - 20px)}
+.seg{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend3d{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--ink2)}
+.legend3d i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.ramp{display:inline-block;width:120px;height:10px;border-radius:3px;vertical-align:middle;margin:0 6px}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#1b1c1e;background:rgba(255,255,255,.82);border-radius:4px;padding:0 4px;pointer-events:none;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kpis b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--ink2)}
+/* dashboard */
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:17px;padding:12px 22px;border-radius:10px;background:var(--dec);color:#fff;text-decoration:none;margin-top:10px}
+.btn:hover{filter:brightness(1.08)}
+footer{padding-block:28px 40px;color:var(--ink2);font-size:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+@media(max-width:900px){.qrow{grid-template-columns:56px minmax(0,1fr)}.qrow>.c3,.qrow>.c4{grid-column:2}.qhead{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.two.wide,.why,.grid2{grid-template-columns:minmax(0,1fr)}
+.route,.layers{grid-template-columns:minmax(0,1fr)}.layers{display:none}
+.st{padding:0 46px 22px 0}.st::before{top:0;bottom:0;right:16px;left:auto;width:10px;height:auto;border-radius:0}
+.st:first-child::before{top:14px;right:16px;border-radius:6px 6px 0 0}.st:last-child::before{bottom:auto;height:20px;left:auto;border-radius:0 0 6px 6px}
+.st::after{top:2px;right:9px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--ink2);font-size:12.5px;flex:none;max-width:45%}.pipe{grid-template-columns:minmax(0,1fr)}.stage{height:420px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+</style>
+
+<div class="rtl" lang="fa">
+<nav class="top" aria-label="بخش‌های ارائه"><div class="in" id="nav">
+<a href="#overview">۱ نقشهٔ کلی</a><a href="#questions">۲ پرسش‌ها</a><a href="#why">۳ چرا این صورت از پرسش</a><a href="#data">۴ داده، سیاهه و ترافیک</a><a href="#models">۵ مدل‌ها</a><a href="#results">۶ نتایج</a><a href="#proposal">۷ پروپوزال و اجرا</a><a href="#dashboard">۸ داشبورد</a>
+</div></nav>
+
+<!-- 1 overview -->
+<section class="band hero" id="overview"><div class="in">
+<div class="who">پایان‌نامهٔ کارشناسی ارشد مهندسی صنایع، گرایش سیستم‌های اطلاعاتی · فاطمه وفائیان · استاد راهنما: دکتر وحید خطیبی</div>
+<h1>همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانهٔ کاهش ردپای کربن در تهران</h1>
+<p class="lead">کل پژوهش یک مسیر است: داده‌های پراکندهٔ شهر روی یک شبکهٔ یک‌کیلومتری جمع شدند، مدل‌ها کانون‌های احتراق را پیش‌بینی کردند، و بهترین مدل درون یک شبیه‌ساز ۲۲ منطقه‌ای، سیاست‌های کاهش انتشار را پیش از اجرا سنجید.</p>
+<div class="layers" aria-hidden="true"><span class="ld">داده و مدل‌سازی پایه</span><span class="lp">لایهٔ پیش‌بینی · پرسش‌های ۱ و ۲</span><span class="lx">لایهٔ تصمیم · پرسش‌های ۳ و ۴</span></div>
+<ol class="route" style="margin-top:6px">
+<li class="st" data-l="d"><span class="q">گام ۱</span><h4>داده‌ها روی یک شبکه</h4><p>ماهوارهٔ NO₂، هواشناسی، آمار انرژی و سفر، ایستگاه‌های پایش</p><span class="ans">۹۰۷۲ سلول، ۲۴۳۶ سلول شهری؛ ۱۴۰۲ تا ۱۴۰۴</span></li>
+<li class="st" data-l="d"><span class="q">گام ۲</span><h4>سیاههٔ انتشار و مدل ترافیک</h4><p>CO₂ هر بخش از آمار سوخت؛ سفرهای ۲۲ منطقه با مدل چهارمرحله‌ای</p><span class="ans">۴۰٫۰ و ۴۳٫۲ میلیون تن CO₂ در ۱۴۰۲ و ۱۴۰۳</span></li>
+<li class="st" data-l="p"><span class="q">پرسش ۱ · همجوشی</span><h4>کدام ترکیب داده، به چه شیوه‌ای؟</h4><p>۷ ترکیب حوزه × ۳ شیوهٔ همجوشی = ۲۱ مدل</p><span class="ans">همجوشی دروازه‌ای پایدارترین بود، ولی برتری قطعی نداشت</span></li>
+<li class="st" data-l="p"><span class="q">پرسش ۲ · شبکهٔ عصبی گراف</span><h4>آیا گراف کانون‌ها را بهتر پیدا می‌کند؟</h4><p>شبکهٔ گراف چندمقیاس در برابر قوی‌ترین مدل‌های سنتی</p><span class="ans">روی سال ندیدهٔ ۱۴۰۴ بهتر بود؛ ۸۰٪ سلول‌های کانون را یافت</span></li>
+<li class="st" data-l="x"><span class="q">پرسش ۳ · یادگیری تقویتی</span><h4>مداخلهٔ تطبیقی در شبیه‌ساز</h4><p>محدودیت ورود و اتوبوس در ۲۲ منطقه؛ عامل PPO در برابر سیاست‌های ایستا</p><span class="ans">از ایستاهای تعیین‌شده بهتر بود؛ یک قاعدهٔ ساده از آن بهتر بود</span></li>
+<li class="st" data-l="x"><span class="q">پرسش ۴ · سیاست عملیاتی</span><h4>کارنامهٔ سیاست‌ها و داشبورد</h4><p>بازده، ریسک، CO₂، زمان سفر و مواجهه برای هر سیاست</p><span class="ans">شبیه‌سازی ریسک را کم کرد؛ بهترین: ۲۰٪ محدودیت در مناطق ۲، ۳ و ۶</span></li>
+</ol>
+<p class="link-note"><i></i>پیوند دو لایه: مدل گراف آموزش‌دیده در لایهٔ پیش‌بینی، درون شبیه‌ساز «مدل مواجهه» است؛ سیاهه و مدل ترافیک به هر دو لایه داده می‌دهند.</p>
+<div class="figs">
+<div><b>۲۴۳۶</b><span>سلول حدوداً ۱ کیلومتری در دامنهٔ مدل</span></div>
+<div><b>۷</b><span>گروه داده، ۱۱ مجموعهٔ داده</span></div>
+<div><b>۱۹۵</b><span>اجرای ثبت‌شده روی سرور گرافیکی</span></div>
+<div><b>۸</b><span>آزمون فرضیه با قاعدهٔ از پیش نوشته‌شده</span></div>
+<div><b>۱۴۰۴</b><span>سال کنارگذاشته برای آزمون نهایی</span></div>
+</div>
+</div></section>
+
+<!-- 2 questions -->
+<section class="band alt" id="questions"><div class="in">
+<h2><span class="sec-no">۲</span>پرسش‌های پروپوزال همان ماندند؛ هر کدام صورتی آزمون‌پذیر گرفت</h2>
+<p class="lead">متن پرسش‌ها و فرضیه‌ها عیناً از طرح تحقیق مصوب است. برای پاسخ عددی، برای هر کدام مشخص شد «بهتر» یعنی چه و با چه رقیبی سنجیده می‌شود. قاعدهٔ تصمیم هر فرضیه پیش از دیدن نتایج نوشته شد.</p>
+<div class="qgrid">
+<div class="qrow qhead"><div></div><div>پرسش پروپوزال</div><div class="c3">پرسشی که پاسخ دادیم (صورت آزمون‌پذیر)</div><div class="c4">حکم فرضیه</div></div>
+<div class="qrow" style="--c:var(--pred)"><div class="qn">۱<small>همجوشی</small></div><p>معماری بهینه برای همجوشی داده‌های غیرهمگن (ترافیک، آلودگی و انرژی) چیست؟</p><p class="c3">کدام شیوهٔ همجوشی (زودهنگام، دیرهنگام یا دروازه‌ای) و کدام ترکیب حوزه‌ها، <b>کانون‌های NO₂</b> را در مکان‌ها و سال‌های ندیده بهتر پیش‌بینی می‌کند؟ آیا همجوشی سه حوزه از بهترین حوزهٔ تنها بهتر است؟</p><div class="verd c4"><div><span class="chip n">پشتیبانی نشد</span> ۱۴۰۲ و ۱۴۰۳</div><div><span class="chip m">جزئی</span> آزمون نهایی ۱۴۰۴</div></div></div>
+<div class="qrow" style="--c:var(--pred)"><div class="qn">۲<small>گراف</small></div><p>چه مدل‌های پیش‌بینی مبتنی بر GNN قادرند نقاط داغ انتشار کربن در تهران را با دقت بالا شناسایی کنند؟</p><p class="c3">آیا شبکهٔ عصبی گراف چندمقیاس، کانون‌های احتراق (ستون NO₂ ماهواره) را بیرون از نمونه بهتر از بهترین مدل سنتی مکانی پیدا می‌کند؟ در طرح روزانه، آیا دیدن باد روی یال‌ها کمک می‌کند؟</p><div class="verd c4"><div><span class="chip n">پشتیبانی نشد</span> ماهانه، ۱۴۰۲ و ۱۴۰۳</div><div><span class="chip n">پشتیبانی نشد</span> روزانه با باد</div><div><span class="chip y">پشتیبانی شد</span> آزمون نهایی ۱۴۰۴</div></div></div>
+<div class="qrow" style="--c:var(--dec)"><div class="qn">۳<small>یادگیری تقویتی</small></div><p>چگونه می‌توان با استفاده از یادگیری تقویتی، مداخلات تطبیقی برای کاهش ردپای کربن طراحی کرد؟</p><p class="c3">آیا عامل یادگیری تقویتی که محدودیت ورود و خدمات اتوبوس ۲۲ منطقه را تنظیم می‌کند، در شبیه‌ساز بازدهی بیشتر از بهترین سیاست ایستای تنظیم‌شده می‌گیرد؟</p><div class="verd c4"><div><span class="chip n">پشتیبانی نشد</span> طرح ماهانه</div><div><span class="chip y">پشتیبانی شد</span> طرح روزانه با بودجهٔ ۳۰ روز</div></div></div>
+<div class="qrow" style="--c:var(--dec)"><div class="qn">۴<small>سیاست</small></div><p>چه سیاست‌های شهری می‌توانند بر اساس نتایج این چارچوب به‌صورت عملیاتی پیاده‌سازی شوند؟</p><p class="c3">سیاست‌ها با شبیه‌سازی پیش از اجرا رتبه‌بندی و به ابزارهای موجود تهران پیوند داده شدند. آیا انتخاب با شبیه‌سازی، بدترین ۱۰٪ پیامدها را نسبت به انتخاب بدون شبیه‌سازی بهتر می‌کند؟</p><div class="verd c4"><div><span class="chip y">پشتیبانی شد</span> هر دو انتقال زمانی</div></div></div>
+</div>
+<p class="note" style="margin-top:12px">«پشتیبانی نشد» یعنی برتری آن‌قدر قطعی نبود که از قاعدهٔ سخت‌گیرانهٔ از پیش نوشته‌شده عبور کند (بازهٔ اطمینان ۹۵٪ شامل صفر بود)؛ به معنای «ثابت شد بدتر است» نیست.</p>
+</div></section>
+
+<!-- 3 why -->
+<section class="band" id="why"><div class="in">
+<h2><span class="sec-no">۳</span>چرا پاسخ را از راه کانون‌های NO₂ و شبکهٔ کیلومتری دادیم</h2>
+<p class="lead">چهار تفاوت اصلی با متن پروپوزال از یک ریشه آمدند: داده‌ای که پاسخ مستقیم لازم داشت وجود نداشت، یا سنجش منصفانه روش دیگری می‌خواست.</p>
+<div class="why">
+<div class="card"><h3>نقشهٔ اندازه‌گیری‌شدهٔ CO₂ در مقیاس کیلومتر برای تهران وجود ندارد</h3>
+<div class="from-to"><span class="f">پیش‌بینی ردپای کربن و «نقاط داغ انتشار کربن»</span><b>←</b><span class="t">پیش‌بینی الگوی مکانی ستون NO₂ ماهوارهٔ تروپومی</span></div>
+<p>NO₂ همراه CO₂ از هر احتراقی منتشر می‌شود و عمرش چند ساعت است، پس جای احتراق را نشان می‌دهد. مقدار CO₂ هر سلول از سیاههٔ خود پژوهش می‌آید.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>گزینهٔ دادهٔ CO₂</th><th>چرا هدف مدل نشد</th></tr></thead><tbody>
+<tr><td data-l="گزینه">OCO-2 و OCO-3 (اندازه‌گیری ماهواره‌ای CO₂)</td><td data-l="دلیل">نوار باریک و گذر پراکنده؛ OCO-3 از آبان ۱۴۰۲ تا تیر ۱۴۰۳ کار نمی‌کرد؛ نقشهٔ ماهانه نمی‌سازد</td></tr>
+<tr><td data-l="گزینه">ODIAC و EDGAR</td><td data-l="دلیل">محصول مدل‌شده‌اند، نه اندازه‌گیری؛ EDGAR حدود ۱۰ کیلومتری است</td></tr>
+<tr><td data-l="گزینه">سیاههٔ همین پژوهش</td><td data-l="دلیل">اگر هدف باشد، مدل فقط فرمول خودمان را بازتولید می‌کند (استدلال دوری)</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>با ۲۲ گره، گراف و اعتبارسنجی مکانی ممکن نبود</h3>
+<div class="from-to"><span class="f">گره‌ها: نواحی و مناطق شهری</span><b>←</b><span class="t">گره‌ها: ۲۴۳۶ سلول حدوداً ۰٫۷۵ × ۰٫۹۳ کیلومتری</span></div>
+<p>۲۲ نمونه برای آموزش یک شبکهٔ عصبی و برای کنار گذاشتن یک بلوک کامل شهر کافی نیست. شبکهٔ کیلومتری هم سیاهه و هم ستون ماهواره را در خود جا می‌دهد و کانون‌ها را درون هر منطقه هم نشان می‌دهد. ۲۲ منطقه در شبیه‌ساز به کار رفتند، همان سطحی که طرح ترافیک تهران در آن تعریف می‌شود.</p></div>
+<div class="card"><h3>شبیه‌ساز خرد برای یادگیری تقویتی در مقیاس کل شهر شدنی نبود</h3>
+<div class="from-to"><span class="f">شبیه‌ساز ترافیک استاندارد میکروسکوپیک</span><b>←</b><span class="t">شبیه‌ساز کلان ۲۲ منطقه‌ای، ساخته از داده‌های همین پژوهش</span></div>
+<p>عامل یادگیری تقویتی میلیون‌ها گام شبیه‌سازی لازم داشت، داده‌های واسنجی شبیه‌ساز خرد (شمارش معابر، زمان‌بندی چراغ‌ها) در دسترس نبود، و اهرم‌های سیاستی تهران در سطح منطقه تعریف می‌شوند.</p></div>
+<div class="card"><h3>لندست گازهای جو را اندازه نمی‌گیرد</h3>
+<div class="from-to"><span class="f">تصاویر لندست</span><b>←</b><span class="t">NO₂ تروپومی، روشنایی شبانهٔ VIIRS، لایهٔ سکونتگاه GHSL، هواشناسی ERA5-Land</span></div>
+<p>لندست بازتاب سطح زمین را می‌سنجد. محصولات جایگزین، هم هدف و هم ویژگی‌های شهری را مستقیم‌تر می‌دهند.</p>
+<p class="note">همهٔ تفاوت‌ها، با دلیل، در جدول ۳ فصل سوم آمده‌اند (بخش ۷ همین ارائه).</p></div>
+</div>
+</div></section>
+
+<!-- 4 data, inventory, traffic -->
+<section class="band alt" id="data"><div class="in">
+<h2><span class="sec-no">۴</span>پایهٔ کار: داده روی یک شبکه، سیاههٔ انتشار و مدل ترافیک</h2>
+<p class="lead">پیش از هر مدل یادگیری، دو مدل‌سازی مهندسی لازم بود: مقدار CO₂ هر بخش و جای آن در شهر (سیاهه)، و جابه‌جایی سفرها میان مناطق و بار معابر (مدل ترافیک).</p>
+<div class="two wide">
+<div>
+<h3>شبکهٔ تحلیل و داده‌ها</h3>
+<p>شبکه‌ای منظم با گام یک‌صدوبیستم درجه: ۱۲۶ ستون × ۷۲ ردیف = ۹۰۷۲ سلول، روی پهنه‌ای حدود ۹۵ × ۶۷ کیلومتر. ۲۴۳۶ سلولِ دارای انتشار در سه شهرستان تهران، ری و شمیرانات دامنهٔ مدل‌اند؛ کوه و بیابان بیرون‌اند. هر نمونه یعنی «یک سلول در یک ماه».</p>
+<div class="scroll"><table class="stack"><thead><tr><th>گروه</th><th>داده</th><th>منبع</th><th>کاربرد</th></tr></thead><tbody>
+<tr><td data-l="گروه">ماهواره</td><td data-l="داده">ستون NO₂ ماهانه و روزانه</td><td data-l="منبع">تروپومی</td><td data-l="کاربرد">متغیر هدف</td></tr>
+<tr><td data-l="گروه">ماهواره و زمینه</td><td data-l="داده">روشنایی شبانه، جمعیت، حجم ساختمان، معابر، کاربری صنعتی</td><td data-l="منبع">VIIRS، GHSL، OpenStreetMap</td><td data-l="کاربرد">شاخهٔ زمینه، سیاهه، مدل ترافیک</td></tr>
+<tr><td data-l="گروه">هواشناسی</td><td data-l="داده">دما و باد روزانه</td><td data-l="منبع">ERA5-Land</td><td data-l="کاربرد">زمینه، درجه-روز گرمایش، باد روی یال‌ها</td></tr>
+<tr><td data-l="گروه">آلودگی</td><td data-l="داده">CO، NO₂ و NOx روزانه</td><td data-l="منبع">۱۸ تا ۲۳ ایستگاه شرکت کنترل کیفیت هوا</td><td data-l="کاربرد">شاخهٔ آلودگی</td></tr>
+<tr><td data-l="گروه">انرژی</td><td data-l="داده">گاز طبیعی، فرآورده‌های نفتی، برق، سوخت اتوبوس</td><td data-l="منبع">آمار انرژی منتشرشده</td><td data-l="کاربرد">سیاهه و شبیه‌ساز</td></tr>
+<tr><td data-l="گروه">حمل‌ونقل</td><td data-l="داده">سفر روزانه، سهم وسایل، تولید و جذب و سرعت مناطق</td><td data-l="منبع">شهرداری تهران</td><td data-l="کاربرد">مدل ترافیک و شبیه‌ساز</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>سیاههٔ انتشار: دو سطح</h3>
+<p><b>سطح اول</b> انتشار سالانهٔ هر بخش را با روش بخشی سطح یک راهنمای IPCC از آمار سوخت برآورد می‌کند. عدم قطعیت ارزش حرارتی، چگالی و ضریب انتشار با شبیه‌سازی مونت‌کارلو (توزیع مثلثی) وارد شد.</p>
+<div class="eq"><i>E</i> = Σ<sub><i>f</i></sub> <i>A<sub>f</sub></i> · <i>NCV<sub>f</sub></i> · <i>ρ<sub>f</sub></i> · <i>EF<sub>f</sub></i></div>
+<p><b>سطح دوم</b> همین مقدارها را روی سلول‌ها پخش می‌کند: گاز ساختمان‌ها به نسبت حجم ساختمان (GHSL)، گاز صنعتی روی کاربری صنعتی OSM، نیروگاه‌ها به نسبت ظرفیت، و سوخت جاده‌ای روی معابر به نسبت کیلومتر-وسیلهٔ مدل ترافیک ضرب در منحنی مصرف سوخت بر حسب سرعت.</p>
+<figure class="paper"><img src="fig/inventory.png" alt="نمودار میله‌ای انتشار CO2 به تفکیک بخش در ۱۴۰۲ و ۱۴۰۳"><figcaption>انتشار CO₂ محدودهٔ مرکزی تهران به تفکیک بخش؛ میله‌های خطا بازهٔ ۵ تا ۹۵٪ مونت‌کارلو (شکل ۳ پایان‌نامه)</figcaption></figure>
+</div>
+</div>
+<div class="two" style="margin-top:28px">
+<div>
+<p class="tcap">سطح اول سیاهه و مقایسه با سیاههٔ مستقل پیشین تهران (میلیون تن CO₂)</p>
+<div class="scroll"><table><thead><tr><th>بخش</th><th class="n">۱۴۰۲</th><th class="n">۱۴۰۳</th><th class="n">شهبازی و همکاران، ۱۳۹۶</th></tr></thead><tbody>
+<tr><td>ساختمان</td><td class="n">۱۹٫۰۹</td><td class="n">۲۱٫۳۸</td><td class="n">۱۸٫۳۴</td></tr>
+<tr><td>حمل‌ونقل جاده‌ای</td><td class="n">۱۳٫۸۰</td><td class="n">۱۴٫۴۸</td><td class="n">۱۳٫۳۸</td></tr>
+<tr><td>صنعت</td><td class="n">۴٫۲۷</td><td class="n">۴٫۵۰</td><td class="n">۸٫۰۸</td></tr>
+<tr><td>نیروگاه (درون محدودهٔ مرکزی)</td><td class="n">۲٫۸۴</td><td class="n">۲٫۸۰</td><td class="n">۶٫۹۲</td></tr>
+<tr class="hl"><td>جمع</td><td class="n">۴۰٫۰۳</td><td class="n">۴۳٫۱۸</td><td class="n">۴۷٫۰۷</td></tr>
+</tbody></table></div>
+<p class="note">ساختمان و جاده تنها ۴ و ۳ درصد با سیاههٔ مستقل پیشین فاصله دارند. صنعت و نیروگاه کمترند، چون آن سیاهه سیمان، سوخت مایع صنایع و نیروگاه منتظر قائم (بیرون از محدودهٔ این پژوهش) را هم دارد. افزایش ۸ درصدی ۱۴۰۳ بیشتر از گاز ساختمان‌هاست؛ زمستان ۱۴۰۳ سردتر بود.</p>
+</div>
+<div>
+<h3>مدل ترافیک چهارمرحله‌ای</h3>
+<p>هر سال جداگانه با آمار حمل‌ونقل همان سال ساخته شد. خروجی‌ها: ماتریس سفر میان ۲۲ منطقه و حجم و نسبت حجم به ظرفیت معابر در ساعت اوج.</p>
+<div class="pipe">
+<div><b>تولید و جذب سفر</b>از آمار سفر روزانهٔ مناطق</div>
+<div><b>توزیع سفر</b>مدل جاذبهٔ دوقیدی؛ β با طول سفر گزارش‌شده واسنجی شد</div>
+<div><b>تفکیک وسیله</b>خودرو، تاکسی اینترنتی، موتورسیکلت؛ ضریب سرنشین</div>
+<div><b>تخصیص</b>تعادل کاربر، فرانک-وولف ۴۰ تکرار، تابع تأخیر BPR</div>
+</div>
+<div class="eq"><i>T<sub>ij</sub></i> = <i>a<sub>i</sub> b<sub>j</sub> O<sub>i</sub> D<sub>j</sub></i> exp(−<i>β c<sub>ij</sub></i>)</div>
+<div class="scroll"><table><thead><tr><th>شاخص (۱۴۰۳)</th><th class="n">مقدار</th></tr></thead><tbody>
+<tr><td>شبکهٔ معابر OSM؛ ناحیه‌های تخصیص</td><td class="n">۵۹٬۱۷۵ پیوند؛ ۸۸ ناحیه</td></tr>
+<tr><td>کل سفرهای درون‌شهری در روز</td><td class="n">۲۱٫۰ میلیون</td></tr>
+<tr><td>سفر خودرو و تاکسی اینترنتی در روز</td><td class="n">۹٫۹ میلیون</td></tr>
+<tr><td>شکاف نسبی تخصیص</td><td class="n">۰٫۰۰۵۶</td></tr>
+<tr><td>همبستگی رتبه‌ای سرعت مدل با سرعت گزارش‌شدهٔ مناطق</td><td class="n">۰٫۶۶</td></tr>
+</tbody></table></div>
+<p class="note">ترتیب سرعت مناطق درست است ولی مرکز شهر در مدل کندتر از واقعیت است؛ از همین رو شبیه‌ساز زمان سفر پایه را از سرعت گزارش‌شدهٔ مناطق می‌گیرد.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 5 models -->
+<section class="band" id="models"><div class="in">
+<h2><span class="sec-no">۵</span>مدل‌ها: سه شیوهٔ همجوشی، یک شبکهٔ گراف چندمقیاس و یک عامل یادگیری تقویتی</h2>
+<p class="lead">هدف همهٔ مدل‌های پیش‌بینی یکی است: لگاریتم NO₂ هر سلول، استانداردشده در هر ماه، که فقط «کجا داغ‌تر است» را نگه می‌دارد. کانون یعنی ۱۰٪ داغ‌ترین سلول‌های هر ماه. معیار اصلی سطح زیر منحنی دقت-بازیابی کانون‌هاست: حدس تصادفی ۰٫۱۰ و پیش‌بینی کامل ۱.</p>
+
+<div class="two" style="margin-top:30px">
+<div>
+<h3 style="color:var(--pred)">پرسش ۱ · مدل همجوشی</h3>
+<p>ویژگی‌ها در چهار شاخه‌اند. هر شاخه یک رمزگذار پرسپترون چندلایه دارد و سه شیوه برای ترکیب آن‌ها مقایسه شد. در همجوشی دروازه‌ای، برای هر سلول در هر ماه وزن هر شاخه یاد گرفته می‌شود؛ پس معلوم است مدل کجا به کدام داده تکیه کرده است.</p>
+<div class="fig" id="fusionFig" style="height:300px" role="img" aria-label="نمودار همجوشی: چهار شاخه، رمزگذار، دروازه و خروجی"></div>
+<div class="eq"><i>a</i> = softmax(<i>W</i> [<i>h</i><sub>traffic</sub>; <i>h</i><sub>energy</sub>; <i>h</i><sub>pollution</sub>; <i>h</i><sub>context</sub>]),&nbsp;&nbsp; <i>h</i> = Σ <i>a<sub>m</sub> h<sub>m</sub></i></div>
+</div>
+<div>
+<h3 style="color:var(--pred)">پرسش ۲ · شبکهٔ عصبی گراف چندمقیاس</h3>
+<p>هر سلول یک گره است و از ۸ همسایه در سه فاصلهٔ ۱، ۳ و ۹ سلول پیام می‌گیرد. سه لایه حدود ۲۳ کیلومتر را می‌بینند، برابر برد همبستگی NO₂ (حدود ۲۰ کیلومتر). نوع لایه GraphSAGE است: میانگین همسایگان هر مقیاس، جمع روی مقیاس‌ها و اتصال میان‌بر.</p>
+<div class="fig" id="graphFig" style="height:300px" role="img" aria-label="همسایگی چندمقیاس یک سلول در فاصله‌های ۱، ۳ و ۹ سلول"></div>
+<div class="eq"><i>h</i><sup>(ℓ+1)</sup> = <i>h</i><sup>(ℓ)</sup> + SiLU( Σ<sub><i>s</i> ∈ {1,3,9}</sub> SAGE<sub><i>s</i></sub>(<i>h</i><sup>(ℓ)</sup>) )</div>
+</div>
+</div>
+
+<div class="spec" style="--c:var(--pred)">
+<div><b>رمزگذار هر شاخه</b><span>لایهٔ خطی + SiLU، بلوک باقی‌مانده با ۳۲ نورون، حذف تصادفی ۰٫۱</span></div>
+<div><b>چرا GraphSAGE</b><span>همسایگی را از داده یاد می‌گیرد، ارزان و پایدار است؛ شبکهٔ توجه (GAT) هم ساخته شد ولی پرهزینه‌تر بود و برتری پایدار نداشت</span></div>
+<div><b>آموزش</b><span>AdamW، نرخ یادگیری ۰٫۰۰۳، ۳۰۰ دور، زیان میانگین مربع خطا، میانگین ۳ بذر تصادفی</span></div>
+<div><b>ابرپارامترها</b><span>همه پیش از اجرا ثابت شدند و جست‌وجو نشدند تا مقایسه منصفانه بماند</span></div>
+<div><b>رقیب‌ها</b><span>پرسپترون بدون گراف؛ OLS و تقویت گرادیانی؛ مدل‌های وقفهٔ مکانی (SLX) با میانگین همسایگی ۱، ۳، ۹ و ۱۵ سلول؛ عملگر فیزیکی</span></div>
+<div><b>طرح روزانه</b><span>GATv2 با دو سر توجه؛ مؤلفهٔ باد هر روز روی هر یال، تا مدل بداند آلودگی از کدام همسایه می‌آید</span></div>
+</div>
+
+<div class="two" style="margin-top:34px">
+<div>
+<h3>ارزیابی منصفانه: بیرون از نمونه در مکان و زمان</h3>
+<ul class="tight">
+<li><b>اعتبارسنجی بلوکی مکانی:</b> شهر به بلوک‌های ۲۲ کیلومتری (۱۲ بلوک) تقسیم شد؛ هر بار یک بلوک کامل پنهان می‌ماند، با حاشیهٔ ۲ کیلومتری.</li>
+<li><b>انتقال زمانی:</b> آموزش روی یک سال، آزمون روی سال دیگر.</li>
+<li><b>سال کنارگذاشتهٔ ۱۴۰۴:</b> طرح آن پیش از باز کردن داده‌ها ثبت شد؛ مکان تازه و سال تازه هم‌زمان.</li>
+<li><b>بازهٔ اطمینان:</b> بوت‌استرپ بلوکی با ۲۰۰۰ تکرار برای اختلاف هر دو مدل.</li>
+</ul>
+<p class="note" style="margin-top:8px">چرا بلوکی؟ با تقسیم تصادفی، مدل فقط از سلول همسایه رونویسی می‌کند: شبکهٔ گراف با CV تصادفی ۰٫۹۱ می‌گیرد و با CV بلوکی ۰٫۷۷ تا ۰٫۸۳.</p>
+</div>
+<div class="fig" id="cvFig" style="height:250px" role="img" aria-label="طرح‌وارهٔ اعتبارسنجی بلوکی"></div>
+</div>
+
+<div class="two" style="margin-top:34px">
+<div>
+<h3 style="color:var(--dec)">پرسش ۳ · شبیه‌ساز ۲۲ منطقه‌ای و عامل یادگیری تقویتی</h3>
+<p>در هر منطقه دو اهرم هست: <b>محدودیت ورود</b> خودروی شخصی تا ۳۰٪ (مشابه طرح ترافیک) و <b>افزایش خدمات اتوبوس</b> تا دو برابر با بودجهٔ سالانه. رفتار مردم (سهم انتقال به حمل‌ونقل عمومی، کشش‌ها، کشش تأخیر) برای تهران برآورد نشده؛ پس در هر دوره از بازه‌های ادبیات به‌تصادف کشیده می‌شود و سیاست باید در برابر آن مقاوم باشد.</p>
+<div class="eq">r<sub>t</sub> = ΔCO₂/R − λ·ΔT/T₀ − μ·ΔE/E − κ·s<sub>t</sub>·ΔPEX/PEX₀</div>
+<p class="note">کاهش CO₂ منهای هزینهٔ زمان سفر، انرژی اتوبوس و مواجههٔ جمعیت با کانون‌ها؛ وزن‌های اصلی همه ۱. مواجهه را مدل گراف فریزشدهٔ پرسش ۲ می‌دهد.</p>
+</div>
+<div>
+<div class="fig" id="rlFig" style="height:300px" role="img" aria-label="حلقهٔ عامل و شبیه‌ساز"></div>
+<div class="spec" style="--c:var(--dec);margin-top:6px">
+<div><b>الگوریتم</b><span>PPO با شبکهٔ سیاست پرسپترون چندلایه؛ عمل: ۴۴ عدد (دو اهرم × ۲۲ منطقه)</span></div>
+<div><b>طرح ماهانه</b><span>۱۲ گام در سال؛ ۱۵۰ هزار گام برای هر یک از ۳ بذر؛ γ = ۰٫۹۹</span></div>
+<div><b>طرح روزانه</b><span>۳۶۵ گام؛ بودجه معادل ۳۰ روز محدودیت کامل؛ ۲ میلیون گام؛ عامل باد و دمای روز را می‌بیند</span></div>
+<div><b>رقیب‌های عامل</b><span>سیاست‌های ایستای تنظیم‌شده روی سال آموزش: یکنواخت، فقط فصل سرد، کانون‌های آلودگی، روزهای کم‌باد</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 6 results -->
+<section class="band alt" id="results"><div class="in">
+<h2><span class="sec-no">۶</span>نتایج</h2>
+<p class="lead">همهٔ اعداد از جدول‌ها و شکل‌های فصل چهارم‌اند. در جدول‌ها، اختلاف هر مقایسه با بازهٔ اطمینان ۹۵٪ آمده است.</p>
+
+<div class="res" style="--c:var(--pred)">
+<div class="tag">پرسش ۱ · همجوشی</div>
+<h3>همجوشی دروازه‌ای سه حوزه هیچ‌گاه از بهترین تک‌حوزه بدتر نشد، ولی برتری‌اش قطعی نبود</h3>
+<div class="two wide">
+<div>
+<div class="scroll"><table><thead><tr><th>آزمون</th><th class="n">سه حوزه</th><th class="n">فقط انرژی</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th></tr></thead><tbody>
+<tr><td>۱۴۰۲</td><td class="n">۰٫۷۴۵</td><td class="n">۰٫۷۶۶</td><td class="n">−۰٫۰۲۱ [−۰٫۰۳۲، +۰٫۰۶۹]</td></tr>
+<tr><td>۱۴۰۳</td><td class="n">۰٫۷۸۷</td><td class="n">۰٫۶۸۶</td><td class="n">+۰٫۱۰۱ [−۰٫۰۲۳، +۰٫۱۸۵]</td></tr>
+<tr><td>انتقال ۱۴۰۲ به ۱۴۰۳</td><td class="n">۰٫۸۴۱</td><td class="n">۰٫۸۳۵</td><td class="n">+۰٫۰۰۶</td></tr>
+<tr><td>انتقال ۱۴۰۳ به ۱۴۰۲</td><td class="n">۰٫۸۰۹</td><td class="n">۰٫۷۸۷</td><td class="n">+۰٫۰۲۲</td></tr>
+<tr class="hl"><td>۱۴۰۴ (شبکهٔ گراف ۴ لایه)</td><td class="n">۰٫۷۹۳</td><td class="n">۰٫۷۹۱</td><td class="n">+۰٫۰۰۲ [−۰٫۰۱۰، +۰٫۱۶۱]</td></tr>
+</tbody></table></div>
+<ul class="tight" style="margin-top:12px">
+<li>همجوشی در ۴ آزمون از ۵ جلوتر است. تک‌حوزهٔ انرژی ناپایدار است (۰٫۷۷ در ۱۴۰۲ و ۰٫۶۹ در ۱۴۰۳)، ولی همجوشی در هر دو سال پایدار ماند (۰٫۷۵ و ۰٫۷۹).</li>
+<li>شیوهٔ دروازه‌ای در بیشتر ترکیب‌ها از زودهنگام و دیرهنگام بهتر است.</li>
+<li>همهٔ حوزه‌ها از مدل «فقط زمینه» (۰٫۵۸) بهترند؛ داده‌های ترافیک، انرژی و آلودگی اطلاعات واقعی دارند.</li>
+</ul>
+</div>
+<figure class="paper"><img src="fig/rq1_ablation.png" alt="نقشهٔ حرارتی امتیاز ۲۱ مدل همجوشی در دو سال"><figcaption>امتیاز ۲۱ مدل: ۷ ترکیب حوزه × ۳ شیوهٔ همجوشی، اعتبارسنجی بلوکی (شکل ۴)</figcaption></figure>
+</div>
+</div>
+
+<div class="res" style="--c:var(--pred)">
+<div class="tag">پرسش ۲ · شبکهٔ عصبی گراف</div>
+<h3>روی سال ندیدهٔ ۱۴۰۴، شبکهٔ گراف کانون‌ها را بهتر از مدل سنتی پیدا کرد: +۰٫۰۶۵ با بازهٔ کاملاً بالای صفر</h3>
+<div class="ctrl"><div class="seg" id="no2Mode" role="group" aria-label="نمای نقشه"><button aria-pressed="true" data-m="obs">NO₂ مشاهده‌شده</button><button aria-pressed="false" data-m="pred">پیش‌بینی شبکهٔ گراف</button><button aria-pressed="false" data-m="agree">هم‌پوشانی کانون‌ها</button></div>
+<div class="legend3d" id="no2Legend"></div></div>
+<div class="stage" id="no2Stage">
+<div class="hint">نقشهٔ واقعی ۱۴۰۴، ۲۴۳۶ سلول · بکشید تا بچرخد، چرخ موس برای بزرگ‌نمایی</div>
+</div>
+<p class="note" style="margin-top:8px">ارتفاع هر ستون، NO₂ استانداردشدهٔ میانگین سال ۱۴۰۴ است. پیش‌بینی برای هر بلوک ۲۲ کیلومتری بدون دیدن دادهٔ همان بلوک و بدون دیدن هیچ دادهٔ ۱۴۰۴ ساخته شده است. <span id="agreeNote"></span></p>
+<div class="two wide" style="margin-top:20px">
+<div>
+<div class="scroll"><table><thead><tr><th>مدل</th><th class="n">۱۴۰۲</th><th class="n">۱۴۰۳</th><th class="n">۱۴۰۴</th></tr></thead><tbody>
+<tr class="hl"><td>شبکهٔ گراف SAGE چندمقیاس (۳ لایه؛ در ۱۴۰۴: ۵ لایه)</td><td class="n">۰٫۷۶۹</td><td class="n">۰٫۸۳۰</td><td class="n">۰٫۷۸۲</td></tr>
+<tr><td>جنگل تصادفی با وقفهٔ مکانی</td><td class="n">—</td><td class="n">—</td><td class="n">۰٫۷۱۷</td></tr>
+<tr><td>تقویت گرادیانی با وقفهٔ مکانی</td><td class="n">۰٫۷۵۷</td><td class="n">۰٫۷۹۱</td><td class="n">۰٫۷۰۶</td></tr>
+<tr><td>OLS با وقفهٔ مکانی</td><td class="n">۰٫۷۴۹</td><td class="n">۰٫۷۶۳</td><td class="n">۰٫۷۴۴</td></tr>
+<tr><td>پرسپترون (همان شبکه، بدون گراف)</td><td class="n">۰٫۴۷۴</td><td class="n">۰٫۴۴۷</td><td class="n">—</td></tr>
+<tr><td>تقویت گرادیانی / OLS (فقط خود سلول)</td><td class="n">۰٫۴۸ / ۰٫۴۹</td><td class="n">۰٫۵۰ / ۰٫۴۸</td><td class="n">۰٫۵۱ / ۰٫۵۱</td></tr>
+<tr><td>عملگر فیزیکی</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۶</td></tr>
+</tbody></table></div>
+<p class="tcap">حکم‌ها</p>
+<div class="scroll"><table><thead><tr><th>مقایسه</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th><th>حکم</th></tr></thead><tbody>
+<tr><td>گراف در برابر بهترین سنتی، ۱۴۰۲</td><td class="n">+۰٫۰۱۲ [−۰٫۰۰۰، +۰٫۱۱۴]</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
+<tr><td>گراف در برابر بهترین سنتی، ۱۴۰۳</td><td class="n">+۰٫۰۴۰ [−۰٫۰۰۵، +۰٫۱۶۴]</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
+<tr><td>روزانه: GAT با باد در برابر SLX-OLS</td><td class="n">−۰٫۰۲۳ و −۰٫۰۴۲</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
+<tr class="hl"><td>۱۴۰۴: گراف ۵ لایه در برابر جنگل تصادفی SLX</td><td class="n">+۰٫۰۶۵ [+۰٫۰۱۳، +۰٫۱۶۳]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<figure class="paper"><img src="fig/rq2_models.png" alt="امتیاز مدل‌ها در سه سال"><figcaption>امتیاز شبکهٔ گراف و مدل‌های سنتی در دو سال توسعه و سال ۱۴۰۴؛ خط‌چین حدس تصادفی (شکل ۵)</figcaption></figure>
+<figure class="paper" style="margin-top:14px"><img src="fig/receptive_field.png" alt="اثر تعداد لایه‌های شبکهٔ گراف"><figcaption>هر لایهٔ بیشتر، شعاع دید بیشتر و امتیاز بهتر؛ ۴ لایه ۰٫۷۹ و ۰٫۸۶ (شکل ۶)</figcaption></figure>
+</div>
+</div>
+<ul class="tight" style="margin-top:14px">
+<li><b>دیدن همسایگی مهم‌ترین عامل است:</b> همان شبکه بدون گراف ۰٫۴۷ و با گراف ۰٫۷۷ تا ۰٫۸۳. گراف تک‌مقیاس (۰٫۵۷ تا ۰٫۶۰) نشان داد سه مقیاس لازم است.</li>
+<li><b>در طرح روزانه</b> امتیازها پایین‌ترند (حدود ۰٫۴۳ تا ۰٫۴۷)، چون یک گذر ماهواره در روز و ابر هدف را پرنویز می‌کند؛ باد روی یال‌ها در انتقال‌ها حدود ۰٫۰۲ کمک کرد.</li>
+<li><b>پاسخ مدل به تغییر انتشار درست است:</b> کاهش ۳۰٪ انتشار هر منطقه، کانون همان منطقه را در ۲۲ از ۲۲ منطقه پایین آورد؛ پس مدل در شبیه‌ساز قابل استفاده است.</li>
+</ul>
+</div>
+
+<div class="res" style="--c:var(--dec)">
+<div class="tag">پرسش ۳ · یادگیری تقویتی</div>
+<h3>عامل یاد گرفت، ولی یک قاعدهٔ ایستای ساده، محدودیت ملایم ۲۰٪ در مناطق پرترافیک ۲، ۳ و ۶، از آن بهتر بود</h3>
+<div class="ctrl"><div class="seg" id="distMode" role="group" aria-label="سیاست"></div><div class="legend3d" id="distLegend"></div></div>
+<div class="stage" id="distStage">
+<div class="hint">میانگین شدت محدودیت هر منطقه در سال آزمون ۱۴۰۳ (آموزش روی ۱۴۰۲)، بودجهٔ ۳۰ روز</div>
+</div>
+<div class="kpis" id="distKpis"></div>
+<div class="two" style="margin-top:22px">
+<div>
+<p class="tcap">طرح ماهانه: عامل در برابر بهترین سیاست ایستا (یکنواخت ۳۰٪ + اتوبوس دو برابر)</p>
+<div class="scroll"><table><thead><tr><th>انتقال</th><th class="n">عامل</th><th class="n">ایستا</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th></tr></thead><tbody>
+<tr><td>۱۴۰۲ به ۱۴۰۳</td><td class="n">۴٫۴۵</td><td class="n">۴٫۴۹</td><td class="n">−۰٫۰۳ [−۰٫۰۳۳، −۰٫۰۳۱]</td></tr>
+<tr><td>۱۴۰۳ به ۱۴۰۲</td><td class="n">۴٫۰۹</td><td class="n">۴٫۱۳</td><td class="n">−۰٫۰۴ [−۰٫۰۴۲، −۰٫۰۴۰]</td></tr>
+</tbody></table></div>
+<p class="note">با وزن‌های اصلی، «بیشترین محدودیت همه‌جا» بهینه است و عامل همین را یاد گرفت؛ چیزی برای تطبیق نبود. اثر این سیاست حدود ۳٫۲ تا ۳٫۴ میلیون تن CO₂ کمتر در سال (۲۸٪ CO₂ جادهٔ ۲۲ منطقه) به بهای حدود ۵٪ زمان سفر بیشتر است. وقتی وزن زمان سفر ۴ شد، عامل از همهٔ ایستاها جلو زد (+۰٫۲۱ و +۰٫۲۴).</p>
+<p class="tcap">طرح روزانه با بودجهٔ ۳۰ روز</p>
+<div class="scroll"><table><thead><tr><th>انتقال</th><th class="n">عامل</th><th class="n">بهترین ایستای تعیین‌شده</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th></tr></thead><tbody>
+<tr><td>۱۴۰۲ به ۱۴۰۳</td><td class="n">۱۹٫۰</td><td class="n">۱۷٫۷</td><td class="n">+۱٫۲۶ [+۱٫۲۰، +۱٫۳۲]</td></tr>
+<tr><td>۱۴۰۳ به ۱۴۰۲</td><td class="n">۱۹٫۳</td><td class="n">۱۷٫۱</td><td class="n">+۲٫۲۴ [+۲٫۲۱، +۲٫۲۷]</td></tr>
+</tbody></table></div>
+<p class="note">عامل محدودیت را در ۵ منطقهٔ پرترافیک (۲، ۳، ۶، ۱۲ و ۴) گذاشت و کل بودجه را در چهار ماه اول سال خرج کرد. برتری‌اش از هدف‌گیری مکانی بود، نه از واکنش به هوای روز. بررسی تکمیلی پس از نتایج: قاعدهٔ ایستای «کانون بر اساس کیلومتر سفر» بازدهٔ ۲۸٫۹ و ۲۸٫۴ گرفت؛ بهترین عامل (γ = ۱) هنوز حدود ۲۲٪ از آن عقب‌تر است.</p>
+</div>
+<div>
+<figure class="paper"><img src="fig/daily_returns.png" alt="بازدهٔ سالانهٔ سیاست‌ها در طرح روزانه"><figcaption>میانگین بازدهٔ سالانهٔ هر سیاست در طرح روزانه (شکل ۱۳)</figcaption></figure>
+<figure class="paper" style="margin-top:14px"><img src="fig/daily_budget.png" alt="شدت آلودگی روزانه و مصرف تجمعی بودجه"><figcaption>بالا: شدت NO₂ هر روز در ۱۴۰۳. پایین: مصرف تجمعی بودجهٔ محدودیت؛ عامل بودجه را پیش از فصل آلودگی تمام می‌کند (شکل ۱۲)</figcaption></figure>
+</div>
+</div>
+</div>
+
+<div class="res" style="--c:var(--dec)">
+<div class="tag">پرسش ۴ · سیاست‌های عملیاتی</div>
+<h3>شبیه‌سازی پیش از اجرا ریسک انتخاب سیاست را کم کرد، و قاعده‌ای پیدا کرد که در همهٔ معیارها اول است</h3>
+<div class="two">
+<div>
+<p class="tcap">کارنامهٔ سیاست‌ها، بودجهٔ ۳۰ روز (میانگین دو انتقال)</p>
+<div class="scroll"><table><thead><tr><th>سیاست</th><th class="n">بازده</th><th class="n">بدترین ۱۰٪</th><th class="n">CO₂ کمتر (هزار تن)</th><th class="n">زمان سفر*</th><th class="n">مواجهه</th></tr></thead><tbody>
+<tr class="hlx"><td>کانون بر اساس کیلومتر سفر</td><td class="n">۲۸٫۷</td><td class="n">۲۵٫۱</td><td class="n">۵۹۰</td><td class="n">−۹٫۱</td><td class="n">−۲٫۴٪</td></tr>
+<tr><td>عامل، γ = ۱</td><td class="n">۲۲٫۴</td><td class="n">۱۹٫۴</td><td class="n">۵۴۴</td><td class="n">−۳٫۲</td><td class="n">−۲٫۱٪</td></tr>
+<tr><td>عامل، γ = ۰٫۹۹</td><td class="n">۱۹٫۱</td><td class="n">۱۶٫۷</td><td class="n">۴۹۲</td><td class="n">+۳٫۷</td><td class="n">−۱٫۹٪</td></tr>
+<tr><td>کانون بر اساس NO₂</td><td class="n">۱۷٫۴</td><td class="n">۱۴٫۹</td><td class="n">۳۹۸</td><td class="n">−۷٫۱</td><td class="n">−۱٫۴٪</td></tr>
+<tr><td>فقط فصل سرد</td><td class="n">۱۵٫۱</td><td class="n">۱۳٫۴</td><td class="n">۲۶۹</td><td class="n">−۳٫۲</td><td class="n">−۱٫۱٪</td></tr>
+<tr><td>یکنواخت</td><td class="n">۱۳٫۵</td><td class="n">۱۱٫۶</td><td class="n">۲۷۰</td><td class="n">−۷٫۴</td><td class="n">−۱٫۰٪</td></tr>
+</tbody></table></div>
+<p class="note">* میلیون نفر-ساعت در سال؛ منفی یعنی صرفه‌جویی. ۵۹۰ هزار تن حدود ۵٪ CO₂ جادهٔ ۲۲ منطقه است، فقط با بودجهٔ معادل ۳۰ روز.</p>
+<p class="tcap">فرضیهٔ چهارم: انتخاب با شبیه‌سازی در برابر انتخاب بدون آن</p>
+<div class="scroll"><table><thead><tr><th>انتقال</th><th class="n">برتری بدترین ۱۰٪ [بازهٔ ۹۵٪]</th><th>حکم</th></tr></thead><tbody>
+<tr><td>۱۴۰۲ به ۱۴۰۳</td><td class="n">+۲٫۳۷ [+۲٫۳۳، +۲٫۴۲]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
+<tr><td>۱۴۰۳ به ۱۴۰۲</td><td class="n">+۲٫۱۹ [+۲٫۱۵، +۲٫۲۴]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<figure class="paper"><img src="fig/scorecard.png" alt="کاهش CO2 در برابر تغییر زمان سفر"><figcaption>کاهش CO₂ در برابر تغییر زمان سفر، با بودجهٔ یکسان ۳۰ روز (شکل ۱۴)</figcaption></figure>
+<p class="tcap">از یافته تا ابزار تهران</p>
+<div class="scroll"><table class="stack"><thead><tr><th>یافته</th><th>ابزار عملیاتی</th></tr></thead><tbody>
+<tr><td data-l="یافته">محدودیت در مناطق پرترافیک ۲، ۳ و ۶ مؤثرتر است</td><td data-l="ابزار">بازنگری محدودهٔ طرح‌های ورود بر اساس کیلومتر سفر ورودی</td></tr>
+<tr><td data-l="یافته">ملایم و پیوسته بهتر از شدید و کوتاه</td><td data-l="ابزار">سهمیهٔ ورود و قیمت‌گذاری پیمایش‌مبنا به‌جای تعطیلی‌های گاه‌به‌گاه</td></tr>
+<tr><td data-l="یافته">گراف کانون‌های سال تازه را پیدا می‌کند</td><td data-l="ابزار">پایش ماهانهٔ کانون‌ها برای اولویت معاینهٔ فنی و ناوگان برقی</td></tr>
+<tr><td data-l="یافته">ساختمان بزرگ‌ترین منبع است</td><td data-l="ابزار">بهره‌وری انرژی ساختمان در کنار ترافیک</td></tr>
+<tr><td data-l="یافته">شبیه‌سازی ریسک را کم می‌کند</td><td data-l="ابزار">سنجش هر طرح تازه در شبیه‌ساز پیش از اجرا، با گزارش ریسک</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+
+<div class="res" style="--c:var(--ink)">
+<div class="tag">جمع‌بندی</div>
+<h3>همهٔ مقایسه‌های پرسش‌های ۱ و ۲ در یک نگاه</h3>
+<figure class="paper"><img src="fig/all_comparisons.png" alt="اختلاف امتیاز مدل پیشنهادی و رقیب در همهٔ مقایسه‌ها"><figcaption>اختلاف امتیاز مدل پیشنهادی و گزینهٔ مقایسه، با بازهٔ ۹۵٪؛ سبز یعنی بازه کاملاً بالای صفر (شکل ۸)</figcaption></figure>
+</div>
+</div></section>
+
+<!-- 7 proposal vs execution -->
+<section class="band" id="proposal"><div class="in">
+<h2><span class="sec-no">۷</span>روش تحقیق پروپوزال: کجا همان راه رفتیم و کجا نه</h2>
+<p class="lead">ساختار روش (گردآوری، یکپارچه‌سازی، گراف، عامل یادگیری تقویتی، شبیه‌سازی، داشبورد) همان پروپوزال است. تفاوت‌ها در جنس هدف، اندازهٔ گره‌ها و نوع شبیه‌ساز است، و چند آزمون سخت‌گیرانه‌تر افزوده شد.</p>
+<div class="scroll"><table class="stack" style="margin-top:14px"><thead><tr><th style="width:16%">مرحلهٔ پروپوزال</th><th style="width:28%">پروپوزال</th><th style="width:34%">این پژوهش</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td data-l="مرحله">گردآوری داده (۱۳-۱)</td><td data-l="پروپوزال">تحرک شهری، کیفیت هوا، انرژی، داده‌های فضایی</td><td data-l="این پژوهش">همان چهار حوزه، به‌اضافهٔ NO₂ ماهواره و هواشناسی</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
+<tr><td data-l="مرحله">دادهٔ ترافیک</td><td data-l="پروپوزال">شمارش خودرو؛ در نبود آن، برآورد از شبکهٔ معابر و تقاضای شبیه‌سازی‌شده</td><td data-l="این پژوهش">مدل چهارمرحله‌ای روی شبکهٔ OSM؛ همان راه جایگزین پروپوزال</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+<tr><td data-l="مرحله">پیش‌پردازش (۱۳-۲)</td><td data-l="پروپوزال">پاک‌سازی، هم‌ترازی زمانی و مکانی، تبدیل به معادل CO₂</td><td data-l="این پژوهش">یکپارچه‌سازی روی شبکهٔ کیلومتری؛ سیاههٔ IPCC سطح یک و تخصیص مکانی</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+<tr><td data-l="مرحله">تصاویر ماهواره‌ای</td><td data-l="پروپوزال">لندست</td><td data-l="این پژوهش">تروپومی، VIIRS، GHSL، ERA5-Land</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
+<tr><td data-l="مرحله">گراف (۱۳-۳)</td><td data-l="پروپوزال">گره: نواحی و مناطق؛ یال: مجاورت</td><td data-l="این پژوهش">گره: ۲۴۳۶ سلول؛ یال: همسایگی در سه مقیاس؛ مناطق در شبیه‌ساز</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
+<tr><td data-l="مرحله">خروجی گراف</td><td data-l="پروپوزال">تخمین انتشار هر گره و نقاط بحرانی</td><td data-l="این پژوهش">کانون‌های احتراق (NO₂)؛ مقدار CO₂ هر سلول از سیاهه</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
+<tr><td data-l="مرحله">نوع GNN</td><td data-l="پروپوزال">مکانیزم توجه بین‌یالی</td><td data-l="این پژوهش">GraphSAGE چندمقیاس مدل اصلی؛ GAT ساخته و سنجیده شد و در طرح روزانه با باد مدل اصلی است</td><td data-l="وضعیت"><span class="chip m">جزئی</span></td></tr>
+<tr><td data-l="مرحله">وابستگی فضایی-زمانی</td><td data-l="پروپوزال">فرضیهٔ دوم</td><td data-l="این پژوهش">طرح ماهانه و طرح روزانه با باد روی یال‌ها</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
+<tr><td data-l="مرحله">ابرپارامترها</td><td data-l="پروپوزال">آموزش و تنظیم ابرپارامترها</td><td data-l="این پژوهش">پیش از اجرا ثابت شدند تا برتری از تنظیم روی همان داده نیاید</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
+<tr><td data-l="مرحله">عامل هوشمند (۱۳-۴)</td><td data-l="پروپوزال">فضای تصمیم: متغیرهای عملیاتی ترافیک؛ پاداش: توازن کربن، کارایی حمل‌ونقل و انرژی</td><td data-l="این پژوهش">محدودیت ورود و خدمات اتوبوس؛ پاداش: CO₂، زمان سفر، انرژی اتوبوس و مواجهه</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+<tr><td data-l="مرحله">شبیه‌ساز (۱۶)</td><td data-l="پروپوزال">شبیه‌ساز استاندارد میکروسکوپیک چندعامله</td><td data-l="این پژوهش">شبیه‌ساز کلان ۲۲ منطقه‌ای با عدم قطعیت رفتاری</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
+<tr><td data-l="مرحله">ارزیابی (مرحلهٔ ۶)</td><td data-l="پروپوزال">مقایسه با وضعیت پایه، دقت مدل‌ها، تحلیل حساسیت</td><td data-l="این پژوهش">همان، به‌اضافهٔ اعتبارسنجی بلوکی، سال کنارگذاشتهٔ ۱۴۰۴، بوت‌استرپ و قاعدهٔ تصمیم از پیش نوشته‌شده</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
+<tr><td data-l="مرحله">ابزار</td><td data-l="پروپوزال">پایتون و چارچوب‌های یادگیری گراف و تقویتی</td><td data-l="این پژوهش">PyTorch، PyTorch Geometric، scikit-learn، Gymnasium، Stable-Baselines3، Google Earth Engine</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+<tr><td data-l="مرحله">هدف کاربردی ۲</td><td data-l="پروپوزال">نمونهٔ اولیهٔ داشبورد تصمیم‌یار مبتنی بر سناریو</td><td data-l="این پژوهش">داشبورد آفلاین با ۸۰ سناریو (بخش ۸)</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- 8 dashboard -->
+<section class="band alt" id="dashboard"><div class="in">
+<h2><span class="sec-no">۸</span>نمونهٔ اولیهٔ داشبورد تصمیم‌یار</h2>
+<div class="two wide">
+<div>
+<p class="lead">هدف کاربردی دوم پروپوزال: مدیر شهری یک سیاست را انتخاب می‌کند و پیامد شبیه‌سازی‌شدهٔ آن را می‌بیند. همهٔ اعداد از اجراهای ثبت‌شدهٔ پایان‌نامه می‌آیند و داشبورد بدون اینترنت کار می‌کند.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>زبانه</th><th>چه نشان می‌دهد</th></tr></thead><tbody>
+<tr><td data-l="زبانه">سناریوی سیاست</td><td data-l="محتوا">انتخاب سال آموزش و آزمون، نوع سیاست و پارامترهایش (۸۰ سناریو)؛ کاهش CO₂، زمان سفر، مواجهه، بازده و ریسک؛ نقشهٔ محدودیت مناطق؛ مصرف بودجه کنار شدت آلودگی؛ جدول مقایسه</td></tr>
+<tr><td data-l="زبانه">کانون‌های NO₂ در ۱۴۰۴</td><td data-l="محتوا">نقشهٔ مشاهده، پیش‌بینی شبکهٔ گراف و هم‌پوشانی کانون‌ها</td></tr>
+<tr><td data-l="زبانه">سیاههٔ انتشار</td><td data-l="محتوا">CO₂ به تفکیک بخش در ۱۴۰۲ و ۱۴۰۳ با بازهٔ عدم قطعیت</td></tr>
+<tr><td data-l="زبانه">فرض‌ها و محدودیت‌ها</td><td data-l="محتوا">فرض‌های شبیه‌ساز و آن‌چه نمی‌توان ادعا کرد</td></tr>
+</tbody></table></div>
+<a class="btn" href="dashboard/index.html">باز کردن داشبورد ←</a>
+<p class="note" style="margin-top:14px">محدودیت‌ها: شبیه‌ساز در سطح منطقه است نه خیابان؛ هزینهٔ اجرا و مقبولیت اجتماعی مدل نشده‌اند؛ سیاهه و ترافیک ۱۴۰۴ هنوز منتشر نشده و مقادیر ۱۴۰۳ جای آن‌ها نشسته است.</p>
+</div>
+<figure class="paper"><img src="fig/dashboard.png" alt="نمای داشبورد تصمیم‌یار"><figcaption>زبانهٔ سناریوی سیاست: قاعدهٔ «مناطق پرترافیک» با ۲۰٪ محدودیت در ۳ منطقه</figcaption></figure>
+</div>
+</div></section>
+
+<footer><div class="in">بر پایهٔ فصل‌های سوم و چهارم پایان‌نامه. شمارهٔ شکل‌ها همان شماره‌های متن پایان‌نامه است.</div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="dashboard/data.js"></script>
+<script>
+{
+const FA = (v, d = 0) => Number(v).toLocaleString('fa-IR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const dark = () => matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const D = window.DASHBOARD;
+
+/* ---------- section nav: highlight and arrow keys */
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } }), {rootMargin: '-45% 0px -50% 0px'});
+secs.forEach(s => s && io.observe(s));
+addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const y = scrollY + 90; let cur = 0; secs.forEach((s, i) => { if (s.offsetTop <= y) cur = i; });
+  const deep = y - secs[cur].offsetTop > 60;
+  const nxt = e.key === 'ArrowLeft' ? Math.min(secs.length - 1, cur + 1) : Math.max(0, deep ? cur : cur - 1);
+  secs[nxt].scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth'}); e.preventDefault();
+});
+
+/* ---------- small svg helpers */
+function el(tag, a, parent, text) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (text != null) n.textContent = text; parent && parent.appendChild(n); return n; }
+function svgIn(box) { box.innerHTML = ''; const s = el('svg', {width: box.clientWidth, height: box.clientHeight, viewBox: `0 0 ${box.clientWidth} ${box.clientHeight}`}); box.appendChild(s); return s; }
+function watch(box, draw) { const ro = new ResizeObserver(() => draw(box)); ro.observe(box); }
+
+/* fusion diagram: branches -> encoders -> gate -> output (drawn right to left) */
+watch(document.getElementById('fusionFig'), box => {
+  const s = svgIn(box), W = box.clientWidth, H = box.clientHeight, ink = css('--ink'), mut = css('--ink2'), p = css('--pred'), line = css('--line');
+  const br = [['ترافیک', 'انتشار جاده، معابر، حجم به ظرفیت'], ['انرژی', 'ساختمان، صنعت، نیروگاه، درجه-روز'], ['آلودگی', 'CO ایستگاه‌ها'], ['زمینه', 'جمعیت، ساختمان، نور شب، هوا']];
+  const narrow = W < 520, bw = narrow ? W * .36 : W * .3, xR = W - 4, x1 = xR - bw, gx = W * (narrow ? .3 : .34), ox = narrow ? 4 : W * .06, rowH = (H - 20) / 4;
+  br.forEach((b, i) => {
+    const y = 10 + i * rowH, cy = y + rowH / 2;
+    el('rect', {x: x1, y: y + 4, width: bw, height: rowH - 8, rx: 8, fill: 'none', stroke: i === 3 ? mut : p, 'stroke-width': 1.5}, s);
+    el('text', {x: xR - 10, y: cy - (narrow ? 2 : 6), 'text-anchor': 'start', 'font-size': 14, 'font-weight': 700, fill: ink, direction: 'rtl'}, s, b[0]);
+    if (!narrow) el('text', {x: xR - 10, y: cy + 14, 'text-anchor': 'start', 'font-size': 12, fill: mut, direction: 'rtl'}, s, b[1]);
+    el('path', {d: `M${x1} ${cy} C${(x1 + gx) / 2} ${cy} ${(x1 + gx) / 2} ${H / 2} ${gx + 34} ${H / 2}`, fill: 'none', stroke: line, 'stroke-width': 2}, s);
+    el('text', {x: x1 - 8, y: cy - 6, 'text-anchor': 'end', 'font-size': 12, fill: mut}, s, 'MLP');
+  });
+  el('circle', {cx: gx, cy: H / 2, r: 34, fill: css('--pred-t'), stroke: p, 'stroke-width': 2}, s);
+  el('text', {x: gx, y: H / 2 - 3, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: p}, s, 'دروازه');
+  el('text', {x: gx, y: H / 2 + 14, 'text-anchor': 'middle', 'font-size': 11, fill: mut}, s, 'softmax');
+  el('line', {x1: gx - 34, y1: H / 2, x2: ox + 46, y2: H / 2, stroke: ink, 'stroke-width': 2}, s);
+  el('rect', {x: ox, y: H / 2 - 26, width: 46, height: 52, rx: 8, fill: ink}, s);
+  el('text', {x: ox + 23, y: H / 2 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: css('--bg')}, s, 'z');
+  el('text', {x: ox + 23, y: H / 2 + 46, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, 'NO₂ سلول');
+});
+
+/* multi-scale neighbourhood: centre cell and 8 neighbours at 1, 3 and 9 cells */
+watch(document.getElementById('graphFig'), box => {
+  const s = svgIn(box), W = box.clientWidth, H = box.clientHeight, n = 19, side = W >= 400, gw = side ? W - 190 : W;
+  const c = Math.floor(Math.min(gw, H - 10) / n), ox = (gw - n * c) / 2, oy = (H - n * c) / 2;
+  const cols = {1: css('--pred'), 3: css('--ok'), 9: css('--dec')}, line = css('--line');
+  for (let i = 0; i <= n; i++) { el('line', {x1: ox, y1: oy + i * c, x2: ox + n * c, y2: oy + i * c, stroke: line, 'stroke-width': .7}, s); el('line', {x1: ox + i * c, y1: oy, x2: ox + i * c, y2: oy + n * c, stroke: line, 'stroke-width': .7}, s); }
+  const m = 9, cx = ox + (m + .5) * c, cy = oy + (m + .5) * c;
+  [9, 3, 1].forEach(d => [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].forEach(([a, b]) => {
+    const x = ox + (m + a * d) * c, y = oy + (m + b * d) * c;
+    el('line', {x1: cx, y1: cy, x2: x + c / 2, y2: y + c / 2, stroke: cols[d], 'stroke-width': 1.2, opacity: .55}, s);
+    el('rect', {x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 2, fill: cols[d]}, s);
+  }));
+  el('rect', {x: ox + m * c, y: oy + m * c, width: c, height: c, fill: css('--ink')}, s);
+  if (side) [[0, 'سلول هدف'], [1, 'همسایه در فاصلهٔ ۱ سلول'], [3, 'همسایه در فاصلهٔ ۳ سلول'], [9, 'همسایه در فاصلهٔ ۹ سلول']].forEach(([d, t], i) => {
+    const y = H / 2 - 45 + i * 30;
+    el('rect', {x: W - 16, y: y - 10, width: 12, height: 12, rx: 2, fill: d ? cols[d] : css('--ink')}, s);
+    el('text', {x: W - 24, y: y + 1, 'text-anchor': 'start', 'font-size': 13, fill: css('--ink'), direction: 'rtl'}, s, t);
+  });
+});
+
+/* block CV sketch on the real footprint */
+watch(document.getElementById('cvFig'), box => {
+  const s = svgIn(box), W = box.clientWidth, H = box.clientHeight;
+  if (!D) return;
+  const h = D.hotspots, cs = Math.min((W - 10) / h.W, (H - 40) / h.H), ox = (W - h.W * cs) / 2, oy = 6;
+  const bw = 29, bh = 24, hide = [1, 1], pal = {tr: css('--pred-t'), te: css('--dec'), buf: css('--dec-t')};
+  for (let k = 0; k < h.obs.length; k++) {
+    if (h.obs[k] === null) continue;
+    const j = k % h.W, i = Math.floor(k / h.W), bj = Math.floor(j / bw), bi = Math.floor(i / bh);
+    const inT = bj === hide[0] && bi === hide[1];
+    const dj = Math.max(hide[0] * bw - j, j - (hide[0] + 1) * bw + 1, 0), di = Math.max(hide[1] * bh - i, i - (hide[1] + 1) * bh + 1, 0);
+    const buf = !inT && Math.max(dj, di) <= 2;
+    el('rect', {x: ox + j * cs, y: oy + i * cs, width: cs + .3, height: cs + .3, fill: inT ? pal.te : buf ? pal.buf : pal.tr}, s);
+  }
+  for (let j = 0; j <= Math.ceil(h.W / bw); j++) el('line', {x1: ox + j * bw * cs, y1: oy, x2: ox + j * bw * cs, y2: oy + h.H * cs, stroke: css('--ink2'), 'stroke-width': .8, 'stroke-dasharray': '3 3'}, s);
+  for (let i = 0; i <= Math.ceil(h.H / bh); i++) el('line', {x1: ox, y1: oy + i * bh * cs, x2: ox + h.W * cs, y2: oy + i * bh * cs, stroke: css('--ink2'), 'stroke-width': .8, 'stroke-dasharray': '3 3'}, s);
+  const ly = oy + h.H * cs + 22; let x = W - 4;
+  [[pal.tr, 'آموزش'], [pal.te, 'بلوک پنهان (آزمون)'], [pal.buf, 'حاشیهٔ ۲ کیلومتری حذف‌شده']].forEach(([c, t]) => {
+    el('rect', {x: x - 12, y: ly - 10, width: 12, height: 12, rx: 2, fill: c, stroke: css('--line')}, s);
+    const tx = el('text', {x: x - 18, y: ly, 'font-size': 12.5, fill: css('--ink'), 'text-anchor': 'start', direction: 'rtl'}, s, t);
+    x -= 36 + tx.getComputedTextLength();
+  });
+  el('text', {x: 4, y: ly, 'font-size': 11.5, fill: css('--ink2'), 'text-anchor': 'start'}, s, 'طرح‌واره روی دامنهٔ واقعی');
+});
+
+/* RL loop diagram */
+watch(document.getElementById('rlFig'), box => {
+  const s = svgIn(box), W = box.clientWidth, H = box.clientHeight, ink = css('--ink'), mut = css('--ink2'), o = css('--dec'), p = css('--pred');
+  const bx = (x, y, w, h, t1, t2, c, fill) => { el('rect', {x, y, width: w, height: h, rx: 10, fill: fill || css('--bg'), stroke: c, 'stroke-width': 1.8}, s); el('text', {x: x + w / 2, y: y + h / 2 - (t2 ? 4 : -5), 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: c}, s, t1); if (t2) el('text', {x: x + w / 2, y: y + h / 2 + 16, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, t2); };
+  const w = Math.min(230, W * .44), h = 68, xA = W - w - 6, xS = 6, yT = 14, yB = H - h - 14;
+  bx(xA, yT, w, h, 'عامل PPO', 'شبکهٔ سیاست MLP', o, css('--dec-t'));
+  bx(xS, yT, w, h, 'شبیه‌ساز ۲۲ منطقه', 'سفر، زمان سفر، CO₂', o);
+  bx(xS, yB, w, h, 'مدل گراف فریزشده', 'مواجهه با کانون‌ها', p, css('--pred-t'));
+  bx(xA, yB, w, h, 'پاداش', 'CO₂ − زمان − انرژی − مواجهه', ink);
+  el('defs', {}, s).innerHTML = `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ink}"/></marker>`;
+  const ar = (x1, y1, x2, y2, t, ty) => { el('line', {x1, y1, x2, y2, stroke: ink, 'stroke-width': 1.6, 'marker-end': 'url(#ah)'}, s); if (t) el('text', {x: (x1 + x2) / 2, y: ty, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, t); };
+  ar(xA, yT + h / 2, xS + w + 2, yT + h / 2, 'عمل: محدودیت و اتوبوس', yT + h / 2 - 8);
+  ar(xS + w / 2, yT + h, xS + w / 2, yB - 2);
+  ar(xS + w, yB + h / 2, xA - 2, yB + h / 2, '', 0);
+  ar(xA + w / 2, yB, xA + w / 2, yT + h + 2);
+  el('text', {x: W / 2, y: yB + h / 2 - 8, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, 'پیامد گام');
+  el('text', {x: xA + w / 2 - 8, y: (yT + h + yB) / 2 + 4, 'text-anchor': 'end', 'font-size': 12, fill: mut}, s, 'حالت + پاداش');
+});
+
+/* ---------- 3D scenes (Three.js r128), with the thesis figure as fallback */
+function stage(box, fallbackSrc, alt) {
+  const ok = !!(window.THREE && THREE.OrbitControls && D) && (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
+  if (!ok) { const f = document.createElement('div'); f.className = 'fallback'; f.innerHTML = `<img src="${fallbackSrc}" alt="${alt}">`; box.appendChild(f); return null; }
+  const R = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); box.insertBefore(R.domElement, box.firstChild);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a96a3, .85));
+  const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(-60, 120, 80); scene.add(sun);
+  const cam = new THREE.PerspectiveCamera(34, 1, .5, 3000);
+  const ctl = new THREE.OrbitControls(cam, R.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = .08; ctl.maxPolarAngle = Math.PI * .47; ctl.enablePan = false; ctl.autoRotate = !REDUCE; ctl.autoRotateSpeed = .5;
+  R.domElement.addEventListener('pointerdown', () => { ctl.autoRotate = false; });
+  let vis = false, hooks = [];
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(box);
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(box); size();
+  (function loop(t) { requestAnimationFrame(loop); if (!vis) return; hooks.forEach(f => f(t)); ctl.update(); R.render(scene, cam); })();
+  return {R, scene, cam, ctl, onFrame: f => hooks.push(f)};
+}
+function lerpHex(stops, t) { t = Math.max(0, Math.min(1, t)); const x = t * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2), f = x - i; return new THREE.Color(stops[i]).lerp(new THREE.Color(stops[i + 1]), f); }
+
+/* scene A: NO2 1404, observed / predicted / hotspot overlap */
+(function () {
+  const box = document.getElementById('no2Stage'), S = stage(box, 'fig/maps_1404.png', 'نقشهٔ NO2 مشاهده‌شده و پیش‌بینی ۱۴۰۴');
+  const h = D && D.hotspots;
+  const q90 = a => { const v = a.filter(x => x !== null).sort((x, y) => x - y); return v[Math.floor(.9 * (v.length - 1))]; };
+  let nobs = 0, both = 0;
+  if (h) { const to = q90(h.obs), tp = q90(h.pred); h.obs.forEach((o, k) => { if (o === null) return; if (o >= to) { nobs++; if (h.pred[k] >= tp) both++; } }); document.getElementById('agreeNote').textContent = `در هم‌پوشانی کانون‌ها، مدل ${FA(Math.round(100 * both / nobs))}٪ سلول‌های کانونِ مشاهده‌شده (${FA(both)} از ${FA(nobs)}) را درست پیدا کرده است.`; }
+  const DIV = ['#104281', '#2a78d6', '#f0efec', '#e34948', '#a32b2a'];
+  const legend = document.getElementById('no2Legend');
+  const setLegend = m => { legend.innerHTML = m === 'agree' ? `<span><i style="background:#1baf7a"></i>کانون در هر دو</span><span><i style="background:#2a78d6"></i>فقط مشاهده</span><span><i style="background:#eb6834"></i>فقط پیش‌بینی</span>` : `<span>پاک‌تر<span class="ramp" style="background:linear-gradient(to left,${DIV.join(',')})"></span>آلوده‌تر</span>`; };
+  setLegend('obs');
+  if (!S) { document.getElementById('no2Mode').hidden = true; legend.hidden = true; return; }
+  const cells = []; h.obs.forEach((o, k) => { if (o !== null) cells.push(k); });
+  const vals = cells.map(k => Math.abs(h.obs[k])).sort((a, b) => a - b), lim = vals[Math.floor(.98 * (vals.length - 1))];
+  const to = q90(h.obs), tp = q90(h.pred);
+  const geo = new THREE.BoxGeometry(.94, 1, .94); geo.translate(0, .5, 0);
+  const mat = new THREE.MeshLambertMaterial({color: 0xffffff});
+  const mesh = new THREE.InstancedMesh(geo, mat, cells.length); S.scene.add(mesh);
+  const base = new THREE.Mesh(new THREE.PlaneGeometry(h.W + 8, h.H + 8), new THREE.MeshLambertMaterial({color: dark() ? 0x1b2026 : 0xe4e8ec}));
+  base.rotation.x = -Math.PI / 2; base.position.y = -.02; S.scene.add(base);
+  const height = z => Math.max(.15, (z + 2.6) * 2.4);
+  const cur = cells.map(k => height(h.obs[k])), tgt = cur.slice(), col = cells.map(() => new THREE.Color()), colT = col.map(c => c.clone());
+  const m4 = new THREE.Matrix4();
+  const target = m => cells.forEach((k, i) => {
+    const o = h.obs[k], p = h.pred[k];
+    tgt[i] = height(m === 'pred' ? p : o);
+    if (m === 'agree') { const a = o >= to, b = p >= tp; colT[i].set(a && b ? '#1baf7a' : a ? '#2a78d6' : b ? '#eb6834' : (dark() ? '#4a5058' : '#d6d9dc')); }
+    else colT[i].copy(lerpHex(DIV, ((m === 'pred' ? p : o) + lim) / (2 * lim)));
+  });
+  let anim = 1;
+  const apply = () => { cells.forEach((k, i) => { m4.makeScale(1, cur[i], 1); m4.setPosition(k % h.W - h.W / 2, 0, Math.floor(k / h.W) - h.H / 2); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, col[i]); }); mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; };
+  target('obs'); col.forEach((c, i) => c.copy(colT[i])); apply();
+  S.onFrame(() => { if (anim >= 1) return; anim = Math.min(1, anim + (REDUCE ? 1 : .05)); cur.forEach((v, i) => { cur[i] = v + (tgt[i] - v) * .18; col[i].lerp(colT[i], .18); }); if (anim >= 1) { cur.forEach((v, i) => cur[i] = tgt[i]); col.forEach((c, i) => c.copy(colT[i])); } apply(); });
+  S.cam.position.set(-16, 84, 104); S.ctl.target.set(0, 0, 3);
+  document.getElementById('no2Mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b)); target(b.dataset.m); setLegend(b.dataset.m); anim = 0; });
+})();
+
+/* scene B: district restriction by policy, test year 1403 */
+(function () {
+  const box = document.getElementById('distStage'), S = stage(box, 'fig/daily_districts.png', 'شدت محدودیت مناطق برای سه سیاست');
+  const POL = [['hotkm', 'کانون بر اساس کیلومتر سفر'], ['rl_g099', 'عامل یادگیری تقویتی، γ = ۰٫۹۹'], ['rl_g1', 'عامل، γ = ۱'], ['hotspot', 'کانون بر اساس NO₂'], ['uniform', 'یکنواخت']];
+  const pol = id => D && D.policies.find(p => p.transfer === '1402-1403' && p.family === id && p.tuned);
+  const seg = document.getElementById('distMode'), kp = document.getElementById('distKpis'), lg = document.getElementById('distLegend');
+  seg.innerHTML = POL.map(([id, t], i) => `<button data-p="${id}" aria-pressed="${i === 0}">${t}</button>`).join('');
+  const SEQ = ['#eef0f2', '#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95', '#0d366b'];
+  lg.innerHTML = `<span>۰<span class="ramp" style="background:linear-gradient(to left,${SEQ.join(',')})"></span>۰٫۲۰ (سهم سفرهای ورودی حذف‌شده)</span>`;
+  const kpis = p => { if (!p) return; kp.innerHTML = [[FA(p.co2_kt), 'هزار تن CO₂ کمتر در سال'], [(p.hours_m <= 0 ? '−' : '+') + FA(Math.abs(p.hours_m), 1), 'میلیون نفر-ساعت سفر' + (p.hours_m <= 0 ? ' (صرفه‌جویی)' : ' (افزایش)')], [(p.exposure_pct <= 0 ? '−' : '+') + FA(Math.abs(p.exposure_pct), 1) + '٪', 'مواجههٔ جمعیت با کانون‌ها'], [FA(p.ret, 1), 'بازدهٔ شبیه‌ساز (بدترین ۱۰٪: ' + FA(p.cvar, 1) + ')']].map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join(''); };
+  kpis(pol('hotkm'));
+  if (!S) { seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...seg.children].forEach(x => x.setAttribute('aria-pressed', x === b)); kpis(pol(b.dataset.p)); }); return; }
+  const g = D.districts, cells = [], cx = {}, cz = {}, n = {};
+  g.owner.forEach((o, k) => { if (o < 0) return; cells.push(k); const j = k % g.W, i = Math.floor(k / g.W); cx[o] = (cx[o] || 0) + j; cz[o] = (cz[o] || 0) + i; n[o] = (n[o] || 0) + 1; });
+  const geo = new THREE.BoxGeometry(.97, 1, .97); geo.translate(0, .5, 0);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({color: 0xffffff}), cells.length); S.scene.add(mesh);
+  const edges = new THREE.Group(); S.scene.add(edges);
+  const lineMat = new THREE.LineBasicMaterial({color: dark() ? 0x8b939c : 0x6f7378});
+  const seg2 = []; const yL = .06;
+  for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
+    const o = g.owner[i * g.W + j], r = j + 1 < g.W ? g.owner[i * g.W + j + 1] : -1, d = i + 1 < g.H ? g.owner[(i + 1) * g.W + j] : -1;
+    const X = j - g.W / 2 - .5, Z = i - g.H / 2 - .5;
+    if (o !== r && (o >= 0 || r >= 0)) seg2.push(X + 1, yL, Z, X + 1, yL, Z + 1);
+    if (o !== d && (o >= 0 || d >= 0)) seg2.push(X, yL, Z + 1, X + 1, yL, Z + 1);
+  }
+  const lg2 = new THREE.BufferGeometry(); lg2.setAttribute('position', new THREE.Float32BufferAttribute(seg2, 3)); edges.add(new THREE.LineSegments(lg2, lineMat));
+  const H0 = .12, SC = 30;
+  const cur = cells.map(() => H0), tgt = cur.slice(), col = cells.map(() => new THREE.Color(SEQ[0])), colT = col.map(c => c.clone());
+  const m4 = new THREE.Matrix4();
+  const apply = () => { cells.forEach((k, i) => { m4.makeScale(1, cur[i], 1); m4.setPosition(k % g.W - g.W / 2, 0, Math.floor(k / g.W) - g.H / 2); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, col[i]); }); mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; };
+  let P = null, anim = 1;
+  const target = p => { P = p; cells.forEach((k, i) => { const v = p.district[g.owner[k]]; tgt[i] = H0 + v * SC; colT[i].copy(v > .001 ? lerpHex(SEQ, .15 + .85 * v / .2) : new THREE.Color(dark() ? '#3a4048' : SEQ[0])); }); };
+  target(pol('hotkm')); cur.forEach((v, i) => cur[i] = tgt[i]); col.forEach((c, i) => c.copy(colT[i])); apply();
+  const labels = Object.keys(n).map(o => { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = FA(+o + 1); box.appendChild(d); return {o: +o, d, v: new THREE.Vector3(cx[o] / n[o] - g.W / 2, 0, cz[o] / n[o] - g.H / 2)}; });
+  const tmp = new THREE.Vector3();
+  S.onFrame(() => {
+    if (anim < 1) { anim = Math.min(1, anim + (REDUCE ? 1 : .05)); cur.forEach((v, i) => { cur[i] = v + (tgt[i] - v) * .18; col[i].lerp(colT[i], .18); }); if (anim >= 1) { cur.forEach((v, i) => cur[i] = tgt[i]); col.forEach((c, i) => c.copy(colT[i])); } apply(); }
+    const W = box.clientWidth, Hh = box.clientHeight;
+    labels.forEach(L => { tmp.copy(L.v); tmp.y = H0 + P.district[L.o] * SC + .8; tmp.project(S.cam); L.d.style.left = ((tmp.x + 1) / 2 * W) + 'px'; L.d.style.top = ((1 - tmp.y) / 2 * Hh) + 'px'; L.d.style.opacity = P.district[L.o] > .03 ? 1 : .55; });
+  });
+  S.cam.position.set(-8, 44, 54); S.ctl.target.set(0, 0, 2);
+  seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...seg.children].forEach(x => x.setAttribute('aria-pressed', x === b)); const p = pol(b.dataset.p); target(p); kpis(p); anim = 0; });
+})();
+}
+</script>
