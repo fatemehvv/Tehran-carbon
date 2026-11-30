@@ -81,6 +81,13 @@ nav.top a.on{background:var(--ink);color:var(--bg)}
 .from-to span{border-radius:8px;padding:6px 10px;line-height:1.55}
 .from-to .f{background:var(--no-t)}.from-to .t{background:var(--ok-t);font-weight:700}
 .from-to b{color:var(--ink2);font-size:18px}
+details.more{margin-top:16px}
+details.more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700;font-size:15px;padding:7px 16px;border:1px solid var(--line);border-radius:99px;min-height:40px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";font-weight:800;font-size:18px;line-height:1}
+details.more[open] summary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.more[open] summary::before{content:"−"}
+details.more figure{margin-top:12px;max-width:1000px}
 ul.tight{margin:6px 0 0;padding-inline-start:20px}ul.tight li{margin:2px 0;font-size:15px}
 /* figures */
 figure.paper{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;color:#1b1c1e}
@@ -173,6 +180,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <li class="st" data-l="x"><span class="q">پرسش ۴ · سیاست عملیاتی</span><h4>کارنامهٔ سیاست‌ها و داشبورد</h4><p>بازده، ریسک، CO₂، زمان سفر و مواجهه برای هر سیاست</p><span class="ans">شبیه‌سازی ریسک را کم کرد؛ بهترین: ۲۰٪ محدودیت در مناطق ۲، ۳ و ۶</span></li>
 </ol>
 <p class="link-note"><i></i>پیوند دو لایه: مدل گراف آموزش‌دیده در لایهٔ پیش‌بینی، درون شبیه‌ساز «مدل مواجهه» است؛ سیاهه و مدل ترافیک به هر دو لایه داده می‌دهند.</p>
+<details class="more" id="framework"><summary>شکل چارچوب پژوهش</summary><figure class="paper"><img src="fig/framework.png" alt="چارچوب پژوهش: لایهٔ پیش‌بینی با پنج گام از داده تا مدل‌های همجوشی و گراف، و لایهٔ تصمیم از مدل گراف فریزشده تا کارنامهٔ سیاست‌ها و داشبورد"><figcaption>چارچوب پژوهش: لایهٔ پیش‌بینی، لایهٔ تصمیم و پیوند آن‌ها</figcaption></figure></details>
 <div class="figs">
 <div><b>۲۴۳۶</b><span>سلول حدوداً ۱ کیلومتری در دامنهٔ مدل</span></div>
 <div><b>۷</b><span>گروه داده، ۱۱ مجموعهٔ داده</span></div>
@@ -218,7 +226,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div class="card"><h3>لندست گازهای جو را اندازه نمی‌گیرد</h3>
 <div class="from-to"><span class="f">تصاویر لندست</span><b>←</b><span class="t">NO₂ تروپومی، روشنایی شبانهٔ VIIRS، لایهٔ سکونتگاه GHSL، هواشناسی ERA5-Land</span></div>
 <p>لندست بازتاب سطح زمین را می‌سنجد. محصولات جایگزین، هم هدف و هم ویژگی‌های شهری را مستقیم‌تر می‌دهند.</p>
-<p class="note">همهٔ تفاوت‌ها، با دلیل، در جدول ۳ فصل سوم آمده‌اند (بخش ۷ همین ارائه).</p></div>
+<p class="note">فهرست کامل تفاوت‌ها با روش پروپوزال در بخش ۷ آمده است.</p></div>
 </div>
 </div></section>
 
@@ -244,7 +252,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <p><b>سطح اول</b> انتشار سالانهٔ هر بخش را با روش بخشی سطح یک راهنمای IPCC از آمار سوخت برآورد می‌کند. عدم قطعیت ارزش حرارتی، چگالی و ضریب انتشار با شبیه‌سازی مونت‌کارلو (توزیع مثلثی) وارد شد.</p>
 <div class="eq"><i>E</i> = Σ<sub><i>f</i></sub> <i>A<sub>f</sub></i> · <i>NCV<sub>f</sub></i> · <i>ρ<sub>f</sub></i> · <i>EF<sub>f</sub></i></div>
 <p><b>سطح دوم</b> همین مقدارها را روی سلول‌ها پخش می‌کند: گاز ساختمان‌ها به نسبت حجم ساختمان (GHSL)، گاز صنعتی روی کاربری صنعتی OSM، نیروگاه‌ها به نسبت ظرفیت، و سوخت جاده‌ای روی معابر به نسبت کیلومتر-وسیلهٔ مدل ترافیک ضرب در منحنی مصرف سوخت بر حسب سرعت.</p>
-<figure class="paper"><img src="fig/inventory.png" alt="نمودار میله‌ای انتشار CO2 به تفکیک بخش در ۱۴۰۲ و ۱۴۰۳"><figcaption>انتشار CO₂ محدودهٔ مرکزی تهران به تفکیک بخش؛ میله‌های خطا بازهٔ ۵ تا ۹۵٪ مونت‌کارلو (شکل ۳ پایان‌نامه)</figcaption></figure>
+<figure class="paper"><img src="fig/inventory.png" alt="نمودار میله‌ای انتشار CO2 به تفکیک بخش در ۱۴۰۲ و ۱۴۰۳"><figcaption>انتشار CO₂ محدودهٔ مرکزی تهران به تفکیک بخش؛ میله‌های خطا بازهٔ ۵ تا ۹۵٪ مونت‌کارلو</figcaption></figure>
 </div>
 </div>
 <div class="two" style="margin-top:28px">
@@ -346,7 +354,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <!-- 6 results -->
 <section class="band alt" id="results"><div class="in">
 <h2><span class="sec-no">۶</span>نتایج</h2>
-<p class="lead">همهٔ اعداد از جدول‌ها و شکل‌های فصل چهارم‌اند. در جدول‌ها، اختلاف هر مقایسه با بازهٔ اطمینان ۹۵٪ آمده است.</p>
+<p class="lead">برای هر پرسش، نتیجه در یک جمله و سپس جدول‌ها و شکل‌ها. اختلاف هر مقایسه همراه با بازهٔ اطمینان ۹۵٪ آمده است.</p>
 
 <div class="res" style="--c:var(--pred)">
 <div class="tag">پرسش ۱ · همجوشی</div>
@@ -366,7 +374,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <li>همهٔ حوزه‌ها از مدل «فقط زمینه» (۰٫۵۸) بهترند؛ داده‌های ترافیک، انرژی و آلودگی اطلاعات واقعی دارند.</li>
 </ul>
 </div>
-<figure class="paper"><img src="fig/rq1_ablation.png" alt="نقشهٔ حرارتی امتیاز ۲۱ مدل همجوشی در دو سال"><figcaption>امتیاز ۲۱ مدل: ۷ ترکیب حوزه × ۳ شیوهٔ همجوشی، اعتبارسنجی بلوکی (شکل ۴)</figcaption></figure>
+<figure class="paper"><img src="fig/rq1_ablation.png" alt="نقشهٔ حرارتی امتیاز ۲۱ مدل همجوشی در دو سال"><figcaption>امتیاز ۲۱ مدل: ۷ ترکیب حوزه × ۳ شیوهٔ همجوشی، اعتبارسنجی بلوکی</figcaption></figure>
 </div>
 </div>
 
@@ -399,8 +407,8 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </tbody></table></div>
 </div>
 <div>
-<figure class="paper"><img src="fig/rq2_models.png" alt="امتیاز مدل‌ها در سه سال"><figcaption>امتیاز شبکهٔ گراف و مدل‌های سنتی در دو سال توسعه و سال ۱۴۰۴؛ خط‌چین حدس تصادفی (شکل ۵)</figcaption></figure>
-<figure class="paper" style="margin-top:14px"><img src="fig/receptive_field.png" alt="اثر تعداد لایه‌های شبکهٔ گراف"><figcaption>هر لایهٔ بیشتر، شعاع دید بیشتر و امتیاز بهتر؛ ۴ لایه ۰٫۷۹ و ۰٫۸۶ (شکل ۶)</figcaption></figure>
+<figure class="paper"><img src="fig/rq2_models.png" alt="امتیاز مدل‌ها در سه سال"><figcaption>امتیاز شبکهٔ گراف و مدل‌های سنتی در دو سال توسعه و سال ۱۴۰۴؛ خط‌چین حدس تصادفی</figcaption></figure>
+<figure class="paper" style="margin-top:14px"><img src="fig/receptive_field.png" alt="اثر تعداد لایه‌های شبکهٔ گراف"><figcaption>هر لایهٔ بیشتر، شعاع دید بیشتر و امتیاز بهتر؛ ۴ لایه ۰٫۷۹ و ۰٫۸۶</figcaption></figure>
 </div>
 </div>
 <ul class="tight" style="margin-top:14px">
@@ -434,8 +442,8 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <p class="note">عامل محدودیت را در ۵ منطقهٔ پرترافیک (۲، ۳، ۶، ۱۲ و ۴) گذاشت و کل بودجه را در چهار ماه اول سال خرج کرد. برتری‌اش از هدف‌گیری مکانی بود، نه از واکنش به هوای روز. بررسی تکمیلی پس از نتایج: قاعدهٔ ایستای «کانون بر اساس کیلومتر سفر» بازدهٔ ۲۸٫۹ و ۲۸٫۴ گرفت؛ بهترین عامل (γ = ۱) هنوز حدود ۲۲٪ از آن عقب‌تر است.</p>
 </div>
 <div>
-<figure class="paper"><img src="fig/daily_returns.png" alt="بازدهٔ سالانهٔ سیاست‌ها در طرح روزانه"><figcaption>میانگین بازدهٔ سالانهٔ هر سیاست در طرح روزانه (شکل ۱۳)</figcaption></figure>
-<figure class="paper" style="margin-top:14px"><img src="fig/daily_budget.png" alt="شدت آلودگی روزانه و مصرف تجمعی بودجه"><figcaption>بالا: شدت NO₂ هر روز در ۱۴۰۳. پایین: مصرف تجمعی بودجهٔ محدودیت؛ عامل بودجه را پیش از فصل آلودگی تمام می‌کند (شکل ۱۲)</figcaption></figure>
+<figure class="paper"><img src="fig/daily_returns.png" alt="بازدهٔ سالانهٔ سیاست‌ها در طرح روزانه"><figcaption>میانگین بازدهٔ سالانهٔ هر سیاست در طرح روزانه</figcaption></figure>
+<figure class="paper" style="margin-top:14px"><img src="fig/daily_budget.png" alt="شدت آلودگی روزانه و مصرف تجمعی بودجه"><figcaption>بالا: شدت NO₂ هر روز در ۱۴۰۳. پایین: مصرف تجمعی بودجهٔ محدودیت؛ عامل بودجه را پیش از فصل آلودگی تمام می‌کند</figcaption></figure>
 </div>
 </div>
 </div>
@@ -462,7 +470,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </tbody></table></div>
 </div>
 <div>
-<figure class="paper"><img src="fig/scorecard.png" alt="کاهش CO2 در برابر تغییر زمان سفر"><figcaption>کاهش CO₂ در برابر تغییر زمان سفر، با بودجهٔ یکسان ۳۰ روز (شکل ۱۴)</figcaption></figure>
+<figure class="paper"><img src="fig/scorecard.png" alt="کاهش CO2 در برابر تغییر زمان سفر"><figcaption>کاهش CO₂ در برابر تغییر زمان سفر، با بودجهٔ یکسان ۳۰ روز</figcaption></figure>
 <p class="tcap">از یافته تا ابزار تهران</p>
 <div class="scroll"><table class="stack"><thead><tr><th>یافته</th><th>ابزار عملیاتی</th></tr></thead><tbody>
 <tr><td data-l="یافته">محدودیت در مناطق پرترافیک ۲، ۳ و ۶ مؤثرتر است</td><td data-l="ابزار">بازنگری محدودهٔ طرح‌های ورود بر اساس کیلومتر سفر ورودی</td></tr>
@@ -478,7 +486,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div class="res" style="--c:var(--ink)">
 <div class="tag">جمع‌بندی</div>
 <h3>همهٔ مقایسه‌های پرسش‌های ۱ و ۲ در یک نگاه</h3>
-<figure class="paper"><img src="fig/all_comparisons.png" alt="اختلاف امتیاز مدل پیشنهادی و رقیب در همهٔ مقایسه‌ها"><figcaption>اختلاف امتیاز مدل پیشنهادی و گزینهٔ مقایسه، با بازهٔ ۹۵٪؛ سبز یعنی بازه کاملاً بالای صفر (شکل ۸)</figcaption></figure>
+<figure class="paper"><img src="fig/all_comparisons.png" alt="اختلاف امتیاز مدل پیشنهادی و رقیب در همهٔ مقایسه‌ها"><figcaption>اختلاف امتیاز مدل پیشنهادی و گزینهٔ مقایسه، با بازهٔ ۹۵٪؛ سبز یعنی بازه کاملاً بالای صفر</figcaption></figure>
 </div>
 </div></section>
 
@@ -509,7 +517,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <h2><span class="sec-no">۸</span>نمونهٔ اولیهٔ داشبورد تصمیم‌یار</h2>
 <div class="two wide">
 <div>
-<p class="lead">هدف کاربردی دوم پروپوزال: مدیر شهری یک سیاست را انتخاب می‌کند و پیامد شبیه‌سازی‌شدهٔ آن را می‌بیند. همهٔ اعداد از اجراهای ثبت‌شدهٔ پایان‌نامه می‌آیند و داشبورد بدون اینترنت کار می‌کند.</p>
+<p class="lead">هدف کاربردی دوم پروپوزال: مدیر شهری یک سیاست را انتخاب می‌کند و پیامد شبیه‌سازی‌شدهٔ آن را می‌بیند. همهٔ اعداد از اجراهای ثبت‌شدهٔ پژوهش می‌آیند و داشبورد بدون اینترنت کار می‌کند.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>زبانه</th><th>چه نشان می‌دهد</th></tr></thead><tbody>
 <tr><td data-l="زبانه">سناریوی سیاست</td><td data-l="محتوا">انتخاب سال آموزش و آزمون، نوع سیاست و پارامترهایش (۸۰ سناریو)؛ کاهش CO₂، زمان سفر، مواجهه، بازده و ریسک؛ نقشهٔ محدودیت مناطق؛ مصرف بودجه کنار شدت آلودگی؛ جدول مقایسه</td></tr>
 <tr><td data-l="زبانه">کانون‌های NO₂ در ۱۴۰۴</td><td data-l="محتوا">نقشهٔ مشاهده، پیش‌بینی شبکهٔ گراف و هم‌پوشانی کانون‌ها</td></tr>
@@ -523,7 +531,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </div>
 </div></section>
 
-<footer><div class="in">بر پایهٔ فصل‌های سوم و چهارم پایان‌نامه. شمارهٔ شکل‌ها همان شماره‌های متن پایان‌نامه است.</div></footer>
+<footer><div class="in">فاطمه وفائیان · همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانهٔ کاهش ردپای کربن در تهران · استاد راهنما: دکتر وحید خطیبی</div></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
