@@ -57,7 +57,7 @@ nav.top a.on{background:var(--ink);color:var(--bg)}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap;line-height:1.8}
 .verd .chip{white-space:normal;border-radius:8px;padding:3px 10px;line-height:1.6}
 .verd .chip.n{color:var(--ink2)}
-.y{background:var(--ok-t);color:var(--ok)}.n{background:var(--no-t);color:var(--no)}.m{background:var(--dec-t);color:var(--dec)}.b{background:var(--pred-t);color:var(--pred)}
+.chip.y{background:var(--ok-t);color:var(--ok)}.chip.n{background:var(--no-t);color:var(--no)}.chip.m{background:var(--dec-t);color:var(--dec)}.chip.b{background:var(--pred-t);color:var(--pred)}
 /* question grid */
 .qgrid{margin-top:22px;border-top:2px solid var(--ink)}
 .qrow{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -101,6 +101,8 @@ td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.hl td{background:var(--pred-t);font-weight:700}
 td .sub{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+tr.grp td{background:var(--pred-t);color:var(--pred);font-weight:800;font-size:13.5px;padding:5px 8px}
+td.d{font-size:13.5px;color:var(--ink2)}
 tr.hlx td{background:var(--dec-t);font-weight:700}
 .tcap{font-size:14px;font-weight:800;margin:18px 0 0}
 .note{font-size:14px;color:var(--ink2)}
@@ -440,7 +442,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <p style="margin-top:10px"><b>چرا قاعدهٔ ثابت کافی بود؟</b> در طرح ماهانه بهترین تصمیم همیشه حداکثر محدودیت همه‌جا بود. در طرح روزانه، برای کربن «کجا» مهم بود، و مناطق پرتردد هر روز همان مناطق‌اند؛ پس بهترین تصمیم از روزی به روز دیگر عوض نمی‌شد و قاعدهٔ ثابتی که همان مناطق را هدف بگیرد کافی بود. تنها وقتی وزن زمان سفر سنگین شد و بهترین تصمیم واقعاً تغییر کرد، عامل جلو زد.</p>
 <p><b>آزمایش وزن زمان سفر (λ):</b> وقتی λ به ۴ رسید، هزینهٔ زمان سنگین شد و «حداکثر محدودیت همه‌جا» دیگر بهینه نبود. در این حالت عامل از همهٔ سیاست‌های ایستا جلو زد (+۰٫۲۱ و +۰٫۲۴). هر λ با یک بذر اجرا شده است.</p>
 </div>
-<figure class="paper"><img src="fig/rq3_lambda.png" alt="اختلاف بازدهٔ عامل و بهترین سیاست ایستا به ازای وزن زمان سفر"><figcaption>اختلاف بازدهٔ عامل و بهترین سیاست ایستا به ازای وزن‌های مختلف زمان سفر؛ مثبت یعنی عامل بهتر</figcaption></figure>
+<figure class="paper"><img src="fig/rq3_lambda.png" alt="اختلاف بازدهٔ عامل و بهترین سیاست ایستا به ازای وزن زمان سفر"><figcaption>محور افقی، وزن زمان سفر در پاداش است (۱ = اصلی؛ ۴ یعنی زمان سفر چهار برابر مهم‌تر). محور عمودی، بازدهٔ عامل منهای بهترین قاعدهٔ ثابت است: بالای صفر یعنی عامل بهتر. دو خط، دو جهت آزمون‌اند. تا وزن ۲، دو خط نزدیک صفرند: حداکثر محدودیت همه‌جا بهینه است و عامل چیزی برای تطبیق ندارد. با وزن ۴، زمان سفر آن‌قدر گران می‌شود که بهترین تصمیم از منطقه‌ای به منطقهٔ دیگر فرق می‌کند و عامل حدود ۰٫۲ جلو می‌زند. هر وزن با یک بذر اجرا شده است.</figcaption></figure>
 </div>
 
 <div style="margin-top:34px;max-width:900px">
@@ -458,7 +460,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 
 <div class="res" style="--c:var(--pred)">
 <div class="tag">پرسش ۱ · همجوشی</div>
-<h3>همجوشی دروازه‌ای در ۴ آزمون از ۵ جلوتر بود، ولی نه با معناداری آماری؛ مزیتش پایداری است و پایهٔ مدل گراف شد</h3>
+<h3>همجوشی دروازه‌ای در ۴ آزمون از ۵ جلوتر بود، ولی نه با معناداری آماری؛ <span style="color:var(--pred)">مزیتش پایداری است</span> و پایهٔ مدل گراف شد</h3>
 <div class="two wide">
 <div>
 <div class="scroll"><table><thead><tr><th>آزمون</th><th class="n">سه حوزه</th><th class="n">فقط انرژی</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th></tr></thead><tbody>
@@ -468,6 +470,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <tr><td>انتقال ۱۴۰۳ به ۱۴۰۲</td><td class="n">۰٫۸۰۹</td><td class="n">۰٫۷۸۷</td><td class="n">+۰٫۰۲۲</td></tr>
 <tr class="hl"><td>۱۴۰۴ (شبکهٔ گراف ۴ لایه)</td><td class="n">۰٫۷۹۳</td><td class="n">۰٫۷۹۱</td><td class="n">+۰٫۰۰۲ [−۰٫۰۱۰، +۰٫۱۶۱]</td></tr>
 </tbody></table></div>
+<p class="note" style="margin-top:8px"><b>راهنمای جدول:</b> ۱۴۰۲ و ۱۴۰۳ = اعتبارسنجی بلوکی در همان سال (مکان ندیده). انتقال ۱۴۰۲ به ۱۴۰۳ = انتقال زمانی (temporal transfer): آموزش روی همهٔ ۱۴۰۲ و آزمون روی ۱۴۰۳ (سال ندیده)، و برعکس. امتیاز انتقال بالاتر است، چون مدل همان مکان‌ها را در سال دیگر دیده است؛ یعنی الگوی مکانی NO₂ بین سال‌ها پایدار است، نه این‌که مدل بهتر باشد. ۱۴۰۴ = آزمون نهایی، مکان و سال ندیده با هم. در چهار ردیف اول، مدل‌ها همجوشی بدون گراف‌اند؛ در ۱۴۰۴ هر دو طرف شبکهٔ گراف ۴ لایه با معماری یکسان‌اند و فقط حوزه‌ها فرق دارند، چون آزمون نهایی روی قوی‌ترین خانوادهٔ مدل‌ها طراحی شد. <b>محدودیت ۱۴۰۴:</b> سیاههٔ انتشار و داده‌های ترافیک ۱۴۰۴ هنوز منتشر نشده بود و مقادیر ۱۴۰۳ جای آن‌ها نشست؛ پس حوزه‌های ترافیک و انرژی نمی‌توانستند تغییرات واقعی ۱۴۰۴ را وارد کنند. NO₂، روشنایی شبانه، هواشناسی و CO ایستگاه‌ها دادهٔ خود ۱۴۰۴ بودند.</p>
 <ul class="tight" style="margin-top:12px">
 <li>همجوشی در ۴ آزمون از ۵ جلوتر است. تک‌حوزهٔ انرژی ناپایدار است (۰٫۷۷ در ۱۴۰۲ و ۰٫۶۹ در ۱۴۰۳)، ولی همجوشی در هر دو سال پایدار ماند (۰٫۷۵ و ۰٫۷۹).</li>
 <li>شیوهٔ دروازه‌ای در بیشتر ترکیب‌ها از زودهنگام و دیرهنگام بهتر است.</li>
@@ -487,24 +490,32 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div class="stage" id="no2Stage">
 <div class="hint">نقشهٔ واقعی ۱۴۰۴، ۲۴۳۶ سلول · بکشید تا بچرخد، چرخ موس برای بزرگ‌نمایی</div>
 </div>
-<p class="note" style="margin-top:8px">ارتفاع هر ستون، NO₂ استانداردشدهٔ میانگین سال ۱۴۰۴ است. پیش‌بینی برای هر بلوک ۲۲ کیلومتری بدون دیدن دادهٔ همان بلوک و بدون دیدن هیچ دادهٔ ۱۴۰۴ ساخته شده است. <span id="agreeNote"></span></p>
 <div class="two wide" style="margin-top:20px">
 <div>
-<div class="scroll"><table><thead><tr><th>مدل</th><th class="n">۱۴۰۲</th><th class="n">۱۴۰۳</th><th class="n">۱۴۰۴</th></tr></thead><tbody>
-<tr class="hl"><td>شبکهٔ گراف SAGE چندمقیاس (۳ لایه؛ در ۱۴۰۴: ۵ لایه)</td><td class="n">۰٫۷۶۹</td><td class="n">۰٫۸۳۰</td><td class="n">۰٫۷۸۲</td></tr>
-<tr><td>جنگل تصادفی با وقفهٔ مکانی</td><td class="n">—</td><td class="n">—</td><td class="n">۰٫۷۱۷</td></tr>
-<tr><td>تقویت گرادیانی با وقفهٔ مکانی</td><td class="n">۰٫۷۵۷</td><td class="n">۰٫۷۹۱</td><td class="n">۰٫۷۰۶</td></tr>
-<tr><td>OLS با وقفهٔ مکانی</td><td class="n">۰٫۷۴۹</td><td class="n">۰٫۷۶۳</td><td class="n">۰٫۷۴۴</td></tr>
-<tr><td>پرسپترون (همان شبکه، بدون گراف)</td><td class="n">۰٫۴۷۴</td><td class="n">۰٫۴۴۷</td><td class="n">—</td></tr>
-<tr><td>تقویت گرادیانی / OLS (فقط خود سلول)</td><td class="n">۰٫۴۸ / ۰٫۴۹</td><td class="n">۰٫۵۰ / ۰٫۴۸</td><td class="n">۰٫۵۱ / ۰٫۵۱</td></tr>
-<tr><td>عملگر فیزیکی</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۶</td></tr>
+<div class="scroll"><table><thead><tr><th>مدل</th><th>یعنی چه</th><th class="n">۱۴۰۲</th><th class="n">۱۴۰۳</th><th class="n">۱۴۰۴</th></tr></thead><tbody>
+<tr class="grp"><td colspan="5">همسایگی را یاد می‌گیرد (تا حدود ۲۳ کیلومتر)</td></tr>
+<tr class="hl"><td>شبکهٔ گراف SAGE (۳ لایه؛ در ۱۴۰۴: ۵ لایه)</td><td class="d">ترکیب همسایه‌ها را از داده یاد می‌گیرد</td><td class="n">۰٫۷۶۹</td><td class="n">۰٫۸۳۰</td><td class="n">۰٫۷۸۲</td></tr>
+<tr class="grp"><td colspan="5">همسایگی با پنجرهٔ ثابت</td></tr>
+<tr><td>جنگل تصادفی با وقفهٔ مکانی</td><td class="d">میانگین همسایه‌ها در پنجره‌های ثابت</td><td class="n">—</td><td class="n">—</td><td class="n">۰٫۷۱۷</td></tr>
+<tr><td>تقویت گرادیانی با وقفهٔ مکانی</td><td class="d">همان، با مدل درختی دیگر</td><td class="n">۰٫۷۵۷</td><td class="n">۰٫۷۹۱</td><td class="n">۰٫۷۰۶</td></tr>
+<tr><td>OLS با وقفهٔ مکانی</td><td class="d">همان، با رگرسیون خطی</td><td class="n">۰٫۷۴۹</td><td class="n">۰٫۷۶۳</td><td class="n">۰٫۷۴۴</td></tr>
+<tr class="grp"><td colspan="5">فقط خود سلول</td></tr>
+<tr><td>پرسپترون (همان شبکه، بدون گراف)</td><td class="d">لایه‌های گراف برداشته شده</td><td class="n">۰٫۴۷۴</td><td class="n">۰٫۴۴۷</td><td class="n">—</td></tr>
+<tr><td>تقویت گرادیانی / OLS</td><td class="d">بدون هیچ همسایه‌ای</td><td class="n">۰٫۴۸ / ۰٫۴۹</td><td class="n">۰٫۵۰ / ۰٫۴۸</td><td class="n">۰٫۵۱ / ۰٫۵۱</td></tr>
+<tr class="grp"><td colspan="5">فقط فیزیک</td></tr>
+<tr><td>عملگر فیزیکی</td><td class="d">انتشار سیاهه، تار شده مثل دید ماهواره</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۶</td></tr>
 </tbody></table></div>
-<p class="tcap">حکم‌ها</p>
-<div class="scroll"><table><thead><tr><th>مقایسه</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th><th>حکم</th></tr></thead><tbody>
-<tr><td>گراف در برابر بهترین سنتی، ۱۴۰۲</td><td class="n">+۰٫۰۱۲ [−۰٫۰۰۰، +۰٫۱۱۴]</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
-<tr><td>گراف در برابر بهترین سنتی، ۱۴۰۳</td><td class="n">+۰٫۰۴۰ [−۰٫۰۰۵، +۰٫۱۶۴]</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
-<tr><td>روزانه: GAT با باد در برابر SLX-OLS</td><td class="n">−۰٫۰۲۳ و −۰٫۰۴۲</td><td><span class="chip n">پشتیبانی نشد</span></td></tr>
-<tr class="hl"><td>۱۴۰۴: گراف ۵ لایه در برابر جنگل تصادفی SLX</td><td class="n">+۰٫۰۶۵ [+۰٫۰۱۳، +۰٫۱۶۳]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
+<ul class="tight" style="margin-top:10px">
+<li><b>دیدن همسایگی مهم‌ترین عامل است:</b> با همسایه حدود ۰٫۸، بدون همسایه حدود ۰٫۵، فقط فیزیک ۰٫۳۵ (حدس تصادفی ۰٫۱۰).</li>
+<li><b>گراف هر سال اول است، ولی با فاصلهٔ کم:</b> در ۱۴۰۲ و ۱۴۰۳ نه معنادار؛ در ۱۴۰۴ معنادار.</li>
+<li><b>با شعاع دید برابر</b>، یک رگرسیون خطی ساده هم‌سطح گراف است (۰٫۷۸۵ در برابر ۰٫۷۸۲ روی ۱۴۰۴).</li>
+</ul>
+<p class="tcap">مقایسه با بهترین مدل سنتی</p>
+<div class="scroll"><table><thead><tr><th>آزمون</th><th class="n">گراف</th><th class="n">بهترین مدل سنتی</th><th class="n">اختلاف [بازهٔ ۹۵٪]</th><th>نتیجه</th></tr></thead><tbody>
+<tr><td>۱۴۰۲</td><td class="n">SAGE ۳ لایه: ۰٫۷۶۹</td><td class="n">تقویت گرادیانی SLX: ۰٫۷۵۷</td><td class="n">+۰٫۰۱۲ [−۰٫۰۰۰، +۰٫۱۱۴]</td><td><span class="chip n">جلوتر، ولی نه معنادار</span></td></tr>
+<tr><td>۱۴۰۳</td><td class="n">۰٫۸۳۰</td><td class="n">تقویت گرادیانی SLX: ۰٫۷۹۱</td><td class="n">+۰٫۰۴۰ [−۰٫۰۰۵، +۰٫۱۶۴]</td><td><span class="chip n">جلوتر، ولی نه معنادار</span></td></tr>
+<tr><td>روزانه</td><td class="n">GAT با باد: ۰٫۴۳۴ / ۰٫۴۳۰</td><td class="n">OLS با وقفهٔ مکانی: ۰٫۴۵۶ / ۰٫۴۷۲</td><td class="n">−۰٫۰۲۳ / −۰٫۰۴۲</td><td><span class="chip n">هم‌سطح یا کمی عقب‌تر</span></td></tr>
+<tr class="hl"><td>۱۴۰۴</td><td class="n">SAGE ۵ لایه: ۰٫۷۸۲</td><td class="n">جنگل تصادفی SLX (از پیش تعیین‌شده): ۰٫۷۱۷</td><td class="n">+۰٫۰۶۵ [+۰٫۰۱۳، +۰٫۱۶۳]</td><td><span class="chip y">برتری معنادار</span></td></tr>
 </tbody></table></div>
 </div>
 <div>
@@ -513,7 +524,6 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </div>
 </div>
 <ul class="tight" style="margin-top:14px">
-<li><b>دیدن همسایگی مهم‌ترین عامل است:</b> همان شبکه بدون گراف ۰٫۴۷ و با گراف ۰٫۷۷ تا ۰٫۸۳. گراف تک‌مقیاس (۰٫۵۷ تا ۰٫۶۰) نشان داد سه مقیاس لازم است.</li>
 <li><b>در طرح روزانه</b> امتیازها پایین‌ترند (حدود ۰٫۴۳ تا ۰٫۴۷)، چون یک گذر ماهواره در روز و ابر هدف را پرنویز می‌کند؛ باد روی یال‌ها در انتقال‌ها حدود ۰٫۰۲ کمک کرد.</li>
 <li><b>پاسخ مدل به تغییر انتشار درست است:</b> کاهش ۳۰٪ انتشار هر منطقه، کانون همان منطقه را در ۲۲ از ۲۲ منطقه پایین آورد؛ پس مدل در شبیه‌ساز قابل استفاده است.</li>
 </ul>
@@ -859,7 +869,7 @@ function lerpHex(stops, t) { t = Math.max(0, Math.min(1, t)); const x = t * (sto
   const h = D && D.hotspots;
   const q90 = a => { const v = a.filter(x => x !== null).sort((x, y) => x - y); return v[Math.floor(.9 * (v.length - 1))]; };
   let nobs = 0, both = 0;
-  if (h) { const to = q90(h.obs), tp = q90(h.pred); h.obs.forEach((o, k) => { if (o === null) return; if (o >= to) { nobs++; if (h.pred[k] >= tp) both++; } }); document.getElementById('agreeNote').textContent = `در هم‌پوشانی کانون‌ها، مدل ${FA(Math.round(100 * both / nobs))}٪ سلول‌های کانونِ مشاهده‌شده (${FA(both)} از ${FA(nobs)}) را درست پیدا کرده است.`; }
+  if (h) { const to = q90(h.obs), tp = q90(h.pred); h.obs.forEach((o, k) => { if (o === null) return; if (o >= to) { nobs++; if (h.pred[k] >= tp) both++; } }); const an = document.getElementById('agreeNote'); if (an) an.textContent = `در هم‌پوشانی کانون‌ها، مدل ${FA(Math.round(100 * both / nobs))}٪ سلول‌های کانونِ مشاهده‌شده (${FA(both)} از ${FA(nobs)}) را درست پیدا کرده است.`; }
   const DIV = ['#104281', '#2a78d6', '#f0efec', '#e34948', '#a32b2a'];
   const legend = document.getElementById('no2Legend');
   const setLegend = m => { legend.innerHTML = m === 'agree' ? `<span><i style="background:#1baf7a"></i>کانون در هر دو</span><span><i style="background:#2a78d6"></i>فقط مشاهده</span><span><i style="background:#eb6834"></i>فقط پیش‌بینی</span>` : `<span>پاک‌تر<span class="ramp" style="background:linear-gradient(to left,${DIV.join(',')})"></span>آلوده‌تر</span>`; };
