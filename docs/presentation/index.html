@@ -107,6 +107,14 @@ tr.hlx td{background:var(--dec-t);font-weight:700}
 .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px;counter-reset:s}
 .pipe div{position:relative;border:1.5px solid var(--c,var(--data));border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;background:var(--bg)}
 .pipe div b{display:block;font-size:15px;color:var(--c,var(--data))}
+.pipe.p3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-top:18px}
+.bridge{margin-top:34px;border:2px solid var(--pred);border-radius:14px;padding:clamp(16px,2.5vw,26px);background:var(--bg)}
+.bud{display:grid;gap:14px;margin-top:8px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.bl{grid-column:1/3;font-size:14.5px}
+.bt{height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.bt i{display:block;height:100%}
+.br b{font-size:14.5px;white-space:nowrap}
 .pipe div::before{counter-increment:s;content:counter(s,persian);position:absolute;top:-11px;right:10px;background:var(--bg);padding:0 6px;font-weight:800;font-size:13px;color:var(--c,var(--data))}
 .eq{direction:ltr;text-align:center;font-family:"Times New Roman",serif;font-size:19px;margin:10px 0;padding:8px;background:var(--bg2);border-radius:8px;overflow-x:auto;white-space:nowrap}
 .alt .eq{background:var(--bg)}
@@ -149,20 +157,20 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:17px;padding:12px 22px;border-radius:10px;background:var(--dec);color:#fff;text-decoration:none;margin-top:10px}
 .btn:hover{filter:brightness(1.08)}
 footer{padding-block:28px 40px;color:var(--ink2);font-size:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
-@media(max-width:900px){.qrow{grid-template-columns:56px minmax(0,1fr)}.qrow>.c3,.qrow>.c4{grid-column:2}.qhead{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pipe.p3{grid-template-columns:repeat(2,minmax(0,1fr))}.qrow{grid-template-columns:56px minmax(0,1fr)}.qrow>.c3,.qrow>.c4{grid-column:2}.qhead{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.two,.two.wide,.why,.grid2{grid-template-columns:minmax(0,1fr)}
 .route,.layers{grid-template-columns:minmax(0,1fr)}.layers{display:none}
 .st{padding:0 46px 22px 0}.st::before{top:0;bottom:0;right:16px;left:auto;width:10px;height:auto;border-radius:0}
 .st:first-child::before{top:14px;right:16px;border-radius:6px 6px 0 0}.st:last-child::before{bottom:auto;height:20px;left:auto;border-radius:0 0 6px 6px}
 .st::after{top:2px;right:9px}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--ink2);font-size:12.5px;flex:none;max-width:45%}.pipe{grid-template-columns:minmax(0,1fr)}.stage{height:420px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--ink2);font-size:12.5px;flex:none;max-width:45%}.pipe,.pipe.p3{grid-template-columns:minmax(0,1fr)}.stage{height:420px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 </style>
 
 <div class="rtl" lang="fa">
 <nav class="top" aria-label="بخش‌های ارائه"><div class="in" id="nav">
-<a href="#overview">۱ نقشهٔ کلی</a><a href="#questions">۲ پرسش‌ها</a><a href="#why">۳ چرا این صورت از پرسش</a><a href="#data">۴ داده، سیاهه و ترافیک</a><a href="#models">۵ مدل‌ها</a><a href="#results">۶ نتایج</a><a href="#proposal">۷ پروپوزال و اجرا</a><a href="#dashboard">۸ داشبورد</a>
+<a href="#overview">۱ نقشهٔ کلی</a><a href="#questions">۲ پرسش‌ها</a><a href="#why">۳ چرا این صورت از پرسش</a><a href="#data">۴ داده، سیاهه و ترافیک</a><a href="#models">۵ مدل‌های پیش‌بینی</a><a href="#decision">۶ لایهٔ تصمیم</a><a href="#results">۷ نتایج</a><a href="#proposal">۸ پروپوزال و اجرا</a><a href="#dashboard">۹ داشبورد</a>
 </div></nav>
 
 <!-- 1 overview -->
@@ -226,7 +234,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div class="card"><h3>لندست گازهای جو را اندازه نمی‌گیرد</h3>
 <div class="from-to"><span class="f">تصاویر لندست</span><b>←</b><span class="t">NO₂ تروپومی، روشنایی شبانهٔ VIIRS، لایهٔ سکونتگاه GHSL، هواشناسی ERA5-Land</span></div>
 <p>لندست بازتاب سطح زمین را می‌سنجد. محصولات جایگزین، هم هدف و هم ویژگی‌های شهری را مستقیم‌تر می‌دهند.</p>
-<p class="note">فهرست کامل تفاوت‌ها با روش پروپوزال در بخش ۷ آمده است.</p></div>
+<p class="note">فهرست کامل تفاوت‌ها با روش پروپوزال در بخش ۸ آمده است.</p></div>
 </div>
 </div></section>
 
@@ -291,7 +299,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 
 <!-- 5 models -->
 <section class="band" id="models"><div class="in">
-<h2><span class="sec-no">۵</span>مدل‌ها: سه شیوهٔ همجوشی، یک شبکهٔ گراف چندمقیاس و یک عامل یادگیری تقویتی</h2>
+<h2><span class="sec-no">۵</span>مدل‌های پیش‌بینی: سه شیوهٔ همجوشی و یک شبکهٔ گراف چندمقیاس</h2>
 <p class="lead">هدف همهٔ مدل‌های پیش‌بینی یکی است: لگاریتم NO₂ هر سلول، استانداردشده در هر ماه، که فقط «کجا داغ‌تر است» را نگه می‌دارد. کانون یعنی ۱۰٪ داغ‌ترین سلول‌های هر ماه. معیار اصلی سطح زیر منحنی دقت-بازیابی کانون‌هاست: حدس تصادفی ۰٫۱۰ و پیش‌بینی کامل ۱.</p>
 
 <div class="two" style="margin-top:30px">
@@ -332,28 +340,121 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div class="fig" id="cvFig" style="height:250px" role="img" aria-label="طرح‌وارهٔ اعتبارسنجی بلوکی"></div>
 </div>
 
+</div></section>
+
+<!-- 6 decision layer -->
+<section class="band alt" id="decision"><div class="in">
+<h2><span class="sec-no">۶</span>لایهٔ تصمیم: شبیه‌ساز ۲۲ منطقه‌ای و عامل یادگیری تقویتی</h2>
+<p class="lead">آزمایش سیاست ترافیکی روی خود شهر نه ممکن است و نه اخلاقی. پس از داده‌های همین پژوهش یک شبیه‌ساز ۲۲ منطقه‌ای ساخته شد. هر سیاست، و عامل یادگیری تقویتی، یک سال کامل را در آن طی می‌کند و نمره می‌گیرد.</p>
+
+<h3 style="margin-top:26px">یک گام شبیه‌سازی: اگر ورود به منطقهٔ ۲ را ۲۰٪ محدود کنیم</h3>
+<div class="pipe p3" style="--c:var(--dec)">
+<div><b>سفرها</b>۲۰٪ سفرهای خودرویی ورودی به منطقه حذف می‌شوند. بخشی از آن‌ها (۳۰ تا ۷۰٪) به حمل‌ونقل همگانی می‌روند و بقیه انجام نمی‌شوند.</div>
+<div><b>CO₂</b>کیلومتر حذف‌شده × ۳۲۳ گرم. کیلومتر هر سفر نیمی به منطقهٔ مبدأ و نیمی به منطقهٔ مقصد نسبت داده می‌شود.</div>
+<div><b>زمان سفر</b>خیابان خلوت‌تر می‌شود و سفرهای خودرویی باقی‌مانده سریع‌تر؛ سفر منتقل‌شده کندتر است و سفر انجام‌نشده هزینه دارد.</div>
+<div><b>انرژی اتوبوس</b>اگر خدمات اتوبوس افزایش یافته باشد، سوخت گازوئیل این خدمات افزوده هزینه حساب می‌شود.</div>
+<div><b>مواجهه</b>مدل گراف فریزشده نقشهٔ NO₂ تازه را پیش‌بینی می‌کند و سهم جمعیتی که در کانون‌ها زندگی می‌کنند به دست می‌آید.</div>
+<div><b>پاداش</b>چهار پیامد در یک عدد جمع می‌شوند. جمع پاداش‌های یک سال، «بازده» آن سیاست است.</div>
+</div>
+<p class="note"><b>۳۲۳ گرم بر کیلومتر از کجاست؟</b> ضریب انتشار خودرو طوری واسنجی شد که حالت بدون اقدام، همان CO₂ خودروی سیاههٔ انتشار را بازتولید کند: ۳۲۳ گرم در ۱۴۰۲ و ۳۲۸ گرم در ۱۴۰۳. حالت پایه حدود ۱۰ میلیون سفر خودرویی در روز و ۱۲ میلیون تن CO₂ جاده‌ای در سال دارد.</p>
+
+<div class="two" style="margin-top:30px">
+<div>
+<h3>پاداش: چهار پیامد با وزن برابر</h3>
+<div class="eq">r<sub>t</sub> = ΔCO₂/R − λ·ΔT/T₀ − μ·ΔE/E − κ·s<sub>t</sub>·ΔPEX/PEX₀</div>
+<div class="scroll"><table class="stack"><thead><tr><th>جمله</th><th>معنی</th></tr></thead><tbody>
+<tr><td data-l="جمله">کاهش CO₂</td><td data-l="معنی">کاهش خالص CO₂ جاده (کاهش خودرو منهای CO₂ اتوبوس‌های افزوده)، نسبت به انتشار پایه</td></tr>
+<tr><td data-l="جمله">زمان سفر</td><td data-l="معنی">تغییر نفر-ساعت سفر همهٔ مردم، نسبت به حالت پایه</td></tr>
+<tr><td data-l="جمله">انرژی اتوبوس</td><td data-l="معنی">انرژی گازوئیل خدمات افزودهٔ اتوبوس، نسبت به انرژی سوخت جاده</td></tr>
+<tr><td data-l="جمله">مواجهه</td><td data-l="معنی">تغییر سهم جمعیت ساکن در کانون‌های NO₂؛ در طرح روزانه در شدت آلودگی همان روز (s) ضرب می‌شود</td></tr>
+</tbody></table></div>
+<p class="note">وزن‌های اصلی λ، μ و κ همه ۱‌اند: یک درصد زمان سفر بیشتر به اندازهٔ یک درصد انتشار بیشتر نامطلوب است. ارزش پولی فرض نشده است.</p>
+</div>
+<div>
+<h3>زمان سفر: خیابان خلوت‌تر، سفر سریع‌تر</h3>
+<p>زمان پیمودن هر کیلومتر در هر منطقه با حجم خودرو تغییر می‌کند: در حجم فعلی برابر سرعت گزارش‌شدهٔ منطقه است و در خیابان خالی به کمینه می‌رسد. کشش تأخیر η (حدود ۱٫۷، از شواهد طرح‌های قیمت‌گذاری ورود لندن و استکهلم) شکل منحنی را تعیین می‌کند.</p>
+<div class="eq"><i>h</i>(<i>x</i>) = <i>h</i><sub>free</sub> + (<i>h</i><sub>0</sub> − <i>h</i><sub>free</sub>) · <i>x</i><sup><i>η</i></sup></div>
+<div class="fig" id="timeFig" style="height:250px" role="img" aria-label="منحنی زمان هر کیلومتر بر حسب حجم خودرو"></div>
+<p class="note">هزینهٔ کل زمان سه جزء دارد: سفرهای خودرویی باقی‌مانده با زمان تازه، سفرهای منتقل‌شده با سرعت درب‌به‌درب ۱۵ کیلومتر بر ساعت، و سفرهای انجام‌نشده که هر کدام به اندازهٔ زمان خودش زیان دارد.</p>
+</div>
+</div>
+
+<div class="bridge">
+<div class="two wide" style="margin-top:0">
+<div>
+<h3 style="color:var(--pred)">پل میان دو لایه: مدل گراف پرسش ۲ درون شبیه‌ساز پرسش ۳</h3>
+<p><b>مدل گراف فریزشده یعنی چه؟</b> همان مدل پرسش ۲ که روی دادهٔ واقعی آموزش دید و ارزیابی شد. وزن‌هایش ثابت می‌ماند: در شبیه‌ساز فقط پیش‌بینی می‌کند و دیگر یاد نمی‌گیرد. به این ترتیب قواعد شبیه‌ساز برای همهٔ سیاست‌ها یکسان می‌ماند و مدل از خروجی‌های ساختگی خودش یاد نمی‌گیرد.</p>
+<p><b>ساکنان جابه‌جا نمی‌شوند؛ آلودگی تغییر می‌کند.</b> مواجهه سهم جمعیتی است که در سلول‌های بالای آستانهٔ کانون حالت پایه زندگی می‌کنند. وقتی ترافیک یک منطقه کم شود، مدل گراف NO₂ کمتری برای آن پیش‌بینی می‌کند، سلول‌هایی از آستانه پایین‌تر می‌روند و جمعیت کمتری در کانون می‌ماند.</p>
+<p style="margin-bottom:4px"><b>چرا مواجهه در پاداش است؟</b></p>
+<ol class="tight">
+<li><b>چارچوب یکپارچه:</b> مدل پیش‌بینی پرسش ۲ خودش ابزار تصمیم پرسش ۳ می‌شود؛ دو لایه یک چارچوب‌اند، نه دو پژوهش جدا.</li>
+<li><b>فقط کربن مهم نیست:</b> سیاستی که آلودگی را از محل زندگی مردم دور کند، امتیاز بیشتری می‌گیرد.</li>
+<li><b>شناختن روزهای آلوده:</b> در طرح روزانه، تنها جمله‌ای از پاداش است که شدت آلودگی همان روز را می‌بیند.</li>
+</ol>
+<p class="note" style="margin-top:10px"><b>چرا می‌شود به آن تکیه کرد؟</b> پیش از استفاده آزموده شد: کاهش ۳۰٪ انتشار هر منطقه، کانون همان منطقه را در ۲۲ از ۲۲ منطقه پایین آورد؛ اثر در ۲ کیلومتری نصف می‌شود؛ و کاهش متمرکز در مناطق داغ کانون را پایین آورد، ولی کاهش یکنواخت نه. در طرح روزانه، برای سرعت، یک تقریب‌گر خطی از مدل روزانه به کار رفت (خطای حدود ۱۸٪).</p>
+</div>
+<div class="fig" id="rlFig" style="height:320px" role="img" aria-label="حلقهٔ عامل و شبیه‌ساز، و جای مدل گراف فریزشده در آن"></div>
+</div>
+</div>
+
 <div class="two" style="margin-top:34px">
 <div>
-<h3 style="color:var(--dec)">پرسش ۳ · شبیه‌ساز ۲۲ منطقه‌ای و عامل یادگیری تقویتی</h3>
-<p>در هر منطقه دو اهرم هست: <b>محدودیت ورود</b> خودروی شخصی تا ۳۰٪ (مشابه طرح ترافیک) و <b>افزایش خدمات اتوبوس</b> تا دو برابر با بودجهٔ سالانه. رفتار مردم (سهم انتقال به حمل‌ونقل عمومی، کشش‌ها، کشش تأخیر) برای تهران برآورد نشده؛ پس در هر دوره از بازه‌های ادبیات به‌تصادف کشیده می‌شود و سیاست باید در برابر آن مقاوم باشد.</p>
-<div class="eq">r<sub>t</sub> = ΔCO₂/R − λ·ΔT/T₀ − μ·ΔE/E − κ·s<sub>t</sub>·ΔPEX/PEX₀</div>
-<p class="note">کاهش CO₂ منهای هزینهٔ زمان سفر، انرژی اتوبوس و مواجههٔ جمعیت با کانون‌ها؛ وزن‌های اصلی همه ۱. مواجهه را مدل گراف فریزشدهٔ پرسش ۲ می‌دهد.</p>
+<h3>رفتار مردم: برای تهران اندازه‌گیری نشده، پس در هر دوره تصادفی</h3>
+<div class="scroll"><table><thead><tr><th>پارامتر رفتاری</th><th class="n">بازه</th></tr></thead><tbody>
+<tr><td>سهم سفرهای حذف‌شده که به حمل‌ونقل همگانی می‌روند</td><td class="n">۰٫۳ تا ۰٫۷</td></tr>
+<tr><td>افزایش این سهم با بیشینهٔ خدمات اتوبوس</td><td class="n">۰٫۱ تا ۰٫۳</td></tr>
+<tr><td>کشش سواری اتوبوس نسبت به خدمات</td><td class="n">۰٫۲ تا ۰٫۶</td></tr>
+<tr><td>سهم مسافران تازهٔ اتوبوس که پیش‌تر با خودرو سفر می‌کردند</td><td class="n">۰٫۱۵ تا ۰٫۴۵</td></tr>
+<tr><td>کشش تأخیر نسبت به حجم خودرو (η)</td><td class="n">۱٫۲ تا ۲٫۵</td></tr>
+</tbody></table></div>
+<p class="note">این پارامترها در هر دوره (یک سال شبیه‌سازی) از نو کشیده می‌شوند و عامل آن‌ها را نمی‌بیند؛ پس سیاست خوب سیاستی است که در همهٔ این حالت‌ها خوب باشد. هر سیاست روی ۱۰۰ دوره سنجیده شد و در هر دوره، رفتار مردم برای همهٔ سیاست‌ها یکسان بود (مقایسهٔ جفت‌شده).</p>
 </div>
 <div>
-<div class="fig" id="rlFig" style="height:300px" role="img" aria-label="حلقهٔ عامل و شبیه‌ساز"></div>
-<div class="spec" style="--c:var(--dec);margin-top:6px">
-<div><b>الگوریتم</b><span>PPO با شبکهٔ سیاست پرسپترون چندلایه؛ عمل: ۴۴ عدد (دو اهرم × ۲۲ منطقه)</span></div>
-<div><b>طرح ماهانه</b><span>۱۲ گام در سال؛ ۱۵۰ هزار گام برای هر یک از ۳ بذر؛ γ = ۰٫۹۹</span></div>
-<div><b>طرح روزانه</b><span>۳۶۵ گام؛ بودجه معادل ۳۰ روز محدودیت کامل؛ ۲ میلیون گام؛ عامل باد و دمای روز را می‌بیند</span></div>
-<div><b>رقیب‌های عامل</b><span>سیاست‌های ایستای تنظیم‌شده روی سال آموزش: یکنواخت، فقط فصل سرد، کانون‌های آلودگی، روزهای کم‌باد</span></div>
+<h3>عامل یادگیری تقویتی</h3>
+<div class="spec" style="--c:var(--dec);margin-top:8px">
+<div><b>چه می‌بیند</b><span>ماه سال، سرمای هوا، بودجهٔ باقی‌مانده، پیامد گام قبل، و برای هر منطقه پیش‌بینی مدل گراف و سهم انتشار جاده؛ در طرح روزانه باد و دمای همان روز</span></div>
+<div><b>چه تصمیم می‌گیرد</b><span>۴۴ عدد: شدت محدودیت ورود و افزایش اتوبوس در هر یک از ۲۲ منطقه</span></div>
+<div><b>چرا PPO</b><span>عمل پیوسته و چندبعدی را مستقیم می‌پذیرد؛ هر به‌روزرسانی سیاست کوچک و محدود است، پس آموزش پایدار است؛ پیاده‌سازی استاندارد و پرکاربرد دارد</span></div>
+<div><b>حجم تجربه</b><span>طرح ماهانه ۱۵۰ هزار گام، معادل ۱۲٬۵۰۰ سال شبیه‌سازی؛ طرح روزانه ۲ میلیون گام، حدود ۵٬۵۰۰ سال؛ برای هر یک از ۳ بذر تصادفی</span></div>
+<div><b>رقیب‌ها</b><span>سیاست‌های ایستای تنظیم‌شده روی سال آموزش: یکنواخت، فقط فصل سرد، کانون‌های آلودگی و (در طرح روزانه) روزهای کم‌باد</span></div>
+<div><b>ارزیابی</b><span>آموزش و تنظیم روی یک سال، آزمون روی سال دیگر (۱۴۰۲ به ۱۴۰۳ و برعکس)</span></div>
 </div>
+</div>
+</div>
+
+<div class="two" style="margin-top:34px">
+<div>
+<h3>تطبیق یعنی چه و کِی ارزش دارد؟</h3>
+<p>سیاست ایستا یک قاعدهٔ ثابت است، مثلاً «هر روز ۲۰٪ در مناطق ۲، ۳ و ۶». سیاست تطبیقی تصمیم را با وضعیت لحظه عوض می‌کند، مثلاً «امروز هوا آرام است، پس محدودیت بیشتر». تطبیق تنها وقتی بر قاعدهٔ ثابت برتری دارد که دو شرط با هم برقرار باشند:</p>
+<ol class="tight"><li>بهترین تصمیم از وضعیتی به وضعیت دیگر فرق کند؛</li><li>عامل بتواند آن وضعیت را ببیند.</li></ol>
+<p style="margin-top:10px"><b>طرح ماهانه:</b> برای محدودیت بودجه‌ای نبود و با وزن‌های برابر، سود کربنی هر درصد محدودیت از هزینهٔ زمانی آن بیشتر بود. پس بهترین تصمیم در همهٔ ماه‌ها و همهٔ مناطق یکی بود: حداکثر محدودیت (۳۰٪). شرط اول برقرار نبود، یک قاعدهٔ ثابت همان بهینه بود، و عامل هم همان را یاد گرفت.</p>
+<p><b>آزمایش وزن زمان سفر (λ):</b> وقتی λ به ۴ رسید، هزینهٔ زمان سنگین شد و «حداکثر محدودیت همه‌جا» دیگر بهینه نبود. در این حالت عامل از همهٔ سیاست‌های ایستا جلو زد (+۰٫۲۱ و +۰٫۲۴). هر λ با یک بذر اجرا شده است.</p>
+</div>
+<figure class="paper"><img src="fig/rq3_lambda.png" alt="اختلاف بازدهٔ عامل و بهترین سیاست ایستا به ازای وزن زمان سفر"><figcaption>اختلاف بازدهٔ عامل و بهترین سیاست ایستا به ازای وزن‌های مختلف زمان سفر؛ مثبت یعنی عامل بهتر</figcaption></figure>
+</div>
+
+<div class="two" style="margin-top:34px">
+<div>
+<h3>بودجهٔ محدودیت در طرح روزانه: سهمیهٔ سالانهٔ ۳۰ روز</h3>
+<p>بودجه پول نیست؛ سقف سالانهٔ محدودیت است، مثل سهمیهٔ مرخصی سالانه. شهر در کل سال حداکثر معادل ۳۰ روز «محدودیت کامل» (۳۰٪ در همهٔ ۲۲ منطقه) دارد. محدودیت ملایم‌تر، یا در مناطق کمتر، کسری از یک روز مصرف می‌کند. عامل بودجهٔ باقی‌مانده را می‌بیند و وقتی بودجه تمام شود، محدودیت متوقف می‌شود.</p>
+<div class="eq" style="direction:rtl;font-family:inherit;font-size:16px;white-space:normal">مصرف بودجه در یک روز = میانگین محدودیت ۲۲ منطقه ÷ ۰٫۳</div>
+<p class="note">همهٔ سیاست‌ها همین سقف را دارند؛ فرقشان فقط در این است که سهمیه را کجا و با چه شدتی خرج کنند.</p>
+</div>
+<div>
+<p class="tcap" style="margin-top:4px">بودجهٔ ۳۰ روز برای هر سیاست چند روز دوام می‌آورد؟</p>
+<div class="bud">
+<div class="br"><span class="bl">کانون بر اساس کیلومتر سفر: ۲۰٪ در ۳ منطقه · مصرف روزانه ۰٫۰۹ روز</span><span class="bt"><i style="width:90%;background:var(--dec)"></i></span><b>حدود ۳۳۰ روز</b></div>
+<div class="br"><span class="bl">عامل یادگیری تقویتی: حدود ۳۰٪ در ۵ منطقه · مصرف روزانه ۰٫۲۳ روز</span><span class="bt"><i style="width:36%;background:var(--pred)"></i></span><b>حدود ۱۳۰ روز</b></div>
+<div class="br"><span class="bl">مثال: ۱۰٪ در همهٔ ۲۲ منطقه · مصرف روزانه ۰٫۳۳ روز</span><span class="bt"><i style="width:25%;background:var(--no)"></i></span><b>حدود ۹۰ روز</b></div>
+</div>
+<p class="note" style="margin-top:10px">طول نوار نسبت به یک سال (۳۶۵ روز). عامل بودجه را در چهار ماه اول سال تمام کرد؛ قاعدهٔ کیلومتر سفر تقریباً کل سال را پوشش داد.</p>
 </div>
 </div>
 </div></section>
 
-<!-- 6 results -->
-<section class="band alt" id="results"><div class="in">
-<h2><span class="sec-no">۶</span>نتایج</h2>
+<!-- 7 results -->
+<section class="band" id="results"><div class="in">
+<h2><span class="sec-no">۷</span>نتایج</h2>
 <p class="lead">برای هر پرسش، نتیجه در یک جمله و سپس جدول‌ها و شکل‌ها. اختلاف هر مقایسه همراه با بازهٔ اطمینان ۹۵٪ آمده است.</p>
 
 <div class="res" style="--c:var(--pred)">
@@ -490,9 +591,9 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </div>
 </div></section>
 
-<!-- 7 proposal vs execution -->
-<section class="band" id="proposal"><div class="in">
-<h2><span class="sec-no">۷</span>روش تحقیق پروپوزال: کجا همان راه رفتیم و کجا نه</h2>
+<!-- 8 proposal vs execution -->
+<section class="band alt" id="proposal"><div class="in">
+<h2><span class="sec-no">۸</span>روش تحقیق پروپوزال: کجا همان راه رفتیم و کجا نه</h2>
 <p class="lead">ساختار روش (گردآوری، یکپارچه‌سازی، گراف، عامل یادگیری تقویتی، شبیه‌سازی، داشبورد) همان پروپوزال است. تفاوت‌ها در جنس هدف، اندازهٔ گره‌ها و نوع شبیه‌ساز است، و چند آزمون سخت‌گیرانه‌تر افزوده شد.</p>
 <div class="scroll"><table class="stack" style="margin-top:14px"><thead><tr><th style="width:16%">مرحلهٔ پروپوزال</th><th style="width:28%">پروپوزال</th><th style="width:34%">این پژوهش</th><th>وضعیت</th></tr></thead><tbody>
 <tr><td data-l="مرحله">گردآوری داده (۱۳-۱)</td><td data-l="پروپوزال">تحرک شهری، کیفیت هوا، انرژی، داده‌های فضایی</td><td data-l="این پژوهش">همان چهار حوزه، به‌اضافهٔ NO₂ ماهواره و هواشناسی</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
@@ -508,13 +609,13 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <tr><td data-l="مرحله">شبیه‌ساز (۱۶)</td><td data-l="پروپوزال">شبیه‌ساز استاندارد میکروسکوپیک چندعامله</td><td data-l="این پژوهش">شبیه‌ساز کلان ۲۲ منطقه‌ای با عدم قطعیت رفتاری</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
 <tr><td data-l="مرحله">ارزیابی (مرحلهٔ ۶)</td><td data-l="پروپوزال">مقایسه با وضعیت پایه، دقت مدل‌ها، تحلیل حساسیت</td><td data-l="این پژوهش">همان، به‌اضافهٔ اعتبارسنجی بلوکی، سال کنارگذاشتهٔ ۱۴۰۴، بوت‌استرپ و قاعدهٔ تصمیم از پیش نوشته‌شده</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
 <tr><td data-l="مرحله">ابزار</td><td data-l="پروپوزال">پایتون و چارچوب‌های یادگیری گراف و تقویتی</td><td data-l="این پژوهش">PyTorch، PyTorch Geometric، scikit-learn، Gymnasium، Stable-Baselines3، Google Earth Engine</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-<tr><td data-l="مرحله">هدف کاربردی ۲</td><td data-l="پروپوزال">نمونهٔ اولیهٔ داشبورد تصمیم‌یار مبتنی بر سناریو</td><td data-l="این پژوهش">داشبورد آفلاین با ۸۰ سناریو (بخش ۸)</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
+<tr><td data-l="مرحله">هدف کاربردی ۲</td><td data-l="پروپوزال">نمونهٔ اولیهٔ داشبورد تصمیم‌یار مبتنی بر سناریو</td><td data-l="این پژوهش">داشبورد آفلاین با ۸۰ سناریو (بخش ۹)</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
 </tbody></table></div>
 </div></section>
 
-<!-- 8 dashboard -->
-<section class="band alt" id="dashboard"><div class="in">
-<h2><span class="sec-no">۸</span>نمونهٔ اولیهٔ داشبورد تصمیم‌یار</h2>
+<!-- 9 dashboard -->
+<section class="band" id="dashboard"><div class="in">
+<h2><span class="sec-no">۹</span>نمونهٔ اولیهٔ داشبورد تصمیم‌یار</h2>
 <div class="two wide">
 <div>
 <p class="lead">هدف کاربردی دوم پروپوزال: مدیر شهری یک سیاست را انتخاب می‌کند و پیامد شبیه‌سازی‌شدهٔ آن را می‌بیند. همهٔ اعداد از اجراهای ثبت‌شدهٔ پژوهش می‌آیند و داشبورد بدون اینترنت کار می‌کند.</p>
@@ -649,6 +750,26 @@ watch(document.getElementById('rlFig'), box => {
   ar(xA + w / 2, yB, xA + w / 2, yT + h + 2);
   el('text', {x: W / 2, y: yB + h / 2 - 8, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, 'پیامد گام');
   el('text', {x: xA + w / 2 - 8, y: (yT + h + yB) / 2 + 4, 'text-anchor': 'end', 'font-size': 12, fill: mut}, s, 'حالت + پاداش');
+});
+
+/* travel time per km against car volume (worked example: 20 km/h now, 50 km/h on an empty street, eta 1.7) */
+watch(document.getElementById('timeFig'), box => {
+  const s = svgIn(box), W = box.clientWidth, H = box.clientHeight, ink = css('--ink'), mut = css('--ink2'), o = css('--dec'), line = css('--line');
+  const L = 46, R = W - 14, T = 14, B = H - 46, h0 = 3, hf = 1.2, eta = 1.7, f = x => hf + (h0 - hf) * x ** eta;
+  const X = x => L + (x - .5) / .5 * (R - L), Y = y => B - (y - 1) / 2.2 * (B - T);
+  [1, 1.5, 2, 2.5, 3].forEach(v => { el('line', {x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: line, 'stroke-width': 1}, s); el('text', {x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: mut}, s, FA(v, 1)); });
+  [.5, .6, .7, .8, .9, 1].forEach(v => el('text', {x: X(v), y: B + 18, 'text-anchor': 'middle', 'font-size': 12, fill: mut}, s, FA(v, 1)));
+  el('text', {x: (L + R) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12.5, fill: mut, direction: 'rtl'}, s, 'حجم خودرو نسبت به حالت پایه (x)');
+  el('text', {x: 12, y: (T + B) / 2, 'text-anchor': 'middle', 'font-size': 12.5, fill: mut, direction: 'rtl', transform: `rotate(-90 12 ${(T + B) / 2})`}, s, 'دقیقه برای هر کیلومتر');
+  el('line', {x1: L, x2: R, y1: Y(hf), y2: Y(hf), stroke: mut, 'stroke-width': 1, 'stroke-dasharray': '4 4'}, s);
+  el('text', {x: X(.51), y: Y(hf) - 6, 'text-anchor': 'end', 'font-size': 12, fill: mut, direction: 'rtl'}, s, 'خیابان خالی');
+  let d = ''; for (let i = 0; i <= 50; i++) { const x = .5 + i / 100; d += (i ? 'L' : 'M') + X(x) + ' ' + Y(f(x)); }
+  el('path', {d, fill: 'none', stroke: o, 'stroke-width': 3}, s);
+  [[1, 'حالت پایه'], [.9, '۱۰٪ خودروی کمتر'], [.8, '۲۰٪ کمتر']].forEach(([x, t]) => {
+    el('circle', {cx: X(x), cy: Y(f(x)), r: 5, fill: o}, s);
+    el('text', {x: X(x) - 8, y: Y(f(x)) - 10, 'text-anchor': 'start', 'font-size': 12.5, fill: ink, direction: 'rtl'}, s, `${t}: ${FA(f(x), 2)}`);
+  });
+  el('text', {x: L + 6, y: T + 6, 'text-anchor': 'end', 'font-size': 11.5, fill: mut, direction: 'rtl'}, s, 'مثال: سرعت فعلی ۲۰ و در خیابان خالی ۵۰ کیلومتر بر ساعت');
 });
 
 /* ---------- 3D scenes (Three.js r128), with the thesis figure as fallback */
