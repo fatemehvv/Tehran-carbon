@@ -173,7 +173,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 
 <div class="rtl" lang="fa">
 <nav class="top" aria-label="بخش‌های ارائه"><div class="in" id="nav">
-<a href="#overview">۱ نقشهٔ کلی</a><a href="#questions">۲ پرسش‌ها</a><a href="#why">۳ چرا این صورت از پرسش</a><a href="#data">۴ داده، سیاهه و ترافیک</a><a href="#models">۵ مدل‌های پیش‌بینی</a><a href="#decision">۶ لایهٔ تصمیم</a><a href="#results">۷ نتایج</a><a href="#proposal">۸ پروپوزال و اجرا</a><a href="#dashboard">۹ داشبورد</a>
+<a href="#overview">۱ نقشهٔ کلی</a><a href="#questions">۲ پرسش‌ها</a><a href="#why">۳ چرا این صورت از پرسش</a><a href="#data">۴ داده، سیاهه و ترافیک</a><a href="#models">۵ مدل‌های پیش‌بینی</a><a href="#decision">۶ لایهٔ تصمیم</a><a href="#results">۷ نتایج</a>
 </div></nav>
 
 <!-- 1 overview -->
@@ -426,6 +426,7 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <div><b>چه می‌بیند</b><span>ماه سال، سرمای هوا، بودجهٔ اتوبوس یا سهمیهٔ محدودیتِ باقی‌مانده، پیامد گام قبل، و برای هر منطقه پیش‌بینی مدل گراف و سهم انتشار جاده؛ در طرح روزانه باد و دمای همان روز</span></div>
 <div><b>چه تصمیم می‌گیرد</b><span>۴۴ عدد: شدت محدودیت ورود و افزایش اتوبوس در هر یک از ۲۲ منطقه</span></div>
 <div><b>چرا PPO</b><span>عمل پیوسته و چندبعدی را مستقیم می‌پذیرد؛ هر به‌روزرسانی سیاست کوچک و محدود است، پس آموزش پایدار است؛ پیاده‌سازی استاندارد و پرکاربرد دارد</span></div>
+<div><b>ضریب تنزیل γ</b><span>عامل پاداش‌های آینده را چقدر ارزش می‌دهد. عامل اصلی γ = ۰٫۹۹ دارد، مقدار رایج این الگوریتم: پاداش ۱۰۰ روز بعد حدود ۳۷٪ ارزش دارد. چون این عامل سهمیه را زود تمام کرد، پس از نتایج با ۰٫۹۹۹ (حدود ۹۰٪) و ۱ (کاملاً صبور) هم آموزش دید.</span></div>
 <div><b>حجم تجربه</b><span>طرح ماهانه: ۱۵۰ هزار گام ÷ ۱۲ گام در سال = ۱۲٬۵۰۰ سال شبیه‌سازی؛ طرح روزانه: ۲ میلیون گام ÷ ۳۶۵ = حدود ۵٬۵۰۰ سال؛ برای هر یک از ۳ بذر. دو سال دادهٔ واقعی فقط شبیه‌ساز را می‌سازند (یکی برای آموزش، یکی برای آزمون)؛ عامل از شبیه‌ساز یاد می‌گیرد، و هر سال شبیه‌سازی با رفتار تصادفی مردم و نوفهٔ تقاضا با سال قبل فرق دارد.</span></div>
 <div><b>رقیب‌ها</b><span>سیاست‌های ایستای تنظیم‌شده روی سال آموزش: یکنواخت، فقط فصل سرد، کانون‌های آلودگی و (در طرح روزانه) روزهای کم‌باد</span></div>
 <div><b>ارزیابی</b><span>آموزش و تنظیم روی یک سال، آزمون روی سال دیگر (۱۴۰۲ به ۱۴۰۳ و برعکس)</span></div>
@@ -496,17 +497,15 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 <tr class="grp"><td colspan="5">همسایگی را یاد می‌گیرد (تا حدود ۲۳ کیلومتر)</td></tr>
 <tr class="hl"><td>شبکهٔ گراف SAGE (۳ لایه؛ در ۱۴۰۴: ۵ لایه)</td><td class="d">ترکیب همسایه‌ها را از داده یاد می‌گیرد</td><td class="n">۰٫۷۶۹</td><td class="n">۰٫۸۳۰</td><td class="n">۰٫۷۸۲</td></tr>
 <tr class="grp"><td colspan="5">همسایگی با پنجرهٔ ثابت</td></tr>
-<tr><td>جنگل تصادفی با وقفهٔ مکانی</td><td class="d">میانگین همسایه‌ها در پنجره‌های ثابت</td><td class="n">—</td><td class="n">—</td><td class="n">۰٫۷۱۷</td></tr>
+<tr><td>جنگل تصادفی با وقفهٔ مکانی</td><td class="d">میانگین همسایه‌ها در پنجره‌های ثابت</td><td class="n">۰٫۷۰۰</td><td class="n">۰٫۷۹۱</td><td class="n">۰٫۷۱۷</td></tr>
 <tr><td>تقویت گرادیانی با وقفهٔ مکانی</td><td class="d">همان، با مدل درختی دیگر</td><td class="n">۰٫۷۵۷</td><td class="n">۰٫۷۹۱</td><td class="n">۰٫۷۰۶</td></tr>
 <tr><td>OLS با وقفهٔ مکانی</td><td class="d">همان، با رگرسیون خطی</td><td class="n">۰٫۷۴۹</td><td class="n">۰٫۷۶۳</td><td class="n">۰٫۷۴۴</td></tr>
 <tr class="grp"><td colspan="5">فقط خود سلول</td></tr>
 <tr><td>پرسپترون (همان شبکه، بدون گراف)</td><td class="d">لایه‌های گراف برداشته شده</td><td class="n">۰٫۴۷۴</td><td class="n">۰٫۴۴۷</td><td class="n">—</td></tr>
 <tr><td>تقویت گرادیانی / OLS</td><td class="d">بدون هیچ همسایه‌ای</td><td class="n">۰٫۴۸ / ۰٫۴۹</td><td class="n">۰٫۵۰ / ۰٫۴۸</td><td class="n">۰٫۵۱ / ۰٫۵۱</td></tr>
-<tr class="grp"><td colspan="5">فقط فیزیک</td></tr>
-<tr><td>عملگر فیزیکی</td><td class="d">انتشار سیاهه، تار شده مثل دید ماهواره</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۵</td><td class="n">۰٫۳۶</td></tr>
 </tbody></table></div>
 <ul class="tight" style="margin-top:10px">
-<li><b>دیدن همسایگی مهم‌ترین عامل است:</b> با همسایه حدود ۰٫۸، بدون همسایه حدود ۰٫۵، فقط فیزیک ۰٫۳۵ (حدس تصادفی ۰٫۱۰).</li>
+<li><b>دیدن همسایگی مهم‌ترین عامل است:</b> با همسایه حدود ۰٫۸ و بدون همسایه حدود ۰٫۵ (حدس تصادفی ۰٫۱۰).</li>
 <li><b>گراف هر سال اول است، ولی با فاصلهٔ کم:</b> در ۱۴۰۲ و ۱۴۰۳ نه معنادار؛ در ۱۴۰۴ معنادار.</li>
 <li><b>با شعاع دید برابر</b>، یک رگرسیون خطی ساده هم‌سطح گراف است (۰٫۷۸۵ در برابر ۰٫۷۸۲ روی ۱۴۰۴).</li>
 </ul>
@@ -572,87 +571,6 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </div>
 </div>
 
-<div class="res" style="--c:var(--dec)">
-<div class="tag">پرسش ۴ · سیاست‌های عملیاتی</div>
-<h3>شبیه‌سازی پیش از اجرا ریسک انتخاب سیاست را کم کرد، و قاعده‌ای پیدا کرد که در همهٔ معیارها اول است</h3>
-<div class="two">
-<div>
-<p class="tcap">کارنامهٔ سیاست‌ها، سهمیهٔ ۳۰ روز (میانگین دو انتقال)</p>
-<div class="scroll"><table><thead><tr><th>سیاست</th><th class="n">بازده</th><th class="n">بدترین ۱۰٪</th><th class="n">CO₂ کمتر (هزار تن)</th><th class="n">زمان سفر*</th><th class="n">مواجهه</th></tr></thead><tbody>
-<tr class="hlx"><td>کانون بر اساس کیلومتر سفر</td><td class="n">۲۸٫۷</td><td class="n">۲۵٫۱</td><td class="n">۵۹۰</td><td class="n">−۹٫۱</td><td class="n">−۲٫۴٪</td></tr>
-<tr><td>عامل، γ = ۱</td><td class="n">۲۲٫۴</td><td class="n">۱۹٫۴</td><td class="n">۵۴۴</td><td class="n">−۳٫۲</td><td class="n">−۲٫۱٪</td></tr>
-<tr><td>عامل، γ = ۰٫۹۹</td><td class="n">۱۹٫۱</td><td class="n">۱۶٫۷</td><td class="n">۴۹۲</td><td class="n">+۳٫۷</td><td class="n">−۱٫۹٪</td></tr>
-<tr><td>کانون بر اساس NO₂</td><td class="n">۱۷٫۴</td><td class="n">۱۴٫۹</td><td class="n">۳۹۸</td><td class="n">−۷٫۱</td><td class="n">−۱٫۴٪</td></tr>
-<tr><td>فقط فصل سرد</td><td class="n">۱۵٫۱</td><td class="n">۱۳٫۴</td><td class="n">۲۶۹</td><td class="n">−۳٫۲</td><td class="n">−۱٫۱٪</td></tr>
-<tr><td>یکنواخت</td><td class="n">۱۳٫۵</td><td class="n">۱۱٫۶</td><td class="n">۲۷۰</td><td class="n">−۷٫۴</td><td class="n">−۱٫۰٪</td></tr>
-</tbody></table></div>
-<p class="note">* میلیون نفر-ساعت در سال؛ منفی یعنی صرفه‌جویی. ۵۹۰ هزار تن حدود ۵٪ CO₂ جادهٔ ۲۲ منطقه است، فقط با سهمیهٔ معادل ۳۰ روز.</p>
-<p class="tcap">فرضیهٔ چهارم: انتخاب با شبیه‌سازی در برابر انتخاب بدون آن</p>
-<div class="scroll"><table><thead><tr><th>انتقال</th><th class="n">برتری بدترین ۱۰٪ [بازهٔ ۹۵٪]</th><th>حکم</th></tr></thead><tbody>
-<tr><td>۱۴۰۲ به ۱۴۰۳</td><td class="n">+۲٫۳۷ [+۲٫۳۳، +۲٫۴۲]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
-<tr><td>۱۴۰۳ به ۱۴۰۲</td><td class="n">+۲٫۱۹ [+۲٫۱۵، +۲٫۲۴]</td><td><span class="chip y">پشتیبانی شد</span></td></tr>
-</tbody></table></div>
-</div>
-<div>
-<figure class="paper"><img src="fig/scorecard.png" alt="کاهش CO2 در برابر تغییر زمان سفر"><figcaption>کاهش CO₂ در برابر تغییر زمان سفر، با سهمیهٔ یکسان ۳۰ روز</figcaption></figure>
-<p class="tcap">از یافته تا ابزار تهران</p>
-<div class="scroll"><table class="stack"><thead><tr><th>یافته</th><th>ابزار عملیاتی</th></tr></thead><tbody>
-<tr><td data-l="یافته">محدودیت در مناطق پرترافیک ۲، ۳ و ۶ مؤثرتر است</td><td data-l="ابزار">بازنگری محدودهٔ طرح‌های ورود بر اساس کیلومتر سفر ورودی</td></tr>
-<tr><td data-l="یافته">ملایم و پیوسته بهتر از شدید و کوتاه</td><td data-l="ابزار">سهمیهٔ ورود و قیمت‌گذاری پیمایش‌مبنا به‌جای تعطیلی‌های گاه‌به‌گاه</td></tr>
-<tr><td data-l="یافته">گراف کانون‌های سال تازه را پیدا می‌کند</td><td data-l="ابزار">پایش ماهانهٔ کانون‌ها برای اولویت معاینهٔ فنی و ناوگان برقی</td></tr>
-<tr><td data-l="یافته">ساختمان بزرگ‌ترین منبع است</td><td data-l="ابزار">بهره‌وری انرژی ساختمان در کنار ترافیک</td></tr>
-<tr><td data-l="یافته">شبیه‌سازی ریسک را کم می‌کند</td><td data-l="ابزار">سنجش هر طرح تازه در شبیه‌ساز پیش از اجرا، با گزارش ریسک</td></tr>
-</tbody></table></div>
-</div>
-</div>
-</div>
-
-<div class="res" style="--c:var(--ink)">
-<div class="tag">جمع‌بندی</div>
-<h3>همهٔ مقایسه‌های پرسش‌های ۱ و ۲ در یک نگاه</h3>
-<figure class="paper"><img src="fig/all_comparisons.png" alt="اختلاف امتیاز مدل پیشنهادی و رقیب در همهٔ مقایسه‌ها"><figcaption>اختلاف امتیاز مدل پیشنهادی و گزینهٔ مقایسه، با بازهٔ ۹۵٪؛ سبز یعنی بازه کاملاً بالای صفر</figcaption></figure>
-</div>
-</div></section>
-
-<!-- 8 proposal vs execution -->
-<section class="band alt" id="proposal"><div class="in">
-<h2><span class="sec-no">۸</span>روش تحقیق پروپوزال: کجا همان راه رفتیم و کجا نه</h2>
-<p class="lead">ساختار روش (گردآوری، یکپارچه‌سازی، گراف، عامل یادگیری تقویتی، شبیه‌سازی، داشبورد) همان پروپوزال است. تفاوت‌ها در جنس هدف، اندازهٔ گره‌ها و نوع شبیه‌ساز است، و چند آزمون سخت‌گیرانه‌تر افزوده شد.</p>
-<div class="scroll"><table class="stack" style="margin-top:14px"><thead><tr><th style="width:16%">مرحلهٔ پروپوزال</th><th style="width:28%">پروپوزال</th><th style="width:34%">این پژوهش</th><th>وضعیت</th></tr></thead><tbody>
-<tr><td data-l="مرحله">گردآوری داده (۱۳-۱)</td><td data-l="پروپوزال">تحرک شهری، کیفیت هوا، انرژی، داده‌های فضایی</td><td data-l="این پژوهش">همان چهار حوزه، به‌اضافهٔ NO₂ ماهواره و هواشناسی</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
-<tr><td data-l="مرحله">دادهٔ ترافیک</td><td data-l="پروپوزال">شمارش خودرو؛ در نبود آن، برآورد از شبکهٔ معابر و تقاضای شبیه‌سازی‌شده</td><td data-l="این پژوهش">مدل چهارمرحله‌ای روی شبکهٔ OSM؛ همان راه جایگزین پروپوزال</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-<tr><td data-l="مرحله">پیش‌پردازش (۱۳-۲)</td><td data-l="پروپوزال">پاک‌سازی، هم‌ترازی زمانی و مکانی، تبدیل به معادل CO₂</td><td data-l="این پژوهش">یکپارچه‌سازی روی شبکهٔ کیلومتری؛ سیاههٔ IPCC سطح یک و تخصیص مکانی</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-<tr><td data-l="مرحله">تصاویر ماهواره‌ای</td><td data-l="پروپوزال">لندست</td><td data-l="این پژوهش">تروپومی، VIIRS، GHSL، ERA5-Land</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
-<tr><td data-l="مرحله">گراف (۱۳-۳)</td><td data-l="پروپوزال">گره: نواحی و مناطق؛ یال: مجاورت</td><td data-l="این پژوهش">گره: ۲۴۳۶ سلول؛ یال: همسایگی در سه مقیاس؛ مناطق در شبیه‌ساز</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
-<tr><td data-l="مرحله">خروجی گراف</td><td data-l="پروپوزال">تخمین انتشار هر گره و نقاط بحرانی</td><td data-l="این پژوهش">کانون‌های احتراق (NO₂)؛ مقدار CO₂ هر سلول از سیاهه</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
-<tr><td data-l="مرحله">نوع GNN</td><td data-l="پروپوزال">مکانیزم توجه بین‌یالی</td><td data-l="این پژوهش">GraphSAGE چندمقیاس مدل اصلی؛ GAT ساخته و سنجیده شد و در طرح روزانه با باد مدل اصلی است</td><td data-l="وضعیت"><span class="chip m">جزئی</span></td></tr>
-<tr><td data-l="مرحله">وابستگی فضایی-زمانی</td><td data-l="پروپوزال">فرضیهٔ دوم</td><td data-l="این پژوهش">طرح ماهانه و طرح روزانه با باد روی یال‌ها</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
-<tr><td data-l="مرحله">ابرپارامترها</td><td data-l="پروپوزال">آموزش و تنظیم ابرپارامترها</td><td data-l="این پژوهش">پیش از اجرا ثابت شدند تا برتری از تنظیم روی همان داده نیاید</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
-<tr><td data-l="مرحله">عامل هوشمند (۱۳-۴)</td><td data-l="پروپوزال">فضای تصمیم: متغیرهای عملیاتی ترافیک؛ پاداش: توازن کربن، کارایی حمل‌ونقل و انرژی</td><td data-l="این پژوهش">محدودیت ورود و خدمات اتوبوس؛ پاداش: CO₂، زمان سفر، انرژی اتوبوس و مواجهه</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-<tr><td data-l="مرحله">شبیه‌ساز (۱۶)</td><td data-l="پروپوزال">شبیه‌ساز استاندارد میکروسکوپیک چندعامله</td><td data-l="این پژوهش">شبیه‌ساز کلان ۲۲ منطقه‌ای با عدم قطعیت رفتاری</td><td data-l="وضعیت"><span class="chip m">تغییر</span></td></tr>
-<tr><td data-l="مرحله">ارزیابی (مرحلهٔ ۶)</td><td data-l="پروپوزال">مقایسه با وضعیت پایه، دقت مدل‌ها، تحلیل حساسیت</td><td data-l="این پژوهش">همان، به‌اضافهٔ اعتبارسنجی بلوکی، سال کنارگذاشتهٔ ۱۴۰۴، بوت‌استرپ و قاعدهٔ تصمیم از پیش نوشته‌شده</td><td data-l="وضعیت"><span class="chip y">همان</span> <span class="chip b">افزوده</span></td></tr>
-<tr><td data-l="مرحله">ابزار</td><td data-l="پروپوزال">پایتون و چارچوب‌های یادگیری گراف و تقویتی</td><td data-l="این پژوهش">PyTorch، PyTorch Geometric، scikit-learn، Gymnasium، Stable-Baselines3، Google Earth Engine</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-<tr><td data-l="مرحله">هدف کاربردی ۲</td><td data-l="پروپوزال">نمونهٔ اولیهٔ داشبورد تصمیم‌یار مبتنی بر سناریو</td><td data-l="این پژوهش">داشبورد آفلاین با ۸۰ سناریو (بخش ۹)</td><td data-l="وضعیت"><span class="chip y">همان</span></td></tr>
-</tbody></table></div>
-</div></section>
-
-<!-- 9 dashboard -->
-<section class="band" id="dashboard"><div class="in">
-<h2><span class="sec-no">۹</span>نمونهٔ اولیهٔ داشبورد تصمیم‌یار</h2>
-<div class="two wide">
-<div>
-<p class="lead">هدف کاربردی دوم پروپوزال: مدیر شهری یک سیاست را انتخاب می‌کند و پیامد شبیه‌سازی‌شدهٔ آن را می‌بیند. همهٔ اعداد از اجراهای ثبت‌شدهٔ پژوهش می‌آیند و داشبورد بدون اینترنت کار می‌کند.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>زبانه</th><th>چه نشان می‌دهد</th></tr></thead><tbody>
-<tr><td data-l="زبانه">سناریوی سیاست</td><td data-l="محتوا">انتخاب سال آموزش و آزمون، نوع سیاست و پارامترهایش (۸۰ سناریو)؛ کاهش CO₂، زمان سفر، مواجهه، بازده و ریسک؛ نقشهٔ محدودیت مناطق؛ مصرف سهمیه کنار شدت آلودگی؛ جدول مقایسه</td></tr>
-<tr><td data-l="زبانه">کانون‌های NO₂ در ۱۴۰۴</td><td data-l="محتوا">نقشهٔ مشاهده، پیش‌بینی شبکهٔ گراف و هم‌پوشانی کانون‌ها</td></tr>
-<tr><td data-l="زبانه">سیاههٔ انتشار</td><td data-l="محتوا">CO₂ به تفکیک بخش در ۱۴۰۲ و ۱۴۰۳ با بازهٔ عدم قطعیت</td></tr>
-<tr><td data-l="زبانه">فرض‌ها و محدودیت‌ها</td><td data-l="محتوا">فرض‌های شبیه‌ساز و آن‌چه نمی‌توان ادعا کرد</td></tr>
-</tbody></table></div>
-<a class="btn" href="dashboard/index.html">باز کردن داشبورد ←</a>
-<p class="note" style="margin-top:14px">محدودیت‌ها: شبیه‌ساز در سطح منطقه است نه خیابان؛ هزینهٔ اجرا و مقبولیت اجتماعی مدل نشده‌اند؛ سیاهه و ترافیک ۱۴۰۴ هنوز منتشر نشده و مقادیر ۱۴۰۳ جای آن‌ها نشسته است.</p>
-</div>
-<figure class="paper"><img src="fig/dashboard.png" alt="نمای داشبورد تصمیم‌یار"><figcaption>زبانهٔ سناریوی سیاست: قاعدهٔ «مناطق پرترافیک» با ۲۰٪ محدودیت در ۳ منطقه</figcaption></figure>
-</div>
 </div></section>
 
 <footer><div class="in">فاطمه وفائیان · همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانهٔ کاهش ردپای کربن در تهران · استاد راهنما: دکتر وحید خطیبی</div></footer>
