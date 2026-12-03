@@ -177,3 +177,11 @@ def test_time_left_observation():
     assert obs.shape == (8 + 2 * D + 1,) and obs[-1] == pytest.approx(1.0)
     obs, *_ = e.step(np.zeros(2 * D, np.float32))
     assert obs[-1] == pytest.approx(11 / 12)
+
+
+def test_loss_share_ignores_rounding_of_no_action():
+    from tehran_carbon.evaluation.policy_tests import loss_shares
+    R = np.array([[1e-15, -2e-15, -4e-15, 3e-16],      # no action: rounding noise around zero, never a loss
+                  [0.5, -0.1, 0.2, -0.3],               # a policy that loses in two episodes of four
+                  [1.0, 2.0, 3.0, 4.0]])
+    assert loss_shares(R).tolist() == [0.0, 0.5, 0.0]

@@ -18,6 +18,16 @@ import pandas as pd
 from ..config import ROOT
 from ..tracking import RunRegistry
 
+LOSS_TOL = 1e-9   # returns are shares of the baseline (order 1-30); "no action" returns rounding noise of about 1e-15
+
+
+def loss_shares(R: np.ndarray, tol: float = LOSS_TOL) -> np.ndarray:
+    """Share of the episodes (last axis) in which each policy does worse than no action (return below zero).
+
+    A return within `tol` of zero counts as no loss: "no action" itself returns +-1e-15 (floating-point rounding of
+    a zero change), which a plain `R < 0` counted as a loss in about half of the episodes."""
+    return (np.asarray(R) < -tol).mean(-1)
+
 
 class PolicyHypothesis:
     def __init__(self, base_cfg: dict, name: str, spec: dict):
@@ -54,7 +64,7 @@ class PolicyHypothesis:
         if names_a != names:
             raise ValueError(f"{self.name}: policy sets of {a}->{a} and {a}->{b} differ")
         screened = int(np.argmax(Ra.mean(1)))
-        loss_share = (Rb < 0).mean(1)
+        loss_share = loss_shares(Rb)
         return (lambda idx: self.cvar(Rb[screened, idx]) - self.cvar(Rb[:, idx]).mean()), dict(
             screened=names[screened], loss_share_screened=float(loss_share[screened]),
             loss_share_set=float(loss_share.mean()), harmful_policies=int((loss_share > 0.5).sum()), n_policies=len(names))
