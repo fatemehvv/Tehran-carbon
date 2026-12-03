@@ -153,6 +153,22 @@ def test_intensity_residual_scales_the_base_restriction():
     assert np.allclose(more[4]["restriction"], plain[4]["restriction"] * 1.5)
 
 
+def test_budget_shaping_sums_to_a_constant():
+    from tehran_carbon.rl.env import BudgetShaping
+    r = copy.deepcopy(RL)
+    r["restriction_budget_days"] = 1.0
+    totals = []
+    for level in (-1.0, 0.0, 1.0):                                  # no restriction, half, full (budget runs out)
+        plain, shaped = CarbonPolicyEnv(tiny_city(), r), BudgetShaping(CarbonPolicyEnv(tiny_city(), r), 2.0)
+        plain.reset(seed=0), shaped.reset(seed=0)
+        a = np.r_[np.full(D, level), np.full(D, -1.0)].astype(np.float32)
+        diff = 0.0
+        for _ in range(plain.T):
+            diff += shaped.step(a)[1] - plain.step(a)[1]
+        totals.append(diff)
+    assert np.allclose(totals, -2.0 * 1.0)                          # -price x budget, whatever the policy
+
+
 def test_time_left_observation():
     r = copy.deepcopy(RL)
     r["observe_time_left"] = True

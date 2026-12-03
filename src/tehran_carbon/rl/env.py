@@ -12,7 +12,8 @@ Daily options (docs/preregistration_rq3_daily.md): the agent also observes the d
 severity (observed city NO2 relative to the year's mean; 1 if not given); a restriction budget limits the restriction
 over the year (in days of full restriction everywhere); a restriction beyond what is left is scaled down.
 Residual agent (docs/design_rq3_residual.md): ResidualEnv adds the agent's bounded correction to the action of a static
-base policy (mode full), or scales the base policy's restriction of the day by one value (mode intensity); observe_time_left adds the share of the episode still to come to the observation (budget pacing).
+base policy (mode full), or scales the base policy's restriction of the day by one value (mode intensity); in
+training, BudgetShaping prices the restriction budget (potential-based shaping, the optimal policy is unchanged); observe_time_left adds the share of the episode still to come to the observation (budget pacing).
 """
 from __future__ import annotations
 
@@ -235,3 +236,22 @@ class ResidualEnv(gym.Wrapper):
         from .policies import corrected_action
         e = self.env.unwrapped
         return self.env.step(corrected_action(e, self.base.act(None, e), action, self.scale, self.mode))
+
+
+class BudgetShaping(gym.Wrapper):
+    """Training only: potential-based shaping of the restriction budget (Ng, Harada & Russell 1999), potential =
+    price x restriction days left, 0 at the end of the episode. Every step pays price x the days it used, the last step
+    also the days left unused; over an episode the shaping sums to -price x budget, the same for every policy, so the
+    optimal policy is unchanged, but the cost of using the budget now is felt now, not months later. The evaluation
+    always uses the plain reward."""
+
+    def __init__(self, env, price: float):
+        super().__init__(env)
+        self.price = float(price)
+
+    def step(self, action):
+        e = self.env.unwrapped
+        before = e.r_left
+        obs, reward, done, trunc, out = self.env.step(action)
+        shaped = reward - self.price * (before - e.r_left) - (self.price * e.r_left if done else 0.0)
+        return obs, shaped, done, trunc, out

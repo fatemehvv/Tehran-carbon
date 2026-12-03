@@ -20,7 +20,7 @@ import numpy as np
 
 from ..config import Config
 from ..rl.city import CityTransport
-from ..rl.env import CarbonPolicyEnv, Exposure, ResidualEnv
+from ..rl.env import BudgetShaping, CarbonPolicyEnv, Exposure, ResidualEnv
 from ..rl.policies import AgentPolicy, ResidualPolicy, StaticPolicy
 from .response import FrozenResponseModel
 
@@ -93,28 +93,31 @@ class PolicySearch:
                 A[i] += a / len(seeds)
         return R, C, A
 
-    def train_agent(self, year: int, seed: int, timesteps: int, base: StaticPolicy | None = None):
+    def train_agent(self, year: int, seed: int, timesteps: int, base: StaticPolicy | None = None,
+                    price: float | None = None):
         from stable_baselines3 import PPO
         a = self.r["agent"]
         env = self.env(year)
         if base is not None:
             env = ResidualEnv(env, base, float(a["residual"]["scale"]), a["residual"].get("mode", "full"))
+        if price:
+            env = BudgetShaping(env, price)
         model = PPO("MlpPolicy", env, seed=seed, device=a["device"], verbose=0, **a["params"])
         model.learn(total_timesteps=timesteps)
         model.save(self.run.path("models", f"ppo_{year}_s{seed}.zip"))
         return model
 
     def train_all(self, jobs: list, workers: int) -> dict:
-        """Train every (year, seed, timesteps, base) job; workers > 1 trains in forked processes (one CPU thread
+        """Train every (year, seed, timesteps, base, budget price) job; workers > 1 trains in forked processes (one CPU thread
         each, the simulator inputs already built and shared) and reloads the saved models. Same seeds, same agents."""
         from stable_baselines3 import PPO
         global _SEARCH
         models = {}
         if workers <= 1:
-            for a, s, steps, base in jobs:
+            for a, s, steps, base, price in jobs:
                 self.run.log(f"training agent on {a}, seed {s} ({steps} steps)")
                 t0 = time.time()
-                models[a, s] = self.train_agent(a, s, steps, base)
+                models[a, s] = self.train_agent(a, s, steps, base, price)
                 self.run.log(f"  trained in {(time.time() - t0) / 60:.1f} min")
             return models
         import multiprocessing as mp
@@ -125,7 +128,7 @@ class PolicySearch:
         with mp.get_context("fork").Pool(min(workers, len(jobs))) as pool:
             for a, s, minutes in pool.imap_unordered(_train_job, jobs):
                 self.run.log(f"  agent {a}, seed {s}: trained in {minutes:.1f} min")
-        for a, s, _, _ in jobs:
+        for a, s, *_ in jobs:
             models[a, s] = PPO.load(self.run.path("models", f"ppo_{a}_s{s}.zip"), device=self.r["agent"]["device"])
         return models
 
@@ -149,7 +152,7 @@ class PolicySearch:
             self.run.log(f"static policies on {y}: {len(statics)} x {len(eval_seeds)} episodes, "
                          f"{(time.time() - t0) / (env.T * len(statics) * len(eval_seeds)) * 1e3:.1f} ms per step")
 
-        tuned, agents, metrics, bases = {}, {}, {}, {}
+        tuned, agents, metrics, bases, prices = {}, {}, {}, {}, {}
         for a in years:
             R, _, _ = self.evaluate(self.env(a), statics, tune_seeds)
             best = {}
@@ -163,8 +166,12 @@ class PolicySearch:
                 bases[a] = statics[int(np.argmax(R.mean(1)))]
                 self.run.log(f"residual agent on {a}: base policy {bases[a].name}, "
                              f"correction scale {ag['residual']['scale']}, mode {ag['residual'].get('mode', 'full')}")
+            if ag.get("budget_shaping") and r.get("restriction_budget_days"):
+                # training-only price of a restriction day: the best static return on the tuning episodes per budget day
+                prices[a] = float(R.mean(1).max()) / float(r["restriction_budget_days"])
+                self.run.log(f"budget shaping on {a}: {prices[a]:.4f} per restriction day")
 
-        jobs = [(a, int(s), int(ag["timesteps"]), bases.get(a)) for a in years for s in ag["seeds"]]
+        jobs = [(a, int(s), int(ag["timesteps"]), bases.get(a), prices.get(a)) for a in years for s in ag["seeds"]]
         models = self.train_all(jobs, int(ag.get("workers", 1)))
         for a in years:
             agents[a] = [AgentPolicy(f"rl_s{s}", models[a, s]) if a not in bases
@@ -187,6 +194,8 @@ class PolicySearch:
         self.run.save_json("tuned.json", {str(a): t for a, t in tuned.items()})
         if bases:
             self.run.save_json("residual_base.json", {str(a): p.name for a, p in bases.items()})
+        if prices:
+            self.run.save_json("budget_price.json", {str(a): v for a, v in prices.items()})
         self.run.save_json("metrics.json", {"mean_return": metrics})
         return {k: {p: round(v, 4) for p, v in m.items()} for k, m in metrics.items()}
 
@@ -197,7 +206,7 @@ _SEARCH: PolicySearch | None = None          # the search a forked training work
 def _train_job(job) -> tuple[int, int, float]:
     import torch
     torch.set_num_threads(1)
-    a, s, steps, base = job
+    a, s, steps, base, price = job
     t0 = time.time()
-    _SEARCH.train_agent(a, s, steps, base)
+    _SEARCH.train_agent(a, s, steps, base, price)
     return a, s, (time.time() - t0) / 60
