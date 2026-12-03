@@ -8,7 +8,8 @@
   python tocfix_v2.py pages <unpacked dir> <thesis.pdf> write page numbers into every entry, taken from a rendering
 Page numbers from a LibreOffice rendering can differ slightly from Word's; Word refreshes them on opening (updateFields).
 Works for the main thesis and for the review copy (chapters 3-4 only): the chapters start at the first numbered
-chapter heading and count from the start value of the heading numbering. Labels follow the university guide:
+chapter heading and count from the start value of the heading numbering. Headings 2 and 3 carry their number as
+text in Persian digits ("۳-۱- ", request د۷ of the review); it is checked against the count. Labels follow the university guide:
 "فصل ۲: ...", "۲-۱- ...", "۲-۱-۱- ..."; captions "شکل (۲-۱) ..." (in an appendix "جدول (الف-۱) ...").
 """
 import re
@@ -96,10 +97,14 @@ if mode == "structure":
         if not lv:
             continue
         lv = int(lv.group(1))
-        assert '<w:numId w:val="0"/>' not in p, ptext(p)      # every heading of chapters 1-5 is numbered
         c[lv - 1] += 1
         c[lv:] = [0] * (3 - lv)
-        label = (f"فصل {c[0]}: " if lv == 1 else "-".join(str(n) for n in c[:lv]) + "- ").translate(FA) + ptext(p).strip()
+        number = (f"فصل {c[0]}: " if lv == 1 else "-".join(str(n) for n in c[:lv]) + "- ").translate(FA)
+        title = ptext(p).strip()
+        if '<w:numId w:val="0"/>' in p:      # every heading of chapters 1-5 is numbered: headings 2 and 3 in text
+            assert lv > 1 and title.startswith(number), (number, title)
+            title = title[len(number):].strip()
+        label = number + title
         heads.append((lv, anchor_of(i), label))
     T = [i for i, (s, e, t, p) in enumerate(E) if re.search(r'w:pStyle w:val="TOC\d"', p) and "w:anchor=" in p]
     t1 = next(i for i in T if 'w:val="TOC1"' in E[i][3])
