@@ -1,0 +1,3 @@
+transfer,n_static,best_in_hindsight,ret,agent_minus_it
+1402to1403,37,hotkm r=0.2 b=0 k=3 rank=trip_km,28.94551548027595,1.4210724637176604
+1403to1402,37,hotkm r=0.2 b=0 k=3 rank=trip_km,28.380631207582404,0.7673619097894431
