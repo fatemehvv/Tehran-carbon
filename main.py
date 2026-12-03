@@ -10,6 +10,7 @@
     python main.py evaluate  --hypothesis H1                    pre-registered decision rule on finished runs
     python main.py analyze   districts --exp rq2_sage_v1 rq2_base_slx_gbm_v1   district classes vs RQ1 (kappa)
     python main.py analyze   response  --exp rq2_sage_v1        response checks of the final model (for RQ3)
+    python main.py analyze   rq3 --exp rq3_daily_residual_v1    seeds, budget timing, adaptivity (final RQ3 run)
     python main.py summarize --exp rq1_ablation_v1              table of all finished runs / sweep variants
     python main.py runs      [--rq RQ1] [--exp rq1_] [--last 30]   run history (runs/registry.csv)
     python main.py figures                                      thesis figures and tables (docs/figures, docs/tables)
@@ -140,6 +141,12 @@ def cmd_analyze(args):
         cfg = analysis_config("districts", "RQ2", "district classes vs RQ1 v2 (kappa)", experiments=args.exp)
         with Run(cfg) as run:
             run.finish("done", DistrictComparison(cfg, args.exp).run(run))
+    elif args.what == "rq3":
+        from tehran_carbon.evaluation.rq3_report import RQ3Report
+        cfg = analysis_config("rq3_report", "RQ3", "seeds, budget timing and adaptivity of the final RQ3 run",
+                              experiments=args.exp[:1])
+        with Run(cfg) as run:
+            run.finish("done", RQ3Report(cfg, args.exp[0]).run(run))
     else:
         from tehran_carbon.experiments.response import ResponseChecks
         cfg = analysis_config("response", "RQ2", "response checks of the final model (bridge to RQ3)",
@@ -210,7 +217,7 @@ def main():
     p = sub.add_parser("inventory"); p.add_argument("--exp", required=True); p.add_argument("--set", nargs="*", default=[])
     p.set_defaults(fn=cmd_inventory)
     p = sub.add_parser("evaluate"); p.add_argument("--hypothesis", required=True); p.set_defaults(fn=cmd_evaluate)
-    p = sub.add_parser("analyze"); p.add_argument("what", choices=["districts", "response"])
+    p = sub.add_parser("analyze"); p.add_argument("what", choices=["districts", "response", "rq3"])
     p.add_argument("--exp", nargs="+", required=True); p.set_defaults(fn=cmd_analyze)
     p = sub.add_parser("summarize"); p.add_argument("--exp", required=True); p.set_defaults(fn=cmd_summarize)
     p = sub.add_parser("runs"); p.add_argument("--rq"); p.add_argument("--exp"); p.add_argument("--last", type=int, default=30)
