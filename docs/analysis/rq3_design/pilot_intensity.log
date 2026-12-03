@@ -1,0 +1,9 @@
+base hotkm r=0.2 b=0 k=3 rank=trip_km: 30.805
+H intensity0.5 lam0.99 n7300   100000  return  30.824  budget  30.0 d
+G intensity0.5 lr1e-4      100000  return  29.498  budget  30.0 d
+E intensity0.5             100000  return  29.174  budget  30.0 d
+F intensity0.5 logstd-0.5   100000  return  27.237  budget  30.0 d
+H intensity0.5 lam0.99 n7300   200000  return  30.685  budget  30.0 d
+E intensity0.5             200000  return  28.428  budget  30.0 d
+F intensity0.5 logstd-0.5   200000  return  26.238  budget  30.0 d
+G intensity0.5 lr1e-4      200000  return  26.655  budget  30.0 d

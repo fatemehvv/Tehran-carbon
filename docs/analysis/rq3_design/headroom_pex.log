@@ -1,0 +1,10 @@
+  1402: exposure emulator vs full model on 20 random scenarios: mean |error| of the PEX change 0.00482, mean |PEX change| 0.02648
+  1402: car EF 323.4 g/vkm, car trips 9,548,256/day, road CO2 11.45 Mt (22 districts), baseline PEX 0.357, 365 steps
+10s for 7 policies x 8 episodes
+hotkm k3 r0.20 (base)                         return  30.805  co2  18.10  time   5.53  exposure   8.60
+hotkm k3 r0.18 (pace)                         return  30.804  co2  18.03  time   5.89  exposure   8.36
+hotkm k4 r0.15                                return  29.609  co2  17.65  time   5.54  exposure   7.83
+hotkm k2 r0.27                                return  30.849  co2  18.34  time   4.77  exposure   9.15
+oracle: k3 r0.27 if s>med else 0.09           return  32.153  co2  17.97  time   5.05  exposure  10.51
+oracle: k3 r prop s (mean .18)                return  29.275  co2  15.72  time   4.82  exposure   9.95
+weather: k3 r0.27 if calm&cold else 0.12      return  30.053  co2  17.03  time   5.24  exposure   9.16

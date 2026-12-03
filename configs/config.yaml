@@ -670,22 +670,24 @@ experiments:
     description: H3d robustness - as rq3_daily_robust_v1 with gamma 1.0 (no discount, as in the evaluation)
     inherits: rq3_daily_robust_v1
     rl: {agent: {params: {gamma: 1.0}}}
-  # Final RQ3 design (docs/design_rq3_residual.md, fixed and committed before the run). Same simulator, reward,
-  # budget, static grids (hotkm included) and evaluation as rq3_daily_robust_v1; only the agent changes: it starts
-  # from the best static rule of the training year and learns a bounded daily correction (residual policy learning),
-  # with no discount (as in the evaluation) and the share of the year still to come, so it can pace the budget.
+  # Final RQ3 design (docs/design_rq3_residual.md, fixed and committed before the run; its settings were chosen in a
+  # pilot on the training year 1402 only). Same simulator, reward, budget, static grids (hotkm included) and
+  # evaluation as rq3_daily_robust_v1; only the agent changes: it starts from the best static rule of the training
+  # year and sets the day's intensity of that rule (residual policy learning), with no discount (as in the
+  # evaluation), the share of the year still to come, and a training-only, policy-invariant price on the budget.
   rq3_daily_residual_v1:
     rq: RQ3
     kind: rl
-    description: residual PPO agent correcting the best static rule of the training year (H3r, H4r)
+    description: residual PPO agent setting the daily intensity of the best static rule of the training year (H3r, H4r)
     inherits: rq3_daily_robust_v1
     rl:
       observe_time_left: true
       agent:
-        timesteps: 1000000                       # about 2,700 episodes of 365 days per agent
-        workers: 4                               # agents trained in parallel processes (same seeds, same agents)
-        residual: {scale: 1.0}                   # action = base action + scale * correction (normalised, clipped)
-        params: {gamma: 1.0, policy_kwargs: {log_std_init: -1.0}}   # explore close to the base rule
+        timesteps: 800000                        # about 2,200 episodes of 365 days per agent (pilot: plateau)
+        workers: 6                               # agents trained in parallel processes (same seeds, same agents)
+        residual: {scale: 0.5, mode: intensity}  # restriction of the day = base restriction x (1 + 0.5 c), c in [-1, 1]
+        budget_shaping: true                     # training only: potential-based price of a restriction day (env.py)
+        params: {gamma: 1.0, gae_lambda: 0.99, n_steps: 7300, batch_size: 730, policy_kwargs: {log_std_init: -1.0}}
       smoke:
         agent: {timesteps: 7300}
         evaluation: {episodes: 1, tune_episodes: 1}

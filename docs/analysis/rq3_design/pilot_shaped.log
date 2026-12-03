@@ -1,0 +1,32 @@
+base hotkm r=0.2 b=0 k=3 rank=trip_km: 30.805
+L full1.0 shaped lam0.99   100000  return  29.675  budget  30.0 d
+J intensity0.5 shaped lam0.99   100000  return  30.957  budget  30.0 d
+K full0.5 shaped           100000  return  30.189  budget  30.0 d
+I intensity0.5 shaped      100000  return  31.310  budget  29.9 d
+L full1.0 shaped lam0.99   200000  return  29.316  budget  30.0 d
+J intensity0.5 shaped lam0.99   200000  return  31.248  budget  30.0 d
+K full0.5 shaped           200000  return  30.214  budget  30.0 d
+I intensity0.5 shaped      200000  return  28.280  budget  26.2 d
+L full1.0 shaped lam0.99   300000  return  29.269  budget  30.0 d
+J intensity0.5 shaped lam0.99   300000  return  31.412  budget  30.0 d
+K full0.5 shaped           300000  return  30.161  budget  30.0 d
+I intensity0.5 shaped      300000  return  28.581  budget  26.4 d
+L full1.0 shaped lam0.99   400000  return  29.480  budget  30.0 d
+J intensity0.5 shaped lam0.99   400000  return  31.421  budget  30.0 d
+K full0.5 shaped           400000  return  30.581  budget  30.0 d
+I intensity0.5 shaped      400000  return  30.380  budget  28.4 d
+L full1.0 shaped lam0.99   500000  return  29.650  budget  30.0 d
+J intensity0.5 shaped lam0.99   500000  return  31.624  budget  30.0 d
+K full0.5 shaped           500000  return  30.834  budget  30.0 d
+I intensity0.5 shaped      500000  return  29.505  budget  27.5 d
+L full1.0 shaped lam0.99   600000  return  29.894  budget  30.0 d
+J intensity0.5 shaped lam0.99   600000  return  31.920  budget  30.0 d
+K full0.5 shaped           600000  return  31.009  budget  30.0 d
+I intensity0.5 shaped      600000  return  29.831  budget  27.7 d
+L full1.0 shaped lam0.99   700000  return  30.390  budget  30.0 d
+J intensity0.5 shaped lam0.99   700000  return  32.004  budget  30.0 d
+K full0.5 shaped           700000  return  31.000  budget  30.0 d
+I intensity0.5 shaped      700000  return  28.331  budget  26.2 d
+L full1.0 shaped lam0.99   800000  return  30.739  budget  30.0 d
+J intensity0.5 shaped lam0.99   800000  return  31.965  budget  29.8 d
+I intensity0.5 shaped      800000  return  26.983  budget  24.8 d

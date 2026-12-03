@@ -1,0 +1,9 @@
+base hotkm r=0.2 b=0 k=3 rank=trip_km: 30.805
+D scale1 n_steps7300       150000  return  28.836  budget  30.0 d
+A scale1 logstd-1          150000  return  27.368  budget  30.0 d
+B scale0.5 logstd-1        150000  return  29.047  budget  30.0 d
+C scale1 logstd-1.5        150000  return  28.749  budget  30.0 d
+D scale1 n_steps7300       300000  return  27.741  budget  30.0 d
+A scale1 logstd-1          300000  return  26.035  budget  30.0 d
+C scale1 logstd-1.5        300000  return  28.280  budget  30.0 d
+B scale0.5 logstd-1        300000  return  29.026  budget  30.0 d
