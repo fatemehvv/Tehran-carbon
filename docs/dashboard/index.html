@@ -105,7 +105,7 @@
         <label id="w-r">شدت محدودیت ورود <select id="c-r"></select></label>
         <label id="w-k">تعداد مناطق <select id="c-k"></select></label>
         <label id="w-below">آستانهٔ باد <select id="c-below"></select></label>
-        <label id="w-gamma">ضریب تنزیل (γ) <select id="c-gamma"></select></label>
+        <label id="w-seed">نسخهٔ عامل <select id="c-seed"></select></label>
       </div>
       <p id="pdesc"></p>
     </div>
@@ -177,7 +177,7 @@
       <ul>
         <li>بودجهٔ محدودیت: در کل سال حداکثر معادل ۳۰ روز محدودیت کامل (۳۰٪ سفرهای ورودی) در همهٔ مناطق؛ محدودیتِ بیش از بودجهٔ باقی‌مانده کوچک می‌شود.</li>
         <li>رفتار سفر (سهم جابه‌جایی به حمل‌ونقل عمومی، کشش‌ها، حساسیت تأخیر) در هر اپیزود از بازه‌های ادبیات به‌طور تصادفی کشیده می‌شود.</li>
-        <li>مواجههٔ جمعیت با یک تقریب خطی از مدل GNN فریزشده محاسبه می‌شود (خطای حدود ۱۸٪ اندازهٔ تغییر).</li>
+        <li>مواجههٔ جمعیت با یک تقریب خطی از مدل GNN فریزشده محاسبه می‌شود (خطای نسبی حدود ۱۶ تا ۱۸٪ اندازهٔ تغییر).</li>
         <li>کمیت‌های ماهانه (ترافیک، انتشار) به‌طور یکنواخت روی روزهای ماه پخش شده‌اند.</li>
       </ul>
       <h3>محدودیت‌ها</h3>
@@ -185,11 +185,14 @@
         <li>شبیه‌ساز در سطح منطقه است، نه خیابان؛ جابه‌جایی ترافیک به معابر دیگر دیده نمی‌شود.</li>
         <li>هزینهٔ اجرا، مقبولیت اجتماعی و هزینهٔ سیاسی مدل نشده‌اند.</li>
         <li>سیاهه و ترافیک ۱۴۰۴ هنوز منتشر نشده و مقادیر ۱۴۰۳ جای آن‌ها نشسته است.</li>
-        <li>عامل یادگیری تقویتی هوای واقعی روز را می‌بیند (نه پیش‌بینی هوا)؛ این حد بالای ارزش اطلاعات هواست.</li>
+        <li>عامل یادگیری تقویتی هوای مشاهده‌شدهٔ همان روز (باد و دما) را به‌جای پیش‌بینی هوا می‌بیند؛ پیش‌بینی واقعی خطا دارد،
+          پس برتری عامل حد بالای چیزی است که با پیش‌بینی هوا به دست می‌آید.</li>
+        <li>برتری عامل از کاهش مواجهه در روزهای آلوده می‌آید، نه از کربن بیشتر؛ پس اندازهٔ آن به تقریب مواجهه و وزن مواجهه در
+          پاداش وابسته است.</li>
+        <li>طرح نهایی عامل پس از دو نسخهٔ پیشین (پیوست ب پایان‌نامه) و تنها با سال آموزش انتخاب شد.</li>
       </ul>
       <h3>یافتهٔ اصلی</h3>
-      <p>با همان بودجه، محدودیت ملایم و پیوسته در مناطق پرترافیک ۲، ۳ و ۶ بیشترین کاهش CO₂ و مواجهه را می‌دهد و زمان سفر را هم کم می‌کند؛
-        از عامل یادگیری تقویتی و از سیاست‌های مبتنی بر آلودگی یا فصل بهتر است.</p>
+      <p id="finding"></p>
     </div>
   </section>
 </main>
@@ -207,10 +210,9 @@
     ["hotkm", "مناطق پرترافیک (کیلومتر سفر)"], ["hotspot", "کانون‌های آلودگی (NO₂)"], ["uniform", "یکنواخت در همهٔ مناطق"],
     ["winter", "فقط فصل سرد"], ["calm", "روزهای آرام (باد کم)"], ["rl", "عامل یادگیری تقویتی"], ["none", "بدون اقدام"]];
   var FAMILY_NAME = {}; FAMILY.forEach(function (f) { FAMILY_NAME[f[0]] = f[1]; });
-  var GAMMA = { rl_g099: 0.99, rl_g0999: 0.999, rl_g1: 1 };
   var SEQ = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
   var DIV = ["#104281", "#2a78d6", "#f0efec", "#e34948", "#a32b2a"];
-  var state = { transfer: "1402-1403", family: "hotkm", r: null, k: null, below: null, gamma: null };
+  var state = { transfer: "1402-1403", family: "rl", r: null, k: null, below: null, seed: -1 };
   var tip = document.getElementById("tip");
 
   // ------------------------------------------------------------------ helpers
@@ -236,7 +238,7 @@
   }
   function label(p) {
     var f = fam(p), q = p.params;
-    if (f === "rl") return "عامل یادگیری تقویتی، γ = " + nf(GAMMA[p.family], GAMMA[p.family] === 1 ? 0 : 3);
+    if (f === "rl") return "عامل یادگیری تقویتی" + (p.seed === -1 ? " (میانگین ۳ بذر)" : "، " + seedName(p.seed));
     if (f === "none") return "بدون اقدام";
     var s = FAMILY_NAME[f] + "، " + pct(q.r);
     if (q.k) s += "، " + nf(q.k, 0) + " منطقه";
@@ -252,15 +254,23 @@
     if (f === "hotspot") return "محدودیت " + pct(q.r) + " هر روز، در " + nf(q.k, 0) + " منطقه‌ای که بیشترین آلودگی NO₂ پیش‌بینی‌شده را دارند." + tail;
     if (f === "hotkm") return "محدودیت " + pct(q.r) + " هر روز، در " + nf(q.k, 0) + " منطقه‌ای که بیشترین کیلومتر سفر خودرویی ورودی را دارند." + tail;
     if (f === "calm") return "محدودیت " + pct(q.r) + " در همهٔ مناطق، فقط در روزهایی که سرعت باد کمتر از " + nf(q.below, 1) + " انحراف معیار زیر میانگین سال است." + tail;
-    return "عامل PPO هر روز، با دیدن هوای همان روز (باد و دما) و بودجهٔ باقی‌مانده، شدت محدودیت هر منطقه را انتخاب می‌کند. " +
-      "روی سال آموزش یاد گرفته و روی سال آزمون سنجیده شده است (میانگین ۳ بذر).";
+    var b = base();
+    return "عامل PPO از بهترین سیاست ایستای سال آموزش آغاز می‌کند" + (b ? "، یعنی «" + label(b) + "»" : "") +
+      "، و هر روز با دیدن هوای همان روز (باد و دما)، فصل و بودجهٔ باقی‌مانده، فقط شدت آن را کم یا زیاد می‌کند؛ مناطق همان مناطق " +
+      "قاعدهٔ پایه‌اند. روی سال آموزش یاد گرفته و روی سال آزمون سنجیده شده است. " +
+      (p.seed === -1 ? "عددها میانگین سه بار آموزش با بذرهای متفاوت‌اند." : "این یکی از سه بار آموزش با بذرهای متفاوت است.");
   }
 
   // ------------------------------------------------------------------ selection
+  function seedName(v) { return v === -1 ? "میانگین سه بذر" : "بذر " + nf(v + 1, 0); }
+  function base() {
+    var name = D.base[state.transfer.slice(0, 4)];
+    return pool().filter(function (q) { return q.name === name; })[0];
+  }
   function familyPolicies(f) { return pool().filter(function (p) { return fam(p) === f; }); }
   function current() {
     return familyPolicies(state.family).filter(function (p) {
-      if (state.family === "rl") return GAMMA[p.family] === state.gamma;
+      if (state.family === "rl") return p.seed === state.seed;
       var q = p.params;
       return (q.r === undefined || q.r === state.r) && (q.k === undefined || q.k === state.k) &&
              (q.below === undefined || q.below === state.below);
@@ -269,7 +279,7 @@
   function setDefaults() {
     var ps = familyPolicies(state.family);
     var t = ps.filter(function (p) { return p.tuned; })[0] || ps[0];
-    if (state.family === "rl") { state.gamma = 0.99; return; }
+    if (state.family === "rl") { state.seed = -1; return; }
     state.r = t.params.r; state.k = t.params.k; state.below = t.params.below;
   }
   function fill(id, values, cur, fmt, tunedValue) {
@@ -292,12 +302,11 @@
     fill("c-k", isRL ? [] : uniq(ps.map(function (p) { return p.params.k; })), state.k, function (v) { return nf(v, 0) + " منطقه"; }, tp.k);
     fill("c-below", isRL ? [] : uniq(ps.map(function (p) { return p.params.below; })), state.below,
          function (v) { return nf(v, 1) + " انحراف معیار"; }, tp.below);
-    fill("c-gamma", isRL ? uniq(ps.map(function (p) { return GAMMA[p.family]; })) : [], state.gamma,
-         function (v) { return nf(v, v === 1 ? 0 : 3); }, undefined);
+    fill("c-seed", isRL ? uniq(ps.map(function (p) { return p.seed; })) : [], state.seed, seedName, undefined);
   }
   function select(p) {
     state.family = fam(p);
-    if (state.family === "rl") state.gamma = GAMMA[p.family];
+    if (state.family === "rl") state.seed = p.seed;
     else { state.r = p.params.r; state.k = p.params.k; state.below = p.params.below; }
     document.getElementById("c-family").value = state.family;
     controls(); render();
@@ -402,7 +411,7 @@
       svgEl("polyline", { points: cum(ref).map(function (v, i) { return x(i) + "," + yb(v); }).join(" "), fill: "none",
         stroke: "#8a8984", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, b);
       var rl = svgEl("text", { x: R, y: yb(cum(ref)[T - 1]) - 6, "text-anchor": "end", "font-size": 10, fill: "#8a8984" }, b);
-      rl.textContent = "مرجع: مناطق پرترافیک (تنظیم‌شده)";
+      rl.textContent = "مرجع: مناطق پرترافیک (تنظیم‌شده؛ قاعدهٔ پایهٔ عامل)";
     }
     var c = cum(p);
     svgEl("polyline", { points: c.map(function (v, i) { return x(i) + "," + yb(v); }).join(" "), fill: "none", stroke: "#2a78d6", "stroke-width": 2 }, b);
@@ -509,13 +518,32 @@
     document.getElementById("inv").innerHTML = h;
   }
 
+  // ------------------------------------------------------------------ main finding (numbers from the data)
+  function finding() {
+    var parts = [], allSeeds = true;
+    [["1402-1403", "۱۴۰۲ ← ۱۴۰۳"], ["1403-1402", "۱۴۰۳ ← ۱۴۰۲"]].forEach(function (t) {
+      var ps = D.policies.filter(function (q) { return q.transfer === t[0]; });
+      var ref = ps.filter(function (q) { return q.name === D.base[t[0].slice(0, 4)]; })[0];
+      var rl = ps.filter(function (q) { return q.family === "rl"; });
+      var mean = rl.filter(function (q) { return q.seed === -1; })[0];
+      rl.forEach(function (q) { if (q.ret <= ref.ret) allSeeds = false; });
+      parts.push(nf(100 * (mean.ret / ref.ret - 1), 1) + "٪ (" + t[1] + ")");
+    });
+    document.getElementById("finding").textContent =
+      "با همان بودجه، محدودیت ملایم و پیوسته در مناطق پرترافیک ۲، ۳ و ۶ از همهٔ سیاست‌های ایستای دیگر بهتر است و بیشترین کاهش CO₂ " +
+      "را می‌دهد. عامل یادگیری تقویتی از همین قاعده آغاز می‌کند و فقط شدت روزانهٔ آن را تنظیم می‌کند: بودجه را از بهار و تابستان به " +
+      "روزهای آلوده‌تر پاییز و زمستان می‌برد و بازده‌اش " + parts.join(" و ") + " بیشتر است. کاهش CO₂ آن تقریباً همان است، " +
+      "ولی مواجههٔ جمعیت را در روزهای آلوده بیشتر کم می‌کند" + (allSeeds ? "؛ هر سه بذر آموزش همین برتری را نشان دادند." : ".") +
+      " این برتری کوچک است و بیشتر سلامت را بهتر می‌کند تا کربن را.";
+  }
+
   // ------------------------------------------------------------------ wiring
   var fsel = document.getElementById("c-family");
   FAMILY.forEach(function (f) { var o = document.createElement("option"); o.value = f[0]; o.textContent = f[1]; fsel.appendChild(o); });
   fsel.value = state.family;
   fsel.addEventListener("change", function () { state.family = fsel.value; setDefaults(); controls(); render(); });
   document.getElementById("c-transfer").addEventListener("change", function () { state.transfer = this.value; setDefaults(); controls(); render(); });
-  [["c-r", "r"], ["c-k", "k"], ["c-below", "below"], ["c-gamma", "gamma"]].forEach(function (c) {
+  [["c-r", "r"], ["c-k", "k"], ["c-below", "below"], ["c-seed", "seed"]].forEach(function (c) {
     document.getElementById(c[0]).addEventListener("change", function () { state[c[1]] = parseFloat(this.value); render(); });
   });
   var drawn = {};
@@ -535,6 +563,7 @@
   });
   document.getElementById("foot").textContent = "داده‌ها از اجراهای ثبت‌شدهٔ پایان‌نامه (python main.py dashboard)، تاریخ ساخت " +
     new Date(D.generated).toLocaleDateString("fa-IR") + " · نسخهٔ آزمایشی؛ برای استفادهٔ عملیاتی، فرض‌ها را در زبانهٔ آخر ببینید.";
+  finding();
   setDefaults(); controls(); render();
   var start = document.querySelector('#tabs button[data-tab="' + location.hash.slice(1) + '"]');
   if (start) start.click();
