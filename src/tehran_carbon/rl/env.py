@@ -11,6 +11,8 @@ Reward of a month (every term relative to the road sector of that month; docs/pr
 Daily options (docs/preregistration_rq3_daily.md): the agent also observes the day's weather; s = the day's pollution
 severity (observed city NO2 relative to the year's mean; 1 if not given); a restriction budget limits the restriction
 over the year (in days of full restriction everywhere); a restriction beyond what is left is scaled down.
+Residual agent (docs/design_rq3_residual.md): ResidualEnv adds the agent's bounded correction to the action of a static
+base policy; observe_time_left adds the share of the episode still to come to the observation (budget pacing).
 """
 from __future__ import annotations
 
@@ -95,7 +97,8 @@ class CarbonPolicyEnv(gym.Env):
         self.weather = np.zeros((self.T, 0)) if weather is None else np.asarray(weather, float)
         self.severity = np.ones(self.T) if severity is None else np.asarray(severity, float)
         self.r_budget = rl.get("restriction_budget_days")              # None = no limit (monthly design)
-        extra = self.weather.shape[1] + (self.r_budget is not None)
+        self.time_left = bool(rl.get("observe_time_left", False))      # share of the episode still to come
+        extra = self.weather.shape[1] + (self.r_budget is not None) + self.time_left
         self.action_space = gym.spaces.Box(-1.0, 1.0, (2 * D,), np.float32)
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (8 + 2 * D + extra,), np.float32)
 
@@ -202,4 +205,18 @@ class CarbonPolicyEnv(gym.Env):
                 self.budget / max(float(self.r["bus_budget"]), 1e-12)]
         share = c.road_co2[t] / max(c.road_co2[t].sum(), 1e-12)
         tail = [self.weather[t]] + ([[self.r_left / float(self.r_budget)]] if self.r_budget is not None else [])
+        tail += [[1 - t / self.T]] if self.time_left else []
         return np.concatenate([head, self.last, self.zbar[t], share, *tail]).astype(np.float32)
+
+
+class ResidualEnv(gym.Wrapper):
+    """Training view of a residual agent: its action is a correction added to the action of a static base policy."""
+
+    def __init__(self, env: CarbonPolicyEnv, base, scale: float):
+        super().__init__(env)
+        self.base, self.scale = base, float(scale)
+
+    def step(self, action):
+        from .policies import residual_action
+        e = self.env.unwrapped
+        return self.env.step(residual_action(self.base.act(None, e), action, self.scale))

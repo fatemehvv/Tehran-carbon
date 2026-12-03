@@ -7,7 +7,8 @@ hotspot   (r, b) in the k districts with the highest baseline predicted z, every
           with the most car-km of the trips into them, the CO2 a restriction can remove)
 calm      (daily design) (r, b) everywhere on the days whose standardised weather feature is below a threshold (a simple
           weather rule: restrict on calm days; reported as a secondary comparison, not one of the static references)
-rl        a trained stable-baselines3 agent (deterministic action)
+rl        a trained stable-baselines3 agent (deterministic action); with rl.agent.residual, the agent corrects the
+          best static policy of the training year (ResidualPolicy)
 The static grids (rl.static in the config) are tuned on the training year; see experiments/policy_search.py.
 """
 from __future__ import annotations
@@ -55,3 +56,20 @@ class AgentPolicy:
 
     def act(self, obs, env) -> np.ndarray:
         return self.model.predict(obs, deterministic=True)[0]
+
+
+def residual_action(base: np.ndarray, correction: np.ndarray, scale: float) -> np.ndarray:
+    """Normalised action of a residual agent: the base policy's action plus a bounded correction (both in [-1, 1])."""
+    a = np.asarray(base, float) + float(scale) * np.clip(np.asarray(correction, float), -1, 1)
+    return np.clip(a, -1, 1).astype(np.float32)
+
+
+class ResidualPolicy:
+    """A trained agent that corrects a static base policy (residual policy learning): the agent starts from the base
+    rule (a correction of 0 is the base rule itself) and learns where and when to restrict more or less."""
+
+    def __init__(self, name: str, model, base: StaticPolicy, scale: float):
+        self.name, self.family, self.model, self.base, self.scale = name, "rl", model, base, float(scale)
+
+    def act(self, obs, env) -> np.ndarray:
+        return residual_action(self.base.act(obs, env), self.model.predict(obs, deterministic=True)[0], self.scale)

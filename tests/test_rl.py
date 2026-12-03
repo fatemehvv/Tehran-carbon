@@ -126,3 +126,25 @@ def test_daily_restriction_budget_weather_and_calm_rule():
     assert e.levers(calm.act(None, e))[0].max() > 0                    # day 0 is calm
     e.t = 1
     assert e.levers(calm.act(None, e))[0].max() == 0                   # day 1 is not
+
+
+def test_residual_agent_starts_from_its_base_policy():
+    from tehran_carbon.rl.env import ResidualEnv
+    from tehran_carbon.rl.policies import residual_action
+    base = StaticPolicy("hotkm", 0.2, 0.0, districts=1, rank="trip_km")
+    a, b = env(), env()
+    plain = a.step(base.act(None, a))
+    wrapped = ResidualEnv(b, base, 0.5).step(np.zeros(2 * D, np.float32))   # a correction of 0 is the base rule
+    assert wrapped[1] == pytest.approx(plain[1]) and np.allclose(wrapped[4]["restriction"], plain[4]["restriction"])
+    big = residual_action(base.act(None, a), np.full(2 * D, 5.0), 0.5)        # the correction is bounded
+    assert np.all(big <= 1) and np.allclose(big, np.clip(base.act(None, a) + 0.5, -1, 1))
+
+
+def test_time_left_observation():
+    r = copy.deepcopy(RL)
+    r["observe_time_left"] = True
+    e = CarbonPolicyEnv(tiny_city(), r)
+    obs, _ = e.reset(seed=0)
+    assert obs.shape == (8 + 2 * D + 1,) and obs[-1] == pytest.approx(1.0)
+    obs, *_ = e.step(np.zeros(2 * D, np.float32))
+    assert obs[-1] == pytest.approx(11 / 12)
