@@ -410,7 +410,9 @@
     if (ref && ref !== p) {
       svgEl("polyline", { points: cum(ref).map(function (v, i) { return x(i) + "," + yb(v); }).join(" "), fill: "none",
         stroke: "#8a8984", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, b);
-      var rl = svgEl("text", { x: R, y: yb(cum(ref)[T - 1]) - 6, "text-anchor": "end", "font-size": 10, fill: "#8a8984" }, b);
+      // legend in the empty upper-left corner (both lines end near the top right)
+      svgEl("line", { x1: L + 8, x2: L + 30, y1: top + 10, y2: top + 10, stroke: "#8a8984", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, b);
+      var rl = svgEl("text", { x: L + 36, y: top + 14, "text-anchor": "start", "font-size": 10, fill: "#8a8984" }, b);
       rl.textContent = "مرجع: مناطق پرترافیک (تنظیم‌شده؛ قاعده پایه عامل)";
     }
     var c = cum(p);
