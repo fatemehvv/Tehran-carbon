@@ -1,0 +1,122 @@
+{
+  "year": 1402,
+  "monte_carlo_draws": 10000,
+  "grid_ef_t_per_MWh_central": 0.52,
+  "grid_ef_delivered_t_per_MWh": 0.579,
+  "ng_ef_t_per_Mm3": 1935.5,
+  "gasoline_kg_per_L": 2.272,
+  "diesel_kg_per_L": 2.676,
+  "odiac_22districts_annualised_Mt": 30.28,
+  "monthly_shape_correlation": {
+    "this_study": {
+      "this_study": 1.0,
+      "EDGAR": 0.91,
+      "ODIAC": -0.59
+    },
+    "EDGAR": {
+      "this_study": 0.91,
+      "EDGAR": 1.0,
+      "ODIAC": -0.75
+    },
+    "ODIAC": {
+      "this_study": -0.59,
+      "EDGAR": -0.75,
+      "ODIAC": 1.0
+    }
+  },
+  "parameters": {
+    "ng_ncv_MJ_m3": [
+      34.5,
+      33.0,
+      37.0
+    ],
+    "ng_ef_kg_GJ": [
+      56.1,
+      54.3,
+      58.3
+    ],
+    "gas_ncv_MJ_kg": [
+      44.3,
+      42.5,
+      44.8
+    ],
+    "gas_density_kg_L": [
+      0.74,
+      0.72,
+      0.76
+    ],
+    "gas_ef_kg_GJ": [
+      69.3,
+      67.5,
+      73.0
+    ],
+    "dsl_ncv_MJ_kg": [
+      43.0,
+      41.4,
+      43.3
+    ],
+    "dsl_density_kg_L": [
+      0.84,
+      0.82,
+      0.86
+    ],
+    "dsl_ef_kg_GJ": [
+      74.1,
+      72.6,
+      74.8
+    ],
+    "fo_ncv_MJ_kg": [
+      40.4,
+      39.8,
+      41.7
+    ],
+    "fo_density_kg_L": [
+      0.96,
+      0.94,
+      0.99
+    ],
+    "fo_ef_kg_GJ": [
+      77.4,
+      75.5,
+      78.8
+    ],
+    "gasoline_province_ML_day": [
+      19.54,
+      18.61,
+      21.4
+    ],
+    "gasoline_core_share": [
+      0.734,
+      0.714,
+      0.754
+    ],
+    "bus_litres_diesel_share": [
+      1.0,
+      0.9,
+      1.0
+    ],
+    "heavy_diesel_other_kt": [
+      790.0,
+      474.0,
+      1106.0
+    ],
+    "grid_loss_share": [
+      0.1032,
+      0.0932,
+      0.1132
+    ],
+    "liquid_fuels_scale": [
+      1.0,
+      0.6,
+      1.2
+    ]
+  },
+  "weather_fallback_1403": false,
+  "national_power": {
+    "gas_Mm3": 76814.0,
+    "fo_ML": 6632.0,
+    "gasoil_ML": 9896.0,
+    "net_GWh": 375372.0
+  },
+  "national_power_source": "F078 row 1402 (MoE + non-MoE); net generation rule = gross_x_net_ratio"
+}

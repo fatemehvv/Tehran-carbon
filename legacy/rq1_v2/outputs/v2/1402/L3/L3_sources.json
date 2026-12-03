@@ -1,0 +1,32 @@
+{
+  "INV": {
+    "column": "INV_dens",
+    "prior_reliability": 0.8,
+    "reason": "sector-resolved, mass-balanced to the year's energy statistics"
+  },
+  "ODIAC": {
+    "column": "ODIAC_dens",
+    "prior_reliability": 0.6,
+    "reason": "1 km but spatialised by night lights; no sectors"
+  },
+  "EDGAR": {
+    "column": "EDGAR_dens",
+    "prior_reliability": 0.4,
+    "reason": "0.1 deg cells smear across districts"
+  },
+  "NO2_SAT": {
+    "column": "NO2_SAT",
+    "prior_reliability": 0.6,
+    "reason": "independent observation; ~3.5x5.5 km pixels, affected by transport of air"
+  },
+  "NO2_GRD": {
+    "column": "NO2_GRD",
+    "prior_reliability": 0.7,
+    "reason": "direct measurement, but one point per district"
+  },
+  "VIIRS": {
+    "column": "VIIRS",
+    "prior_reliability": 0.3,
+    "reason": "activity proxy only; shares inputs with ODIAC"
+  }
+}

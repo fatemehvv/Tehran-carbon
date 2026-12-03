@@ -1,0 +1,5 @@
+year,sector,final_energy_PJ,MtCO2,tCO2_per_TJ,buildings_to_road_ratio
+1403,buildings (natural gas),376.9,21.37,56.7,1.48
+1403,road transport (gasoline+CNG+diesel),209.8,14.46,69.0,1.48
+1402,buildings (natural gas),336.5,19.07,56.7,1.38
+1402,road transport (gasoline+CNG+diesel),198.5,13.79,69.5,1.38

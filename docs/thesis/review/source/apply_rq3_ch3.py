@@ -3,7 +3,7 @@
 
   python apply_rq3_ch3.py <unpacked thesis_v2_chapters_1-5.docx>
 
-Run after simplify_supp.py; then tocfix_v2.py structure, the LibreOffice rendering and tocfix_v2.py pages.
+Run after apply_steps.py (rebuild step 10 in docs/thesis/v2_source/README.md); then tocfix_v2.py structure, the LibreOffice rendering and tocfix_v2.py pages.
 
   3-3      choosing simulation and RL: daily decisions under a budget; the agent starts from the best static rule
   Table 3  the simulator has a daily step; the main lever is the entry restriction (the bus lever: Appendix B)

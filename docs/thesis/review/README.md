@@ -10,6 +10,7 @@
 | `source/apply_fixes.py` | اسکریپتی که اصلاح‌های بازبینی را روی نسخهٔ اصلی اعمال کرد |
 | `source/apply_proposal.py` | اسکریپتی که نسخهٔ اصلی را با پروپوزال هماهنگ کرد (جلد، عنوان، هدف‌ها، فرضیه‌ها، پرسش‌ها، جدول تفاوت با طرح تحقیق) |
 | `source/simplify_supp.py` | اسکریپتی که بخش‌های تکمیلی ۳-۴-۱۴ و ۴-۲-۹ را کوتاه کرد و جزئیاتشان را به پیوست الف برد |
+| `source/apply_steps.py` | اسکریپت اصلاح‌های بازبینی بخش به بخش (مقایسهٔ متن با کد؛ `issues.md`، بخش «ب۴») |
 | `source/build_rq12.py` | اسکریپتی که فایل Word را از نسخهٔ اصلی می‌سازد |
 
 ترتیب کار: اول `reading_guide.md`، بعد خود فایل Word، و در آخر `issues.md`.
@@ -71,7 +72,7 @@
 
 ## ساختن دوباره
 
-پس از هر اصلاح نسخهٔ اصلی، فایل بازبینی را می‌شود دوباره از روی آن ساخت. `apply_fixes.py`، `apply_proposal.py` و `simplify_supp.py` هر کدام فقط یک بار و به همین ترتیب اجرا می‌شوند و روی فایلی که اصلاح‌ها را دارد، خطا می‌دهند (راهنمایشان در `docs/thesis/v2_source/README.md`، گام‌های ۷ و ۸). پیش‌نیازها: Python 3، LibreOffice و Poppler (`pdftotext`). از ریشهٔ مخزن اجرا کن:
+پس از هر اصلاح نسخهٔ اصلی، فایل بازبینی را می‌شود دوباره از روی آن ساخت. `apply_fixes.py`، `apply_proposal.py`، `simplify_supp.py` و `apply_steps.py` هر کدام فقط یک بار و به همین ترتیب اجرا می‌شوند و روی فایلی که اصلاح‌ها را دارد، خطا می‌دهند (راهنمایشان در `docs/thesis/v2_source/README.md`، گام‌های ۷ تا ۹). پیش‌نیازها: Python 3، LibreOffice و Poppler (`pdftotext`). از ریشهٔ مخزن اجرا کن:
 
 ```bash
 mkdir -p build && cd build && unzip -q -o ../docs/thesis/thesis_v2_chapters_1-5.docx -d v2
