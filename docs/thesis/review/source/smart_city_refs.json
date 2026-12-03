@@ -1,0 +1,138 @@
+{
+ "10.1080/10630732.2011.601117": {
+  "title": "Smart Cities in Europe",
+  "authors": [
+   "Andrea Caragliu",
+   "Chiara Del Bo",
+   "Peter Nijkamp"
+  ],
+  "year": 2011,
+  "venue": "Journal of Urban Technology",
+  "volume": "18",
+  "issue": "2",
+  "pages": "65-82"
+ },
+ "10.1140/epjst/e2012-01703-3": {
+  "title": "Smart cities of the future",
+  "authors": [
+   "M. Batty",
+   "K. W. Axhausen",
+   "F. Giannotti",
+   "A. Pozdnoukhov",
+   "A. Bazzani",
+   "M. Wachowicz",
+   "G. Ouzounis",
+   "Y. Portugali"
+  ],
+  "year": 2012,
+  "venue": "The European Physical Journal Special Topics",
+  "volume": "214",
+  "issue": "1",
+  "pages": "481-518"
+ },
+ "10.1145/2629592": {
+  "title": "Urban computing: Concepts, methodologies, and applications",
+  "authors": [
+   "Yu Zheng",
+   "Licia Capra",
+   "Ouri Wolfson",
+   "Hai Yang"
+  ],
+  "year": 2014,
+  "venue": "ACM Transactions on Intelligent Systems and Technology",
+  "volume": "5",
+  "issue": "3",
+  "pages": null
+ },
+ "10.1016/j.scs.2017.02.016": {
+  "title": "Smart sustainable cities of the future: An extensive interdisciplinary literature review",
+  "authors": [
+   "Simon Elias Bibri",
+   "John Krogstie"
+  ],
+  "year": 2017,
+  "venue": "Sustainable Cities and Society",
+  "volume": "31",
+  "issue": null,
+  "pages": "183-212"
+ },
+ "10.1016/j.cities.2016.09.009": {
+  "title": "What are the differences between sustainable and smart cities?",
+  "authors": [
+   "Hannele Ahvenniemi",
+   "Aapo Huovila",
+   "Isabel Pinto-Seppä",
+   "Miimu Airaksinen"
+  ],
+  "year": 2017,
+  "venue": "Cities",
+  "volume": "60",
+  "issue": null,
+  "pages": "234-245"
+ },
+ "10.1016/j.inffus.2019.05.004": {
+  "title": "A survey of data fusion in smart city applications",
+  "authors": [
+   "Billy Pik Lik Lau",
+   "Sumudu Hasala Marakkalage",
+   "Yuren Zhou",
+   "Naveed Ul Hassan",
+   "Chau Yuen",
+   "Meng Zhang",
+   "U-Xuan Tan"
+  ],
+  "year": 2019,
+  "venue": "Information Fusion",
+  "volume": "52",
+  "issue": null,
+  "pages": "357-374"
+ },
+ "10.1145/2487575.2488188": {
+  "title": "U-Air: When urban air quality inference meets big data",
+  "authors": [
+   "Yu Zheng",
+   "Furui Liu",
+   "Hsun-Ping Hsieh"
+  ],
+  "year": 2013,
+  "venue": "Proceedings of the 19th ACM SIGKDD international conference on Knowledge discovery and data mining",
+  "volume": null,
+  "issue": null,
+  "pages": "1436-1444"
+ },
+ "10.1007/s10708-013-9516-8": {
+  "title": "The real-time city? Big data and smart urbanism",
+  "authors": [
+   "Rob Kitchin"
+  ],
+  "year": 2014,
+  "venue": "GeoJournal",
+  "volume": "79",
+  "issue": "1",
+  "pages": "1-14"
+ },
+ "10.1080/21681376.2014.983149": {
+  "title": "Knowing and governing cities through urban indicators, city benchmarking and real-time dashboards",
+  "authors": [
+   "Rob Kitchin",
+   "Tracey P. Lauriault",
+   "Gavin McArdle"
+  ],
+  "year": 2015,
+  "venue": "Regional Studies, Regional Science",
+  "volume": "2",
+  "issue": "1",
+  "pages": "6-28"
+ },
+ "10.1177/2399808318796416": {
+  "title": "Digital twins",
+  "authors": [
+   "Michael Batty"
+  ],
+  "year": 2018,
+  "venue": "Environment and Planning B: Urban Analytics and City Science",
+  "volume": "45",
+  "issue": "5",
+  "pages": "817-820"
+ }
+}

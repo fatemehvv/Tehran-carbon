@@ -7,6 +7,9 @@
                                                         refresh all fields on opening
   python tocfix_v2.py pages <unpacked dir> <thesis.pdf> write page numbers into every entry, taken from a rendering
 Page numbers from a LibreOffice rendering can differ slightly from Word's; Word refreshes them on opening (updateFields).
+Works for the main thesis and for the review copy (chapters 3-4 only): the chapters start at the first numbered
+chapter heading and count from the start value of the heading numbering. Labels follow the university guide:
+"فصل ۲: ...", "۲-۱- ...", "۲-۱-۱- ..."; captions "شکل (۲-۱) ..." (in an appendix "جدول (الف-۱) ...").
 """
 import re
 import subprocess
@@ -19,6 +22,12 @@ from docxutil import body_elems, esc, ptext  # noqa: E402
 mode, D = sys.argv[1], Path(sys.argv[2])
 DOC = D / "word/document.xml"
 x = DOC.read_text(encoding="utf-8")
+FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def first_chapter(E):
+    """index of the first numbered chapter heading (the numbering is switched off on references and appendices)"""
+    return next(i for i, (s, e, t, p) in enumerate(E) if 'w:val="Heading1"' in p[:600] and '<w:numId w:val="0"/>' not in p[:600])
 
 
 def elems():
@@ -75,10 +84,12 @@ if mode == "structure":
         bid += 1
         return name
 
-    # ---- table of contents: chapters 1-5 (numbered headings from "1) مقدمه" up to "مراجع")
-    h1 = next(i for i, (s, e, t, p) in enumerate(E) if 'w:val="Heading1"' in p and ptext(p) == "مقدمه")
+    # ---- table of contents: the numbered chapters (from the first numbered chapter heading up to "مراجع")
+    h1 = first_chapter(E)
     ref = next(i for i in range(h1, len(E)) if 'w:val="Heading1"' in E[i][3] and ptext(E[i][3]) == "مراجع")
-    heads, c = [], [0, 0, 0]
+    num = (D / "word/numbering.xml").read_text(encoding="utf-8")
+    st0 = re.search(r'<w:num w:numId="44">(?:(?!</w:num>).)*?<w:startOverride w:val="(\d+)"/>', num, flags=re.S)
+    heads, c = [], [int(st0.group(1)) - 1 if st0 else 0, 0, 0]
     for i in range(h1, ref):
         p = E[i][3]
         lv = re.search(r'w:pStyle w:val="Heading([123])"', p)
@@ -88,10 +99,10 @@ if mode == "structure":
         assert '<w:numId w:val="0"/>' not in p, ptext(p)      # every heading of chapters 1-5 is numbered
         c[lv - 1] += 1
         c[lv:] = [0] * (3 - lv)
-        label = " ـ ".join(str(n) for n in c[:lv]) + ") " + ptext(p).strip()
+        label = (f"فصل {c[0]}: " if lv == 1 else "-".join(str(n) for n in c[:lv]) + "- ").translate(FA) + ptext(p).strip()
         heads.append((lv, anchor_of(i), label))
     T = [i for i, (s, e, t, p) in enumerate(E) if re.search(r'w:pStyle w:val="TOC\d"', p) and "w:anchor=" in p]
-    t1 = next(i for i in T if ptext(E[i][3]).startswith("1) مقدمه"))
+    t1 = next(i for i in T if 'w:val="TOC1"' in E[i][3])
     tr = next(i for i in T if ptext(E[i][3]).startswith("مراجع"))
     old = [i for i in T if t1 <= i < tr]
     assert old == list(range(t1, tr)) and not any("instrText>TOC<" in E[i][3] for i in old)
@@ -104,8 +115,12 @@ if mode == "structure":
     def rebuild(prefix, style):
         caps = [i for i, (s, e, t, p) in enumerate(E) if f'w:pStyle w:val="{style}"' in p and ptext(p).startswith(prefix)]
         items = [(anchor_of(i), ptext(E[i][3]).strip()) for i in caps]
-        nums = [int(re.match(prefix + r" (\d+)-", t).group(1)) for a, t in items]
-        assert nums == list(range(1, len(nums) + 1)), (prefix, nums)
+        nums = [re.match(prefix + r" \(([۰-۹]+|[آ-ی]+)-([۰-۹]+)\) ", t).groups() for a, t in items]
+        chs = list(dict.fromkeys(c for c, k in nums))                  # each chapter once, in order, numbered 1..k
+        for ch in chs:
+            k = [int(n.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) for c, n in nums if c == ch]
+            assert k == list(range(1, len(k) + 1)), (prefix, ch, k)
+        assert [c for c, n in nums] == sorted([c for c, n in nums], key=chs.index), (prefix, "chapters out of order")
         L = [i for i, (s, e, t, p) in enumerate(E) if 'w:val="TableofFigures"' in p and "w:anchor=" in p and ptext(p).startswith(prefix)]
         assert L == list(range(L[0], L[-1] + 1)) and len(items) >= len(L) >= 3
         plain = E[L[1]][3]
@@ -147,10 +162,12 @@ elif mode == "pages":
         t = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), str(PDF), "-"], capture_output=True, text=True).stdout
         lines = [l.translate(BIDI).strip() for l in t.splitlines() if l.translate(BIDI).strip()]
         bb = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), "-bbox", str(PDF), "-"], capture_output=True, text=True).stdout
-        foot = [(float(y), w.translate(BIDI).strip()) for y, w in re.findall(r'<word xMin="[^"]+" yMin="([^"]+)"[^>]*>([^<]*)</word>', bb)
-                if float(y) > 740]                           # the page number sits in the footer
-        # the lowest matching word: a citation such as [2] or a footnote mark on a low body line is not the page number
-        lab = max(((y, w) for y, w in foot if re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,2}", w)), default=(0, ""))[1]
+        words = [(float(y), w.translate(BIDI).strip()) for y, w in re.findall(r'<word xMin="[^"]+" yMin="([^"]+)"[^>]*>([^<]*)</word>', bb)]
+        # the page number is the lowest line of the page, alone on it and below the body text (bottom margin 3 cm; the
+        # footer of a chapter's first page sits a little higher)
+        low = max((y for y, w in words), default=0)
+        last = [w for y, w in words if y > low - 2]
+        lab = last[0] if low > 730 and len(last) == 1 and re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,3}", last[0]) else ""
         labels.append(lab)
         pages.append(norm(t))
         page_lines.append({norm(l).replace("ـ", "") for l in lines})
@@ -158,7 +175,7 @@ elif mode == "pages":
         is_list.append(t.count("......") >= 5)                # table of contents and the lists of figures and tables
     E = elems()
     entries = [(i, p) for i, (s, e, t, p) in enumerate(E) if is_entry(p)]
-    body0 = next(m.start() for m in re.finditer(r'<w:pStyle w:val="Heading1"/>', x) if ptext(x[m.start():x.index("</w:p>", m.start())]) == "مقدمه")
+    body0 = E[first_chapter(E)][0]
     targets = {}
     for i, p in entries:
         a = re.search(r'w:anchor="([^"]+)"', p).group(1)
@@ -172,7 +189,7 @@ elif mode == "pages":
         full = norm(ptext(x[ps:pe])).replace("ـ", "")
         heading = bool(re.search(r'w:pStyle w:val="TOC\d"', p))
         targets[i] = (m.start(), norm(ptext(x[ps:pe]))[:24], m.start() < body0, full, heading)
-    first_body = next(k for k, l in enumerate(labels) if l == "1")
+    first_body = next(k for k, l in enumerate(labels) if l in ("1", "۱"))
     order = sorted(targets.items(), key=lambda kv: kv[1][0])        # by position of the target in the document
     found, missing = {}, []
     cur = first_body

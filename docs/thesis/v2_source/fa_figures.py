@@ -3,7 +3,8 @@
 Restored from commit 5210f6d (docs/thesis/build/fa_figures.py), where it drew figures 2 to 8 of the thesis and the
 reward-weight figure of appendix B. Two changes: the ezafe after heh is written as a plain heh, without hamza (شبکه گراف),
 and the font folder and the figures to draw are arguments. With the original labels it reproduces the
-images of the thesis pixel for pixel (checked 12 Azar 1405).
+images of the thesis pixel for pixel (checked 12 Azar 1405). Step 17 (grayscale check of the university guide): in
+"models" each year has its own marker shape, and in "comparisons" an interval that includes zero has a hollow point.
 
 Eight figures are drawn again from the saved tables (docs/tables/*.csv). Three figures need run outputs that are not in
 the repository (the 1404 maps, the daily budget curves and the district maps): their plot areas are cut from the
@@ -154,7 +155,7 @@ def fig_models():
     ax.axvline(0.10, color=MUTED, lw=1, ls="--")
     ax.text(0.108, y0[0] + 0.25, "حدس تصادفی", fontsize=7, color=MUTED)
     for i, (col, nm) in enumerate([("1402", "۱۴۰۲ (توسعه)"), ("1403", "۱۴۰۳ (توسعه)"), ("1404", "۱۴۰۴ (سال کنارگذاشته)")]):
-        ax.plot(t[col], y0, "o", ms=6, color=SERIES[i], label=nm, mec="white", mew=1)
+        ax.plot(t[col], y0, "os^"[i], ms=6, color=SERIES[i], label=nm, mec="white", mew=1)   # a shape per year (grayscale)
     ax.set_yticks(y0, lab)
     ax.set_xlim(0, 0.9)
     fa_ticks(ax, "x")
@@ -199,16 +200,20 @@ def fig_comparisons():
     fig, ax = plt.subplots(figsize=(WIDTH, 3.4))
     y0 = np.arange(len(t))[::-1]
     above, incl = SERIES[2], MUTED
-    for yy, r in zip(y0, t.itertuples()):
+    for yy, r in zip(y0, t.itertuples()):                 # filled or hollow point: readable in grayscale too
         c = above if r.ci_low > 0 else incl
         ax.plot([r.ci_low, r.ci_high], [yy, yy], color=c, lw=2, solid_capstyle="round")
-        ax.plot(r.delta, yy, "o", color=c, ms=7, mec="white", mew=1)
+        if r.ci_low > 0:
+            ax.plot(r.delta, yy, "o", color=c, ms=7, mec="white", mew=1)
+        else:
+            ax.plot(r.delta, yy, "o", color=c, ms=7, mfc="white", mec=c, mew=1.5)
     ax.axvline(0, color=INK2, lw=1)
     ax.set_yticks(y0, [lab[(r.hypothesis, r.test)] for r in t.itertuples()])
     fa_ticks(ax, "x", 2)
     ax.set_xlabel("اختلاف سطح زیر منحنی دقت–بازیابی: مدل پیشنهادی منهای گزینه مقایسه (بازه ۹۵ درصد)")
     ax.grid(axis="y", visible=False)
-    ax.legend([Line2D([], [], color=c, marker="o", lw=2) for c in (above, incl)],
+    ax.legend([Line2D([], [], color=above, marker="o", lw=2),
+               Line2D([], [], color=incl, marker="o", mfc="white", mew=1.5, lw=2)],
               ["بازه کاملاً بالای صفر", "بازه شامل صفر"], loc="upper center", bbox_to_anchor=(0.35, -0.17), ncol=2)
     save(fig, "fa_comparisons")
 
