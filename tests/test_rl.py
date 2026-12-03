@@ -140,6 +140,19 @@ def test_residual_agent_starts_from_its_base_policy():
     assert np.all(big <= 1) and np.allclose(big, np.clip(base.act(None, a) + 0.5, -1, 1))
 
 
+def test_intensity_residual_scales_the_base_restriction():
+    from tehran_carbon.rl.env import ResidualEnv
+    base = StaticPolicy("hotkm", 0.2, 0.0, districts=1, rank="trip_km")
+    a, b, c = env(), env(), env()
+    plain = a.step(base.act(None, a))
+    w = ResidualEnv(b, base, 0.5, "intensity")
+    assert w.action_space.shape == (1,)
+    same = w.step(np.zeros(1, np.float32))                                     # 0 = the base rule
+    assert same[1] == pytest.approx(plain[1]) and np.allclose(same[4]["restriction"], plain[4]["restriction"])
+    more = ResidualEnv(c, base, 0.5, "intensity").step(np.ones(1, np.float32))  # 0.2 * 1.5, every other district 0
+    assert np.allclose(more[4]["restriction"], plain[4]["restriction"] * 1.5)
+
+
 def test_time_left_observation():
     r = copy.deepcopy(RL)
     r["observe_time_left"] = True

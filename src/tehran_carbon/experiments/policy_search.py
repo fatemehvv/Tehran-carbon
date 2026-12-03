@@ -98,7 +98,7 @@ class PolicySearch:
         a = self.r["agent"]
         env = self.env(year)
         if base is not None:
-            env = ResidualEnv(env, base, float(a["residual"]["scale"]))
+            env = ResidualEnv(env, base, float(a["residual"]["scale"]), a["residual"].get("mode", "full"))
         model = PPO("MlpPolicy", env, seed=seed, device=a["device"], verbose=0, **a["params"])
         model.learn(total_timesteps=timesteps)
         model.save(self.run.path("models", f"ppo_{year}_s{seed}.zip"))
@@ -162,13 +162,14 @@ class PolicySearch:
                 # residual agent: it corrects the best static policy of the training year (tuning episodes only)
                 bases[a] = statics[int(np.argmax(R.mean(1)))]
                 self.run.log(f"residual agent on {a}: base policy {bases[a].name}, "
-                             f"correction scale {ag['residual']['scale']}")
+                             f"correction scale {ag['residual']['scale']}, mode {ag['residual'].get('mode', 'full')}")
 
         jobs = [(a, int(s), int(ag["timesteps"]), bases.get(a)) for a in years for s in ag["seeds"]]
         models = self.train_all(jobs, int(ag.get("workers", 1)))
         for a in years:
             agents[a] = [AgentPolicy(f"rl_s{s}", models[a, s]) if a not in bases
-                         else ResidualPolicy(f"rl_s{s}", models[a, s], bases[a], float(ag["residual"]["scale"]))
+                         else ResidualPolicy(f"rl_s{s}", models[a, s], bases[a], float(ag["residual"]["scale"]),
+                                             ag["residual"].get("mode", "full"))
                          for s in (int(s) for s in ag["seeds"])]
 
         for a in years:

@@ -12,7 +12,7 @@ Daily options (docs/preregistration_rq3_daily.md): the agent also observes the d
 severity (observed city NO2 relative to the year's mean; 1 if not given); a restriction budget limits the restriction
 over the year (in days of full restriction everywhere); a restriction beyond what is left is scaled down.
 Residual agent (docs/design_rq3_residual.md): ResidualEnv adds the agent's bounded correction to the action of a static
-base policy; observe_time_left adds the share of the episode still to come to the observation (budget pacing).
+base policy (mode full), or scales the base policy's restriction of the day by one value (mode intensity); observe_time_left adds the share of the episode still to come to the observation (budget pacing).
 """
 from __future__ import annotations
 
@@ -225,11 +225,13 @@ class CarbonPolicyEnv(gym.Env):
 class ResidualEnv(gym.Wrapper):
     """Training view of a residual agent: its action is a correction added to the action of a static base policy."""
 
-    def __init__(self, env: CarbonPolicyEnv, base, scale: float):
+    def __init__(self, env: CarbonPolicyEnv, base, scale: float, mode: str = "full"):
         super().__init__(env)
-        self.base, self.scale = base, float(scale)
+        self.base, self.scale, self.mode = base, float(scale), mode
+        if mode == "intensity":                                        # one value a day
+            self.action_space = gym.spaces.Box(-1.0, 1.0, (1,), np.float32)
 
     def step(self, action):
-        from .policies import residual_action
+        from .policies import corrected_action
         e = self.env.unwrapped
-        return self.env.step(residual_action(self.base.act(None, e), action, self.scale))
+        return self.env.step(corrected_action(e, self.base.act(None, e), action, self.scale, self.mode))

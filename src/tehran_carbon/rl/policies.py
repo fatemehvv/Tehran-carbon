@@ -8,7 +8,9 @@ hotspot   (r, b) in the k districts with the highest baseline predicted z, every
 calm      (daily design) (r, b) everywhere on the days whose standardised weather feature is below a threshold (a simple
           weather rule: restrict on calm days; reported as a secondary comparison, not one of the static references)
 rl        a trained stable-baselines3 agent (deterministic action); with rl.agent.residual, the agent corrects the
-          best static policy of the training year (ResidualPolicy)
+          best static policy of the training year (ResidualPolicy): mode full = a bounded correction of every lever,
+          mode intensity = one value a day that scales the base rule's restriction (where stays the base rule's choice,
+          how much is the agent's)
 The static grids (rl.static in the config) are tuned on the training year; see experiments/policy_search.py.
 """
 from __future__ import annotations
@@ -64,12 +66,31 @@ def residual_action(base: np.ndarray, correction: np.ndarray, scale: float) -> n
     return np.clip(a, -1, 1).astype(np.float32)
 
 
+def intensity_action(env, base: np.ndarray, correction, scale: float) -> np.ndarray:
+    """Intensity mode: the base rule's restriction of the day times (1 + scale c), c in [-1, 1] one value a day,
+    capped at the maximum; the bus boost stays the base rule's."""
+    a, D = np.asarray(base, float), env.city.D
+    c = float(np.clip(np.ravel(correction)[0], -1, 1))
+    r = np.clip((a[:D] + 1) / 2 * env.r_max * (1 + float(scale) * c), 0.0, env.r_max)
+    return env.action_of(r, (a[D:] + 1) / 2 * env.b_max)
+
+
+def corrected_action(env, base: np.ndarray, correction, scale: float, mode: str = "full") -> np.ndarray:
+    if mode == "intensity":
+        return intensity_action(env, base, correction, scale)
+    if mode != "full":
+        raise ValueError(f"unknown residual mode {mode!r}")
+    return residual_action(base, correction, scale)
+
+
 class ResidualPolicy:
     """A trained agent that corrects a static base policy (residual policy learning): the agent starts from the base
     rule (a correction of 0 is the base rule itself) and learns where and when to restrict more or less."""
 
-    def __init__(self, name: str, model, base: StaticPolicy, scale: float):
+    def __init__(self, name: str, model, base: StaticPolicy, scale: float, mode: str = "full"):
         self.name, self.family, self.model, self.base, self.scale = name, "rl", model, base, float(scale)
+        self.mode = mode
 
     def act(self, obs, env) -> np.ndarray:
-        return residual_action(self.base.act(obs, env), self.model.predict(obs, deterministic=True)[0], self.scale)
+        return corrected_action(env, self.base.act(obs, env), self.model.predict(obs, deterministic=True)[0],
+                                self.scale, self.mode)
