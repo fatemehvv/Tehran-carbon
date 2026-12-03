@@ -1,0 +1,24 @@
+[10:54:50] frozen response model: 20261031-205015_rq2d_gat_wind_v1_3c2489
+[10:54:56]   1402: exposure emulator vs full model on 20 random scenarios: mean |error| of the PEX change 0.00482, mean |PEX change| 0.02648
+[10:54:56]   1402: car EF 323.4 g/vkm, car trips 9,548,256/day, road CO2 11.45 Mt (22 districts), baseline PEX 0.357, 365 steps
+[10:57:58] static policies on 1402: 37 x 30 episodes, 0.4 ms per step
+[10:58:03]   1403: exposure emulator vs full model on 20 random scenarios: mean |error| of the PEX change 0.00463, mean |PEX change| 0.02897
+[10:58:03]   1403: car EF 328.3 g/vkm, car trips 9,872,812/day, road CO2 11.97 Mt (22 districts), baseline PEX 0.365, 366 steps
+[11:01:12] static policies on 1403: 37 x 30 episodes, 0.5 ms per step
+[11:02:03] tuned on 1402: none (0.0000); uniform r=0.025 b=0 (14.8772); winter r=0.1 b=0 (16.6516); hotspot r=0.2 b=0 k=4 (18.7804); calm r=0.1 b=0 below=-0.5 (15.5399); hotkm r=0.2 b=0 k=3 rank=trip_km (30.8050)
+[11:02:03] residual agent on 1402: base policy hotkm r=0.2 b=0 k=3 rank=trip_km, correction scale 0.5, mode intensity
+[11:02:03] budget shaping on 1402: 1.0268 per restriction day
+[11:02:57] tuned on 1403: none (0.0000); uniform r=0.025 b=0 (14.8056); winter r=0.075 b=0 (16.1855); hotspot r=0.2 b=0 k=4 (19.4921); calm r=0.1 b=0 below=-0.5 (15.4180); hotkm r=0.2 b=0 k=3 rank=trip_km (31.5047)
+[11:02:57] residual agent on 1403: base policy hotkm r=0.2 b=0 k=3 rank=trip_km, correction scale 0.5, mode intensity
+[11:02:57] budget shaping on 1403: 1.0502 per restriction day
+[11:02:57] training 6 agents in 6 processes (800000 steps each)
+[11:28:30]   agent 1402, seed 0: trained in 25.5 min
+[11:28:34]   agent 1403, seed 2: trained in 25.6 min
+[11:28:40]   agent 1403, seed 0: trained in 25.7 min
+[11:28:42]   agent 1402, seed 1: trained in 25.7 min
+[11:28:46]   agent 1403, seed 1: trained in 25.8 min
+[11:28:47]   agent 1402, seed 2: trained in 25.8 min
+[11:29:18] 1402 -> 1402: rl 29.5603, none -0.0000, uniform 13.5922, winter 15.5960, hotspot 17.1030, calm 14.4644, hotkm 28.3806
+[11:29:48] 1402 -> 1403: rl 30.3666, none -0.0000, uniform 13.4806, winter 14.8570, hotspot 17.7373, calm 14.3193, hotkm 28.9455
+[11:30:20] 1403 -> 1402: rl 29.1480, none -0.0000, uniform 13.5922, winter 15.3119, hotspot 17.1030, calm 14.4644, hotkm 28.3806
+[11:30:51] 1403 -> 1403: rl 30.0772, none -0.0000, uniform 13.4806, winter 15.0348, hotspot 17.7373, calm 14.3193, hotkm 28.9455

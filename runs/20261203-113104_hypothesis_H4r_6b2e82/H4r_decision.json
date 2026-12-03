@@ -1,0 +1,30 @@
+{
+  "hypothesis": "H4r",
+  "test": "risk",
+  "run": "20261203-105445_rq3_daily_residual_v1_5782ec",
+  "verdict": "supported",
+  "tests": [
+    {
+      "test": "transfer_1402to1403",
+      "delta": 13.159631171853672,
+      "ci_low": 12.87574814790261,
+      "ci_high": 13.593928827724243,
+      "screened": "rl",
+      "loss_share_screened": 0.0,
+      "loss_share_set": 0.014035087719298246,
+      "harmful_policies": 1,
+      "n_policies": 38
+    },
+    {
+      "test": "transfer_1403to1402",
+      "delta": 12.011237309907958,
+      "ci_low": 11.705030940439752,
+      "ci_high": 12.476067554855335,
+      "screened": "rl",
+      "loss_share_screened": 0.0,
+      "loss_share_set": 0.013157894736842105,
+      "harmful_policies": 0,
+      "n_policies": 38
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "1402": {
+    "none": "none",
+    "uniform": "uniform r=0.025 b=0",
+    "winter": "winter r=0.1 b=0",
+    "hotspot": "hotspot r=0.2 b=0 k=4",
+    "calm": "calm r=0.1 b=0 below=-0.5",
+    "hotkm": "hotkm r=0.2 b=0 k=3 rank=trip_km"
+  },
+  "1403": {
+    "none": "none",
+    "uniform": "uniform r=0.025 b=0",
+    "winter": "winter r=0.075 b=0",
+    "hotspot": "hotspot r=0.2 b=0 k=4",
+    "calm": "calm r=0.1 b=0 below=-0.5",
+    "hotkm": "hotkm r=0.2 b=0 k=3 rank=trip_km"
+  }
+}

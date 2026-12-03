@@ -1,0 +1,24 @@
+{
+  "hypothesis": "H3r",
+  "test": "effectiveness",
+  "run": "20261203-105445_rq3_daily_residual_v1_5782ec",
+  "verdict": "supported",
+  "tests": [
+    {
+      "test": "transfer_1402to1403",
+      "delta": 1.4210724637176604,
+      "ci_low": 1.4046925942282178,
+      "ci_high": 1.4366092036430973,
+      "reference": "hotkm r=0.2 b=0 k=3 rank=trip_km",
+      "rl_minus_calm": 16.047249744889733
+    },
+    {
+      "test": "transfer_1403to1402",
+      "delta": 0.7673619097894431,
+      "ci_low": 0.7472567850810075,
+      "ci_high": 0.7870266710092299,
+      "reference": "hotkm r=0.2 b=0 k=3 rank=trip_km",
+      "rl_minus_calm": 14.683590228592836
+    }
+  ]
+}

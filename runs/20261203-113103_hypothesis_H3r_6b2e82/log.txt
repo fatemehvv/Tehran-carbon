@@ -1,0 +1,4 @@
+[11:31:03] H3r: supported
+               test  delta  ci_low  ci_high                        reference  rl_minus_calm
+transfer_1402to1403 1.4211  1.4047   1.4366 hotkm r=0.2 b=0 k=3 rank=trip_km        16.0472
+transfer_1403to1402 0.7674  0.7473   0.7870 hotkm r=0.2 b=0 k=3 rank=trip_km        14.6836

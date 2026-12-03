@@ -1,0 +1,4 @@
+[11:31:04] H4r: supported
+               test   delta  ci_low  ci_high screened  loss_share_screened  loss_share_set  harmful_policies  n_policies
+transfer_1402to1403 13.1596 12.8757  13.5939       rl                  0.0          0.0140                 1          38
+transfer_1403to1402 12.0112 11.7050  12.4761       rl                  0.0          0.0132                 0          38
