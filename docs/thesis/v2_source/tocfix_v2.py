@@ -147,9 +147,10 @@ elif mode == "pages":
         t = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), str(PDF), "-"], capture_output=True, text=True).stdout
         lines = [l.translate(BIDI).strip() for l in t.splitlines() if l.translate(BIDI).strip()]
         bb = subprocess.run(["pdftotext", "-f", str(k), "-l", str(k), "-bbox", str(PDF), "-"], capture_output=True, text=True).stdout
-        foot = [w.translate(BIDI).strip() for y, w in re.findall(r'<word xMin="[^"]+" yMin="([^"]+)"[^>]*>([^<]*)</word>', bb)
+        foot = [(float(y), w.translate(BIDI).strip()) for y, w in re.findall(r'<word xMin="[^"]+" yMin="([^"]+)"[^>]*>([^<]*)</word>', bb)
                 if float(y) > 740]                           # the page number sits in the footer
-        lab = next((w for w in foot if re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,2}", w)), "")
+        # the lowest matching word: a citation such as [2] or a footnote mark on a low body line is not the page number
+        lab = max(((y, w) for y, w in foot if re.fullmatch(r"\d+|[A-Za-z]|[؀-ۿ]{1,2}", w)), default=(0, ""))[1]
         labels.append(lab)
         pages.append(norm(t))
         page_lines.append({norm(l).replace("ـ", "") for l in lines})
