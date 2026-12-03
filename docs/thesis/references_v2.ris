@@ -1918,3 +1918,40 @@ IS  - 2058
 SP  - 163-171
 DO  - 10.3141/2058-20
 ER  - 
+
+TY  - GEN
+TI  - Residual Policy Learning
+AU  - Tom Silver
+AU  - Kelsey Allen
+AU  - Josh Tenenbaum
+AU  - Leslie Kaelbling
+PY  - 2018
+T2  - arXiv
+M1  - arXiv:1812.06298
+ER  - 
+
+TY  - CONF
+TI  - Residual Reinforcement Learning for Robot Control
+AU  - Tobias Johannink
+AU  - Shikhar Bahl
+AU  - Ashvin Nair
+AU  - Jianlan Luo
+AU  - Avinash Kumar
+AU  - Matthias Loskyll
+AU  - Juan Aparicio Ojea
+AU  - Eugen Solowjow
+AU  - Sergey Levine
+PY  - 2019
+T2  - Proc. IEEE International Conference on Robotics and Automation (ICRA)
+SP  - 6023-6029
+ER  - 
+
+TY  - CONF
+TI  - Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping
+AU  - Andrew Y. Ng
+AU  - Daishi Harada
+AU  - Stuart Russell
+PY  - 1999
+T2  - Proc. 16th International Conference on Machine Learning (ICML)
+SP  - 278-287
+ER  - 

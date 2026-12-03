@@ -589,11 +589,23 @@
 **[164]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
 - کجا: ۳-۴-۱۵
 
-**[165]** J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, "High-dimensional continuous control using generalized advantage estimation," in Proc. Int. Conf. Learning Representations (ICLR), 2016.
-- کجا: ۳-۴-۱۶
+**[165]** T. Silver, K. Allen, J. Tenenbaum, and L. Kaelbling, "Residual policy learning," arXiv:1812.06298, 2018.
+- کجا: ۳-۴-۱۷
+- چرا: یادگیری باقی‌مانده؛ عامل از یک سیاست سادهٔ موجود شروع می‌کند و فقط اصلاح آن را یاد می‌گیرد. پایهٔ طرح نهایی عامل پرسش سوم (افزوده در بازنویسی آذر ۱۴۰۵).
 
-**[166]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
-- کجا: ۳-۴-۱۹
+**[166]** T. Johannink, S. Bahl, A. Nair, J. Luo, A. Kumar, M. Loskyll, J. A. Ojea, E. Solowjow, and S. Levine, "Residual reinforcement learning for robot control," in Proc. IEEE Int. Conf. Robotics and Automation (ICRA), 2019, pp. 6023–6029.
+- کجا: ۳-۴-۱۷
+- چرا: نمونهٔ دوم یادگیری تقویتی باقی‌مانده روی یک کنترل‌گر دستی (افزوده در بازنویسی آذر ۱۴۰۵).
 
-**[167]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
-- کجا: ۴-۲-۶
+**[167]** A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in Proc. 16th Int. Conf. Machine Learning (ICML), 1999, pp. 278–287.
+- کجا: ۳-۴-۱۷
+- چرا: شکل‌دهی پاداش مبتنی بر پتانسیل که سیاست بهینه را تغییر نمی‌دهد؛ پایهٔ «قیمت بودجه» در آموزش عامل (افزوده در بازنویسی آذر ۱۴۰۵).
+
+**[168]** J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, "High-dimensional continuous control using generalized advantage estimation," in Proc. Int. Conf. Learning Representations (ICLR), 2016.
+- کجا: ۳-۴-۱۷ (پیش از بازنویسی آذر ۱۴۰۵: [165])
+
+**[169]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
+- کجا: ۳-۴-۱۹ (پیش از بازنویسی آذر ۱۴۰۵: [166])
+
+**[170]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
+- کجا: ۴-۲-۶ (پیش از بازنویسی آذر ۱۴۰۵: [167])
