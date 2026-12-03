@@ -4,10 +4,8 @@ paper_TC). Usage: python fig_reach.py <reach_curve.csv> <font dir with Vazirmatn
 import sys
 from pathlib import Path
 
-import arabic_reshaper
 import matplotlib
 import pandas as pd
-from bidi.algorithm import get_display
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -26,11 +24,14 @@ FA = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
 
 
 def fa(s: str) -> str:
+    # the thesis writes the ezafe after heh without hamza (شبکه گراف, not شبکۀ گراف)
+    s = s.translate(FA).replace("ۀ", "ه").replace("هٔ", "ه")
     # Matplotlib >= 3.11 shapes and orders right-to-left text itself (libraqm); older versions need reshaping
-    s = s.translate(FA)
     if tuple(int(v) for v in matplotlib.__version__.split(".")[:2]) >= (3, 11):
         return s
-    return get_display(arabic_reshaper.reshape(s.replace("ۀ", "هٔ")))
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    return get_display(arabic_reshaper.reshape(s))
 
 
 def tick(fmt):
@@ -39,7 +40,7 @@ def tick(fmt):
 
 d = pd.read_csv(CSV, encoding="utf-8-sig")
 COL = {"SLX-OLS": "#2a78d6", "SLX-GBM": "#e8663a", "SLX-RF": "#2a9d8f"}
-NAME = {"SLX-OLS": "وقفۀ مکانی، حداقل مربعات", "SLX-GBM": "وقفۀ مکانی، تقویت گرادیانی", "SLX-RF": "وقفۀ مکانی، جنگل تصادفی"}
+NAME = {"SLX-OLS": "وقفه مکانی، حداقل مربعات", "SLX-GBM": "وقفه مکانی، تقویت گرادیانی", "SLX-RF": "وقفه مکانی، جنگل تصادفی"}
 fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6))
 for ax, metric, ylab in ((axes[0], "spearman", "همبستگی رتبه‌ای اسپیرمن"), (axes[1], "pr_auc", "سطح زیر منحنی دقت–بازیابی")):
     for fam, c in COL.items():
@@ -68,7 +69,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 handles = [Line2D([], [], color=c, lw=1.6) for c in COL.values()] + [
     Line2D([], [], color="#7b3fb5", marker="o", ls="none", ms=6), Line2D([], [], color=MUTED, marker="o", ls="none", ms=6),
     Line2D([], [], color=INK2, lw=1.4, ls="-", marker="o", ms=3.5), Line2D([], [], color=INK2, lw=1.4, ls="--", marker="s", ms=3.5)]
-labels = [fa(n) for n in NAME.values()] + [fa("شبکۀ گراف سه‌لایه (میانگین پنج بذر؛ خط: بازۀ تک‌بذرها)"),
+labels = [fa(n) for n in NAME.values()] + [fa("شبکه گراف سه‌لایه (میانگین پنج بذر؛ خط: بازه تک‌بذرها)"),
                                           fa("پرسپترون چندلایه، بدون همسایگی"), fa("۱۴۰۲"), fa("۱۴۰۳")]
 fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.17), fontsize=7.8, columnspacing=1.2,
            handlelength=2.2)

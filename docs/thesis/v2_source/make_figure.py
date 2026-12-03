@@ -34,6 +34,8 @@ for i, (title, cols, rows) in enumerate(C.FIGURE_PANELS):
     parts.append(f'<h2 class="{"second" if i else ""}">({html.escape(title)}</h2><table><thead><tr>{head}</tr></thead>'
                  f"<tbody>{body}</tbody></table>")
 legend = "".join(f'<span style="margin:0 16px">{html.escape(s.strip())}</span>' for s in C.FIGURE_LEGEND.split("      "))
-OUT.write_text(f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>'
-               f'<div class="wrap">{"".join(parts)}<div class="legend">{legend}</div></div></body></html>', encoding="utf-8")
+page = (f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>'
+        f'<div class="wrap">{"".join(parts)}<div class="legend">{legend}</div></div></body></html>')
+# the thesis writes the ezafe after heh without hamza (لایه پیش‌بینی, not لایۀ پیش‌بینی)
+OUT.write_text(page.replace("ۀ", "ه").replace("هٔ", "ه"), encoding="utf-8")
 print(OUT)
