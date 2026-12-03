@@ -4,7 +4,7 @@
   python apply_guide_format.py <unpacked docx dir>
 
 The guide (sections 5-2 to 5-6) and what this script sets:
-  page      margins top and bottom 3 cm, right 4 cm, left 2.5 cm in every section (text width 14.5 cm); tables and
+  page      margins top and bottom 3 cm, right and left 2.5 cm in every section (text width 16 cm); tables and
             pictures wider than that are scaled down
   type      body B Nazanin 14 / Times New Roman 12, line spacing 1.2 (tables, the cover and form pages stay single);
             headings 18 / 16 / 14, bold, black, 30 pt before and 24 pt after; captions 12, black, upright;
@@ -15,7 +15,8 @@ The guide (sections 5-2 to 5-6) and what this script sets:
             (Persian digits keep their written order in a left-to-right line)
   spacing   about 30 pt between the text and figures, tables and equations; the abstracts stay on one page (single
             spaced, as the cover and form pages)
-  lists     table of contents: sections 4 and subsections 8 characters in from the right
+  lists     table of contents: sections 4 and subsections 8 characters in from the right; the empty paragraphs before
+            the headings of the lists of figures, tables and abbreviations cannot open an empty page
 The table of contents and the lists of figures and tables are rebuilt afterwards (tocfix_v2.py structure).
 """
 import re
@@ -26,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "v2_source"))
 from docxutil import body_elems, esc, ptext  # noqa: E402
 
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-TEXT_W = 11906 - 2268 - 1418                    # A4 width minus the right and left margins (twips)
+TEXT_W = 11906 - 1418 - 1418                    # A4 width minus the right and left margins (twips)
 MAX_EMU = TEXT_W * 635
 PPR_ORDER = ["pStyle", "keepNext", "keepLines", "pageBreakBefore", "framePr", "widowControl", "numPr", "suppressLineNumbers",
              "pBdr", "shd", "tabs", "suppressAutoHyphens", "kinsoku", "wordWrap", "overflowPunct", "topLinePunct",
@@ -163,7 +164,7 @@ def numbering(n):
 def margins(x):
     def one(m):
         t = m.group(0)
-        for k, v in (("top", 1701), ("bottom", 1701), ("right", 2268), ("left", 1418)):
+        for k, v in (("top", 1701), ("bottom", 1701), ("right", 1418), ("left", 1418)):
             t = re.sub(rf'w:{k}="\d+"', f'w:{k}="{v}"', t)
         return t
     x, k = re.subn(r"<w:pgMar [^>]*/>", one, x)
@@ -366,6 +367,20 @@ def main(D):
                 and not re.search(r"<w:drawing|<w:sectPr|<w:bookmark", P[n]) and E[n + 1][2] == "p"):
             new[n] = ""
             new[n + 1] = set_ppr(new.get(n + 1, P[n + 1]), pageBreakBefore="<w:pageBreakBefore/>")
+    # the headings of the lists of figures, tables and abbreviations open with a page break, after the field end of the
+    # list before them (and, after the contents, an empty paragraph). When that list fills its last page to the
+    # bottom, these empty paragraphs move to a page of their own and the break leaves it blank: the empty paragraph
+    # goes and the field-end paragraph is one point high
+    for i in range(len(P)):
+        if ptext(P[i]).strip() in ("فهرست اشکال", "فهرست جداول", "فهرست اختصارها") and 'w:type="page"' in P[i]:
+            j = i - 1
+            while E[j][2] == "p" and not ptext(P[j]).strip():
+                assert not re.search(r"<w:drawing|<w:sectPr|<w:bookmark|<w:br ", P[j]), j
+                if 'w:fldCharType="end"' in P[j]:
+                    new[j] = spacing(new.get(j, P[j]), before=0, after=0, line=20, lineRule="exact")
+                else:
+                    new[j] = ""
+                j -= 1
     # list entries: dot leader at the same place as in the styles
     for i in range(len(P)):
         if sty[i] in ("TOC1", "TOC2", "TOC3", "TableofFigures"):
