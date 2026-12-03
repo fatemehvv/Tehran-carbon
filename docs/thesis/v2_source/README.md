@@ -1,6 +1,6 @@
 # نسخهٔ دوم پایان‌نامه (`thesis_v2_chapters_1-5.docx`)
 
-> **اصلاح‌های بازبینی (آذر ۱۴۰۵).** پس از ساختن این نسخه، اصلاح‌های بازبینی فصل‌های ۳ و ۴ (پرسش‌های اول و دوم) با `docs/thesis/review/source/apply_fixes.py` روی همین فایل اعمال شدند. فهرست و دلیل هر اصلاح در `docs/thesis/review/issues.md` آمده است. یکی از اصلاح‌ها منبع تازهٔ [157] است (بارث و بوریبونسومسین ۲۰۰۸، برای منحنی مصرف سوخت بر حسب سرعت در بخش ۳-۴-۵). منابع ۱۵۷ تا ۱۶۶ یک شماره جلو رفتند و شمار منابع ۱۶۷ شد. `references_notes_v2.md` و `references_v2.ris` هم به‌روز شدند. سپس با `docs/thesis/review/source/apply_proposal.py` با پروپوزال هماهنگ شد: دانشکده و رشته (مهندسی صنایع، سیستم‌های اطلاعاتی)، عنوان مصوب، هدف‌ها، فرضیه‌ها و پرسش‌های عین پروپوزال در فصل ۱، و جدول تازهٔ ۳ «تفاوت روش این پژوهش با طرح تحقیق مصوب» در بخش ۳-۳. با این جدول، جدول‌های ۳ تا ۲۸ پیشین ۴ تا ۲۹ شدند. در پایان، `docs/thesis/review/source/simplify_supp.py` بخش‌های تکمیلی ۳-۴-۱۴ و ۴-۲-۹ را کوتاه کرد و جزئیاتشان را به پیوست الف برد؛ جدول آزمون‌های آماری (جدول ۲۲ پیشین) جدول ۲۹ شد و جدول‌های ۲۳ تا ۲۹ پیشین ۲۲ تا ۲۸ شدند. برای ساختن دوباره، پس از گام ۶ پایین، گام‌های ۷ و ۸ را هم اجرا کنید.
+> **اصلاح‌های بازبینی (آذر ۱۴۰۵).** پس از ساختن این نسخه، اصلاح‌های بازبینی فصل‌های ۳ و ۴ (پرسش‌های اول و دوم) با `docs/thesis/review/source/apply_fixes.py` روی همین فایل اعمال شدند. فهرست و دلیل هر اصلاح در `docs/thesis/review/issues.md` آمده است. یکی از اصلاح‌ها منبع تازهٔ [157] است (بارث و بوریبونسومسین ۲۰۰۸، برای منحنی مصرف سوخت بر حسب سرعت در بخش ۳-۴-۵). منابع ۱۵۷ تا ۱۶۶ یک شماره جلو رفتند و شمار منابع ۱۶۷ شد. `references_notes_v2.md` و `references_v2.ris` هم به‌روز شدند. سپس با `docs/thesis/review/source/apply_proposal.py` با پروپوزال هماهنگ شد: دانشکده و رشته (مهندسی صنایع، سیستم‌های اطلاعاتی)، عنوان مصوب، هدف‌ها، فرضیه‌ها و پرسش‌های عین پروپوزال در فصل ۱، و جدول تازهٔ ۳ «تفاوت روش این پژوهش با طرح تحقیق مصوب» در بخش ۳-۳. با این جدول، جدول‌های ۳ تا ۲۸ پیشین ۴ تا ۲۹ شدند. در پایان، `docs/thesis/review/source/simplify_supp.py` بخش‌های تکمیلی ۳-۴-۱۴ و ۴-۲-۹ را کوتاه کرد و جزئیاتشان را به پیوست الف برد؛ جدول آزمون‌های آماری (جدول ۲۲ پیشین) جدول ۲۹ شد و جدول‌های ۲۳ تا ۲۹ پیشین ۲۲ تا ۲۸ شدند. پس از آن، اصلاح‌های بازبینی بخش به بخش (مقایسهٔ متن با کد) با `docs/thesis/review/source/apply_steps.py` اعمال می‌شوند. برای ساختن دوباره، پس از گام ۶ پایین، گام‌های ۷ تا ۹ را هم اجرا کنید.
 
 فایل `docs/thesis/thesis_v2_chapters_1-5.docx` نسخهٔ تازهٔ پایان‌نامه است و فایل‌های پیشین (`thesis_chapters_2-5.docx`، `thesis_chapters_3-5.docx` و `thesis_chapters_3-5_RQ1-RQ2.docx`) از ۳ دسامبر ۲۰۲۶ از پوشه پاک شده‌اند و فقط در تاریخچهٔ git (کامیت `7af3286`) هستند. پایهٔ آن همان فایل کامل فصل‌های ۳ تا ۵ با اصلاح‌های داوری است (گام ۱ و ۲ پایین)، به‌علاوهٔ:
 
@@ -53,6 +53,12 @@ python ../docs/thesis/review/source/apply_fixes.py fixed
 # 8) هماهنگی با پروپوزال و انتقال جزئیات بخش‌های تکمیلی به پیوست الف، سپس فهرست‌ها و شمارهٔ صفحه از نو
 python ../docs/thesis/review/source/apply_proposal.py fixed
 python ../docs/thesis/review/source/simplify_supp.py fixed
+python ../docs/thesis/v2_source/tocfix_v2.py structure fixed
+(cd fixed && zip -qXrD ../fixed.docx .) && soffice --headless --convert-to pdf fixed.docx
+python ../docs/thesis/v2_source/tocfix_v2.py pages fixed fixed.pdf
+rm fixed.docx thesis_v2_chapters_1-5.docx && (cd fixed && zip -qXrD ../thesis_v2_chapters_1-5.docx .)
+# 9) اصلاح‌های بازبینی بخش به بخش (issues.md، بخش «ب۴»)، سپس شمارهٔ صفحه از نو
+python ../docs/thesis/review/source/apply_steps.py fixed
 python ../docs/thesis/v2_source/tocfix_v2.py structure fixed
 (cd fixed && zip -qXrD ../fixed.docx .) && soffice --headless --convert-to pdf fixed.docx
 python ../docs/thesis/v2_source/tocfix_v2.py pages fixed fixed.pdf
