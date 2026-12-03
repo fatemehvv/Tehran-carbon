@@ -1,0 +1,48 @@
+{
+  "year": 1402,
+  "options": {
+    "year_specific_transport": true,
+    "scale_od_to_total_trips": true,
+    "statistical_counties": true,
+    "calibrate_peak": true,
+    "alpha_energy_basis": true,
+    "commercial_excl_industrial": true,
+    "gasoline_1402_rule": "national_115.4",
+    "net_generation_1402_rule": "gross_x_net_ratio"
+  },
+  "core_total_Mt": 39.488,
+  "metro_total_Mt": 50.168,
+  "L1_CORE_total_Mt": 39.97,
+  "inside_22_districts_Mt": 31.337,
+  "by_sector_inside_22_districts_Mt": {
+    "buildings_residential": 14.529,
+    "buildings_commercial": 2.865,
+    "industry": 1.384,
+    "power_plants_CORE": 1.111,
+    "road_transport": 11.449
+  },
+  "closure_alpha": 0.581,
+  "closure_alpha_raw": 0.581,
+  "closure_alpha_by_fuel_economy_L100km": {
+    "8.0": 0.494,
+    "9.5": 0.581,
+    "11.0": 0.668,
+    "12.5": 0.756
+  },
+  "peak_factor": 0.0407,
+  "assignment_relative_gap": 0.0059,
+  "modelled_peak_speed_kmh": 17.4,
+  "reported_district_peak_speed_mean": 24.1,
+  "district_speed_spearman": 0.65,
+  "district_speed_mean_abs_pct_error": 0.476,
+  "zones": 88,
+  "links": 59175,
+  "buildings_off_grid_Mt": 0.0,
+  "off_grid_by_sector_Mt": {
+    "buildings_residential": 0.0,
+    "buildings_commercial": 0.0,
+    "industry": 0.451,
+    "road_transport": 0.031
+  },
+  "power_plants_CORE_off_grid_Mt": 0.0
+}

@@ -1,0 +1,122 @@
+{
+  "year": 1403,
+  "monte_carlo_draws": 10000,
+  "grid_ef_t_per_MWh_central": 0.528,
+  "grid_ef_delivered_t_per_MWh": 0.589,
+  "ng_ef_t_per_Mm3": 1935.5,
+  "gasoline_kg_per_L": 2.272,
+  "diesel_kg_per_L": 2.676,
+  "odiac_22districts_annualised_Mt": 30.34,
+  "monthly_shape_correlation": {
+    "this_study": {
+      "this_study": 1.0,
+      "EDGAR": 0.97,
+      "ODIAC": -0.68
+    },
+    "EDGAR": {
+      "this_study": 0.97,
+      "EDGAR": 1.0,
+      "ODIAC": -0.75
+    },
+    "ODIAC": {
+      "this_study": -0.68,
+      "EDGAR": -0.75,
+      "ODIAC": 1.0
+    }
+  },
+  "parameters": {
+    "ng_ncv_MJ_m3": [
+      34.5,
+      33.0,
+      37.0
+    ],
+    "ng_ef_kg_GJ": [
+      56.1,
+      54.3,
+      58.3
+    ],
+    "gas_ncv_MJ_kg": [
+      44.3,
+      42.5,
+      44.8
+    ],
+    "gas_density_kg_L": [
+      0.74,
+      0.72,
+      0.76
+    ],
+    "gas_ef_kg_GJ": [
+      69.3,
+      67.5,
+      73.0
+    ],
+    "dsl_ncv_MJ_kg": [
+      43.0,
+      41.4,
+      43.3
+    ],
+    "dsl_density_kg_L": [
+      0.84,
+      0.82,
+      0.86
+    ],
+    "dsl_ef_kg_GJ": [
+      74.1,
+      72.6,
+      74.8
+    ],
+    "fo_ncv_MJ_kg": [
+      40.4,
+      39.8,
+      41.7
+    ],
+    "fo_density_kg_L": [
+      0.96,
+      0.94,
+      0.99
+    ],
+    "fo_ef_kg_GJ": [
+      77.4,
+      75.5,
+      78.8
+    ],
+    "gasoline_province_ML_day": [
+      21.0,
+      20.0,
+      22.3
+    ],
+    "gasoline_core_share": [
+      0.73,
+      0.71,
+      0.75
+    ],
+    "bus_litres_diesel_share": [
+      1.0,
+      0.9,
+      1.0
+    ],
+    "heavy_diesel_other_kt": [
+      790.0,
+      474.0,
+      1106.0
+    ],
+    "grid_loss_share": [
+      0.1032,
+      0.0932,
+      0.1132
+    ],
+    "liquid_fuels_scale": [
+      1.0,
+      0.6,
+      1.2
+    ]
+  },
+  "weather_fallback_1403": false,
+  "national_power": {
+    "gas_Mm3": 73533.0,
+    "fo_ML": 8983.0,
+    "gasoil_ML": 12642.0,
+    "net_GWh": 384701.0
+  },
+  "national_power_source": "F078 row *1403 (incl. non-MoE) ; F079 net 384,701 GWh"
+}

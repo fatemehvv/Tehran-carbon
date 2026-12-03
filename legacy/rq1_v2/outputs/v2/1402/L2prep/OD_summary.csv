@@ -1,0 +1,16 @@
+,value
+year,1402.0
+trips_sheet,1402.0
+beta_per_km,0.131
+circuity,1.3
+target_trip_km,9.48
+mean_trip_km,9.489231641807537
+resident_trips_M,8.316896
+od_total_trips_M,20.27
+od_scale,2.4372073427394065
+share_private_car,0.4857
+share_taxi_app,0.1986
+share_motorcycle,0.0707
+VKT_typical_day_private_car,66730574.65485245
+VKT_typical_day_taxi_app,23875037.287722837
+VKT_typical_day_motorcycle,12362648.622114837
