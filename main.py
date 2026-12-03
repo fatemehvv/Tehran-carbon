@@ -6,6 +6,7 @@
     python main.py train     --exp rq1_ablation_v1 [--set train.lr=1e-3] [--smoke] [--variant 3]
     python main.py train     --resume <run_id>                  continue an interrupted run
     python main.py train     --exp rq3_policy_v1                RQ3: RL agent vs static policies (kind: rl)
+    python main.py train     --exp rq3_daily_residual_v1        RQ3 final design: residual agent (docs/design_rq3_residual.md)
     python main.py inventory --exp inv_l1_v1                    L1 sector totals (IPCC + Monte Carlo)
     python main.py evaluate  --hypothesis H1                    pre-registered decision rule on finished runs
     python main.py analyze   districts --exp rq2_sage_v1 rq2_base_slx_gbm_v1   district classes vs RQ1 (kappa)

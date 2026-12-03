@@ -9,6 +9,9 @@ Daily design (rl.temporal = daily; docs/preregistration_rq3_daily.md): one step 
 weather (rl.daily.weather_features of the frozen daily model's dataset) and the exposure term is weighted by the day's
 observed pollution severity (city mean of the daily NO2 relative to the year's mean; days without a retrieval take the
 mean of their month).
+Residual design (agent.residual; docs/design_rq3_residual.md, experiment rq3_daily_residual_v1, the final RQ3 design):
+the agent corrects the best tuned static policy of the training year (ResidualEnv), here only its daily intensity, and
+is trained with a potential-based budget price (BudgetShaping); evaluation uses the unshaped reward.
 Outputs: preds/returns_<a>to<b>.npz (names, returns (P, K), components (P, K, 4), mean levers of every step),
 tuned.json (tuned static policy per family and training year), metrics.json (mean returns).
 """

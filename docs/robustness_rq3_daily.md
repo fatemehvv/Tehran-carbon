@@ -1,5 +1,12 @@
 # RQ3 daily design: robustness checks after H3d (NOT pre-registered)
 
+> **Status (2026-12-03).** This is the second, earlier version of the RQ3 agent (thesis Appendix B). Its lessons (the
+> hotkm rule is a strong competitor; an agent trained from scratch spends its budget early, even with gamma = 1) led to
+> the final design, a residual agent that starts from the best static rule and is trained with a budget price:
+> `docs/design_rq3_residual.md`. That agent beat every static policy, hotkm included (H3r supported; results in
+> `docs/results/README_rq3_residual.md`). The text below is unchanged. The figures and tables it names (`fig08`-`fig11`,
+> `t07`, `t10`) now show the final agent; the versions described here are in git history (commit `80ba4eb`).
+
 Written 2026-11-01, **after** the H3d result (supported) and **before** these runs. The H3d verdict stays as it is;
 these checks are reported as robustness checks only.
 

@@ -1,4 +1,5 @@
-"""Pre-registered decision rules of RQ3 (config: hypotheses.H3 / H4 with kind: policy; docs/preregistration_rq3.md).
+"""Decision rules of RQ3 and RQ4 (config: hypotheses with kind: policy): H3 / H4 (docs/preregistration_rq3.md), H3d and
+its variants (docs/preregistration_rq3_daily.md), H3r / H4r (final design, docs/design_rq3_residual.md).
 
 Both use the transfers of the latest run of the experiment (agent and static policies tuned on year a, evaluated on
 year b != a). Episode returns are paired across policies (common random numbers), so the bootstrap resamples episodes.

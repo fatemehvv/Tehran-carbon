@@ -25,8 +25,16 @@ WIDTH = 6.3                                         # inches, A4 text width
 YEARS = ["1402", "1403"]
 POLICY_LABEL = {"none": "No action", "uniform": "Uniform", "winter": "Winter only", "hotspot": "Hotspot (by NO2)",
                 "calm": "Calm days", "hotkm": "Hotspot (by car-km)"}
-POLICY_COLOR = {"RL (gamma 0.99)": SERIES[0], "RL (gamma 0.999)": SERIES[2], "RL (gamma 1)": SERIES[6],
-                "Hotspot (by car-km)": SERIES[1], "Hotspot (by NO2)": SERIES[3], "Winter only": MUTED}
+POLICY_COLOR = {"RL (residual)": SERIES[0], "Hotspot (by car-km)": SERIES[1], "Hotspot (by NO2)": SERIES[3],
+                "Winter only": MUTED}
+FINAL_RQ3 = "rq3_daily_residual_v1"     # final RQ3 experiment (thesis 3-4-15 to 3-4-17); earlier versions: Appendix B
+RQ3_HYPOTHESES = [("H3", "RQ3 monthly (earlier version, Appendix B)"), ("H4", "RQ4 monthly (earlier version, Appendix B)"),
+                  ("H3d", "RQ3 daily from scratch (earlier version, Appendix B)"),
+                  ("H3d_robust", "RQ3 daily from scratch vs car-km rule (Appendix B)"),
+                  ("H3d_g0999", "RQ3 daily from scratch, gamma 0.999 (Appendix B)"),
+                  ("H3d_g1", "RQ3 daily from scratch, gamma 1 (Appendix B)"),
+                  ("H3r", "RQ3 residual agent vs best static (final)"),
+                  ("H4r", "RQ4 risk of simulation screening, CVaR10 (final)")]
 
 
 def _emphasis(policy: str) -> str:
@@ -224,7 +232,9 @@ class ThesisFigures:
         self.save(fig, "fig04_receptive_field")
 
     def fig05_hypotheses(self):
-        """Forest plot of the PR-AUC hypotheses (RQ1, RQ2) and the table of every verdict."""
+        """Forest plot of the PR-AUC hypotheses (RQ1, RQ2) and the table of every verdict (RQ3/RQ4 included)."""
+        for h in ("H1", "H2"):
+            self.folder(f"hypothesis_{h}")            # without the RQ1/RQ2 decisions the table would be partial: skip
         spec = [("H1", "RQ1 fusion vs best single domain"), ("H1c", "RQ1 fusion, confirmatory 1404"),
                 ("H2", "RQ2 GNN vs best traditional"), ("H2c", "RQ2 GNN, confirmatory 1404"),
                 ("H2c_robust", "RQ2 GNN vs best of all, 1404 (not pre-reg.)"), ("H2b", "RQ2b daily GNN with wind")]
@@ -239,15 +249,7 @@ class ThesisFigures:
                 rows.append(dict(hypothesis=h, label=label, test=r.test, delta=r.delta, ci_low=r.ci_low,
                                  ci_high=r.ci_high, verdict=verdict))
         t = pd.DataFrame(rows)
-        for h in ["H3", "H4", "H3d", "H3d_robust", "H3d_g0999", "H3d_g1"]:
-            try:
-                d = self.decision(h)
-            except FileNotFoundError:
-                continue
-            verdict = json.loads((self.folder(f"hypothesis_{h}") / f"{h}_decision.json").read_text())["verdict"]
-            for r in d.itertuples():
-                rows.append(dict(hypothesis=h, label="RQ3 policy", test=r.test, delta=r.delta, ci_low=r.ci_low,
-                                 ci_high=r.ci_high, verdict=verdict, reference=getattr(r, "reference", "")))
+        rows += self.rq3_hypothesis_rows()
         self.table(pd.DataFrame(rows).round(4), "t05_hypotheses")
         t = t[t.ci_low.notna()]                       # the tests with a bootstrap interval (CV years, 1404)
         fig, ax = self.plt.subplots(figsize=(WIDTH, 3.2))
@@ -266,6 +268,20 @@ class ThesisFigures:
                   loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, title="verdict", title_fontsize=8)
         ax.set_title("RQ1 / RQ2 decision rules (positive = hypothesis direction)", loc="left")
         self.save(fig, "fig05_hypotheses")
+
+    def rq3_hypothesis_rows(self) -> list[dict]:
+        """the RQ3/RQ4 decisions (return differences, not PR-AUC): the earlier versions and the final residual agent"""
+        rows = []
+        for h, label in RQ3_HYPOTHESES:
+            try:
+                d = self.decision(h)
+            except FileNotFoundError:
+                continue
+            verdict = json.loads((self.folder(f"hypothesis_{h}") / f"{h}_decision.json").read_text())["verdict"]
+            for r in d.itertuples():
+                rows.append(dict(hypothesis=h, label=label, test=r.test, delta=r.delta, ci_low=r.ci_low,
+                                 ci_high=r.ci_high, verdict=verdict, reference=getattr(r, "reference", "")))
+        return rows
 
     def fig06_maps_1404(self):
         """Observed vs predicted mean z on the held-out year 1404 and the agreement of the two hotspot maps."""
@@ -342,26 +358,21 @@ class ThesisFigures:
 
     # ------------------------------------------------------------------ RQ3 daily
     def daily_policies(self, a: str, b: str) -> list[dict]:
-        """Tuned static policies (of the robustness run when it exists) and every RL variant on transfer a -> b."""
-        base = "rq3_daily_robust_v1" if not self.runs("rq3_daily_robust_v1").empty else "rq3_daily_v1"
+        """Tuned static policies and the residual RL agent (per-episode mean of its seeds, as in the thesis scorecard)
+        of the final RQ3 run on transfer a -> b. The earlier agents (Appendix B) are not shown."""
         out = []
-        f = self.folder(base)
+        f = self.folder(FINAL_RQ3)
         tuned = json.loads((f / "tuned.json").read_text())[a]
+        base = json.loads((f / "residual_base.json").read_text())[a]
         z = np.load(f / "preds" / f"returns_{a}to{b}.npz")
         names = list(z["names"])
         for fam, name in tuned.items():
             i = names.index(name)
             out.append(dict(policy=POLICY_LABEL.get(fam, fam), detail=name, returns=z["returns"][i],
                             comp=z["components"][i], act=z["actions"][i]))
-        rl_runs = [(base, "RL (gamma 0.99)"), ("rq3_daily_g0999_v1", "RL (gamma 0.999)"), ("rq3_daily_g1_v1", "RL (gamma 1)")]
-        for exp, label in rl_runs:
-            if self.runs(exp).empty:
-                continue
-            g = self.folder(exp)
-            zz = np.load(g / "preds" / f"returns_{a}to{b}.npz")
-            rl = zz["families"] == "rl"
-            out.append(dict(policy=label, detail=f"PPO, {rl.sum()} seeds", returns=zz["returns"][rl].mean(0),
-                            comp=zz["components"][rl].mean(0), act=zz["actions"][rl].mean(0)))
+        rl = z["families"] == "rl"
+        out.append(dict(policy="RL (residual)", detail=f"PPO residual on {base}, {rl.sum()} seeds",
+                        returns=z["returns"][rl].mean(0), comp=z["components"][rl].mean(0), act=z["actions"][rl].mean(0)))
         return out
 
     def fig08_daily_returns(self):
@@ -388,7 +399,7 @@ class ThesisFigures:
             ax.grid(axis="y", visible=False)
             ax.set_title(f"train {k[:4]} -> test {k[-4:]}", loc="left")
             ax.set_xlabel("mean episode return (30 episodes)")
-        fig.suptitle("RQ3 daily: annual return of each policy under the 30-day restriction budget", x=0.02,
+        fig.suptitle("RQ3: annual return of each tuned policy and the residual agent, 30-day restriction budget", x=0.02,
                      ha="left", fontsize=9, y=1.04)
         self.save(fig, "fig08_daily_returns")
 
@@ -397,7 +408,7 @@ class ThesisFigures:
         from ..experiments.policy_search import PolicySearch
         from ..experiments.response import FrozenResponseModel
         from ..rl.city import CityTransport
-        f = self.folder("rq3_daily_v1")
+        f = self.folder(FINAL_RQ3)
         cfg = yaml.safe_load((f / "config.yaml").read_text(encoding="utf-8"))
         ps = PolicySearch(cfg, None)
         ps.frozen = FrozenResponseModel(cfg, cfg["rl"]["response_experiment"], lambda *a: None)
@@ -411,10 +422,9 @@ class ThesisFigures:
         a1.plot(days, sev, color=INK2, lw=0.8)
         a1.axhline(1, color=MUTED, lw=0.8)
         a1.set_ylabel("NO2 severity\n(day / year mean)")
-        a1.set_title("RQ3 daily, test year 1403: pollution severity and cumulative use of the restriction budget",
+        a1.set_title("RQ3, train 1402 -> test 1403: pollution severity and cumulative use of the restriction budget",
                      loc="left")
-        show = ["RL (gamma 0.99)", "RL (gamma 0.999)", "RL (gamma 1)", "Hotspot (by car-km)", "Hotspot (by NO2)",
-                "Winter only"]
+        show = ["RL (residual)", "Hotspot (by car-km)", "Hotspot (by NO2)", "Winter only"]
         rows = []
         for name in show:
             p = next((q for q in pols if q["policy"] == name), None)
@@ -424,9 +434,10 @@ class ThesisFigures:
             a2.plot(days, used, color=POLICY_COLOR[name], lw=2 if name.startswith("RL") else 1.4,
                     ls="-" if name.startswith("RL") else "--", label=name)
             day = p["act"][:len(sev), :p["act"].shape[1] // 2].mean(1)
-            top = sev >= np.quantile(sev, 0.9)
+            top, high = sev >= np.quantile(sev, 0.9), sev > np.median(sev)
             rows.append(dict(policy=name, budget_days=used[-1],
                              **{f"used_by_month_{m}": used[month == m][-1] for m in (3, 6, 9, 12)},
+                             share_on_above_median_severity_days=day[high].sum() / max(day.sum(), 1e-12),
                              share_on_top10pct_severity_days=day[top].sum() / max(day.sum(), 1e-12),
                              corr_with_severity=np.corrcoef(day, sev)[0, 1] if day.std() > 0 else np.nan))
         self.table(pd.DataFrame(rows).round(3), "t07_daily_timing")
@@ -443,13 +454,14 @@ class ThesisFigures:
         """Mean restriction of each district: the RL agent vs the two hotspot rules (test year 1403)."""
         from ..data.graphs import ODOperator
         from ..data.grid import Grid
-        f = self.folder("rq3_daily_v1")
+        f = self.folder(FINAL_RQ3)
         cfg = yaml.safe_load((f / "config.yaml").read_text(encoding="utf-8"))
         rcfg = yaml.safe_load((self.folder(cfg["rl"]["response_experiment"]) / "config.yaml").read_text(encoding="utf-8"))
         grid = Grid(rcfg)
         F, ids = ODOperator.district_fractions(rcfg, grid.n)
         pols = {p["policy"]: p for p in self.daily_policies("1402", "1403")}
-        show = [n for n in ["RL (gamma 0.99)", "Hotspot (by car-km)", "Hotspot (by NO2)"] if n in pols]
+        show = [n for n in ["RL (residual)", "Hotspot (by car-km)", "Hotspot (by NO2)"] if n in pols]
+        vmax = np.ceil(20 * max(pols[n]["act"][:, :pols[n]["act"].shape[1] // 2].mean(0).max() for n in show)) / 20
         owner = np.where(F.sum(1) > 0, F.argmax(1), -1)
         rr, cc = np.nonzero(owner.reshape(grid.H, grid.W) >= 0)
         r0, r1, c0, c1 = rr.min(), rr.max() + 1, cc.min(), cc.max() + 1          # crop to the 22 districts
@@ -462,7 +474,7 @@ class ThesisFigures:
             r = act[:, :act.shape[1] // 2].mean(0)
             rows.append(dict(policy=name, **{d: round(float(v), 4) for d, v in zip(ids, r)}))
             field = np.where(owner >= 0, r[np.maximum(owner, 0)], np.nan).reshape(grid.H, grid.W)[r0:r1, c0:c1]
-            im = ax.imshow(field, cmap=cmap, vmin=0, vmax=0.1, interpolation="nearest")
+            im = ax.imshow(field, cmap=cmap, vmin=0, vmax=vmax, interpolation="nearest")
             ax.set_title(name, loc="left", fontsize=8)
             ax.grid(False)
             ax.set_xticks([])
@@ -495,7 +507,7 @@ class ThesisFigures:
         s = s.sort_values("return_mean", ascending=False)
         self.table(t.round(3), "t09_scorecard_by_transfer")
         self.table(s.round(3), "t10_scorecard")
-        LABEL_AT = {"RL (gamma 1)": (-6, 5, "right"), "RL (gamma 0.999)": (6, -11, "left"),
+        LABEL_AT = {"RL (residual)": (6, -13, "left"), "Hotspot (by car-km)": (6, 4, "left"),
                     "Winter only": (-6, 5, "right"), "Calm days": (6, 5, "left"),
                     "Uniform": (5, -12, "left")}                                              # clear of the neighbours
         fig, ax = self.plt.subplots(figsize=(WIDTH * 0.75, 3.0))

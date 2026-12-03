@@ -3,13 +3,20 @@
 **همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانهٔ کاهش ردپای کربن در تهران**
 (پایان‌نامهٔ کارشناسی ارشد، فاطمه وفائیان؛ استاد راهنما: دکتر وحید خطیبی)
 
-همهٔ پرسش‌های پژوهش در یک ریپو و با یک ساختار پیاده می‌شوند:
+همهٔ پرسش‌های پژوهش در یک ریپو و با یک ساختار پیاده می‌شوند. همهٔ آزمایش‌ها اجرا شده‌اند.
+- **خلاصهٔ فارسی نتایج:** `docs/results_summary_fa.md`
+- **متن پایان‌نامه:** `docs/thesis/thesis_v2_chapters_1-5.docx`
+- **شکل‌ها و جدول‌ها:** `docs/figures` و `docs/tables`
+- **داشبورد تصمیم‌یار:** `docs/dashboard/index.html`
 
-| پرسش | موضوع | وضعیت |
-|---|---|---|
-| RQ1 | معماری بهینهٔ همجوشی ترافیک/آلودگی/انرژی (early / late / gated + حذف حوزه‌ها) | کد آماده؛ پیش‌ثبت در `docs/preregistration_rq1.md` |
-| RQ2 | آیا GNN (SAGE / GCN / GAT) کانون‌ها را بهتر از مدل‌های سنتی پیدا می‌کند؟ | کد آماده |
-| RQ3 | یادگیری تقویتی برای مداخلات تطبیقی | طراحی در `docs/rq3_plan.md` |
+| پرسش | موضوع | طرح و پیش‌ثبت | حکم نهایی |
+|---|---|---|---|
+| RQ1 | معماری بهینهٔ همجوشی ترافیک/آلودگی/انرژی (early / late / gated + حذف حوزه‌ها) | `docs/preregistration_rq1.md`، `docs/preregistration_confirmatory_1404.md` | H1: پشتیبانی نشد؛ H1c (۱۴۰۴): جزئی |
+| RQ2 | آیا GNN (SAGE / GCN / GAT) کانون‌ها را بهتر از مدل‌های سنتی پیدا می‌کند؟ | `docs/preregistration_rq2.md`، `docs/preregistration_rq2b_daily.md`، `docs/preregistration_confirmatory_1404.md` | H2c (۱۴۰۴): پشتیبانی شد؛ برتری از شعاع دید می‌آید |
+| RQ3 | یادگیری تقویتی برای مداخلات تطبیقی | طرح نهایی: `docs/design_rq3_residual.md`؛ نسخه‌های پیشین: `docs/preregistration_rq3.md`، `docs/preregistration_rq3_daily.md` | H3r: پشتیبانی شد |
+| RQ4 | کدام سیاست‌ها عملیاتی‌اند؟ شبیه‌سازی پیش از اجرا ریسک را کم می‌کند؟ | همان آزمایش RQ3 | H4r: پشتیبانی شد |
+
+نتیجه‌ها و پوشه‌های اجرای نهایی RQ3: `docs/results/README_rq3_residual.md` و `docs/analysis/rq3_results/`.
 
 ## ساختار
 
@@ -20,7 +27,7 @@ data/raw/               داده‌های خام (داخل git نیست؛ فقط
 data/interim, processed کش‌ها (خودکار ساخته می‌شوند)
 runs/                   هر اجرا یک پوشه؛ runs/registry.csv = تاریخچهٔ همهٔ اجراها (داخل git)
 gee/                    اسکریپت‌های Google Earth Engine (NO2، AlphaEarth، NO2 روزانه)
-docs/                   پیش‌ثبت RQ1، طرح RQ3
+docs/                   پیش‌ثبت‌ها و طرح‌ها، خلاصهٔ نتایج، شکل‌ها و جدول‌ها، پایان‌نامه، داشبورد
 src/tehran_carbon/
   config.py             Config: خواندن فایل، inherits، sweep، --set، هش
   tracking.py           Run (پوشهٔ اجرا) و RunRegistry (تاریخچه، جلوگیری از تغییر آزمایش اجراشده)
@@ -35,7 +42,12 @@ src/tehran_carbon/
   experiments/          CrossValidation (CV مکانی + انتقال زمانی + مدل نهایی)
   evaluation/           metrics، BlockBootstrap، HypothesisTest
   inventory/l1.py       L1Inventory (IPCC Tier 1 + مونت‌کارلو)
+  rl/                   شبیه‌ساز ۲۲ منطقه (city، env: ماهانه/روزانه، عامل باقی‌مانده) و سیاست‌های ایستا و عامل
+  experiments/policy_search.py  آزمایش RQ3: تنظیم سیاست‌های ایستا، آموزش PPO و ارزیابی با اعداد تصادفی مشترک
+  evaluation/policy_tests.py    قاعده‌های تصمیم RQ3/RQ4 (H3، H3d، H3r، H4، H4r)؛ rq3_report.py: گزارش اجرای نهایی
   viz/maps.py           نقشهٔ مشاهده/پیش‌بینی و وزن حوزه‌ها
+  viz/figures.py        شکل‌ها و جدول‌های پایان‌نامه (docs/figures، docs/tables)
+  viz/dashboard.py      دادهٔ داشبورد (docs/dashboard/data.js)
 tests/                  pytest (روی سرور اجرا شود)
 ```
 
@@ -103,6 +115,13 @@ python main.py train --exp rq2_sage_random_v2     # و rq2_mlp_random_v2، rq2_b
 python main.py analyze response --exp rq2_sage_v2                       # مدل پاسخ برای RQ3
 python main.py analyze districts --exp rq2_sage_v2 rq2_base_slx_gbm_v1  # مقایسه با کلاس‌های DS در RQ1
 python main.py summarize --exp rq2_receptive_field_v2                   # جدول همهٔ اجراهای یک آزمایش
+
+python main.py train --exp rq3_daily_residual_v1  # RQ3 نهایی (docs/design_rq3_residual.md): ۳ بذر × ۲ سال، حدود ۴۰ دقیقه روی CPU
+python main.py evaluate --hypothesis H3r          # عامل در برابر بهترین سیاست ایستا
+python main.py evaluate --hypothesis H4r          # RQ4: CVaR سیاست غربال‌شده با شبیه‌سازی
+python main.py analyze rq3 --exp rq3_daily_residual_v1   # بذرها، زمان‌بندی بودجه، آزمون تطبیق‌پذیری
+python main.py figures                            # شکل‌ها و جدول‌های پایان‌نامه از اجراهای تمام‌شده
+python main.py dashboard                          # docs/dashboard/data.js
 
 python main.py runs --rq RQ1                      # تاریخچه
 python main.py train --resume <run_id>            # ادامهٔ اجرای قطع‌شده (foldهای تمام‌شده دوباره اجرا نمی‌شوند)

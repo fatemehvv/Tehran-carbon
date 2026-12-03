@@ -1,6 +1,14 @@
 # RQ3 (reinforcement learning): how it plugs into this repository
 
-Status: **design only**; nothing is implemented yet. The design follows the proposal (sections 4.13 and 17).
+Status: **historical planning note** (written before any RQ3 code). Everything below was implemented and run; this
+file is kept unchanged as the original plan. Where the work went next:
+- monthly design and H3 / H4: `docs/preregistration_rq3.md` (thesis Appendix B, first version);
+- daily design and H3d: `docs/preregistration_rq3_daily.md`, `docs/robustness_rq3_daily.md` (Appendix B, second version);
+- **final design** (residual agent on the best static rule, H3r / H4r, both supported): `docs/design_rq3_residual.md`,
+  results in `docs/results/README_rq3_residual.md` and `docs/analysis/rq3_results/`, summary in
+  `docs/results_summary_fa.md` (section 9-ب) and thesis chapter 4 (4-2-10, 4-2-11).
+
+The design follows the proposal (sections 4.13 and 17).
 
 ## Proposal
 
