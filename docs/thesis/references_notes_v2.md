@@ -2,6 +2,8 @@
 
 این فایل همۀ منابع فایل `thesis_v2_chapters_1-5.docx` را به ترتیب شمارۀ فعلی (نخستین ارجاع در متن، روش IEEE) نگه می‌دارد. «کجا» شمارۀ بخش‌هایی است که منبع در آن‌ها ارجاع شده است. برای منابعی که در نسخۀ نخست (پرسش‌های سوم و چهارم و مراجع پروپوزال) یا در این نسخه (نتایج شاخۀ `paper_TC`: شعاع دید، استنباط با بلوک‌های کم، کنترل نشت و مقاله‌های تازۀ گراف و NO₂) افزوده شدند، دلیل آوردن هم آمده است.
 
+> **گام ۱۴ (آذر ۱۴۰۵).** سه منبع یادگیری سیاست باقی‌مانده و شکل‌دهی پاداش اکنون نخستین بار در مرور ادبیات (۲-۳-۹) ارجاع می‌گیرند، پس به ترتیب نخستین ارجاع شمارهٔ تازه گرفتند: [165] تا [167] پیشین اکنون [128] تا [130] هستند و [128] تا [164] پیشین سه شماره جلو رفتند ([131] تا [167]). شمارهٔ پیشین هر منبع جابه‌جاشده زیر آن آمده است.
+
 منابعی که در متن نیستند: ابزارها و منابع داده (پای‌تورچ، پای‌تورچ جئومتریک، سایکیت‌لرن، جیم‌نیزیوم، استیبل‌بیس‌لاینز، گوگل ارث انجین، ویرز، لایۀ جهانی سکونتگاه، نقشۀ باز خیابان، ارا۵–لند) فقط در پاورقی نام برده می‌شوند؛ مقاله‌های ابزار OCO-2 و OCO-3 با اصلاح جدول ۲ کنار رفتند.
 
 **[1]** M. Reuter et al., "Towards monitoring localized CO2 emissions from space: co-located regional CO2 and NO2 enhancements observed by the OCO-2 and S5P satellites," Atmospheric Chemistry and Physics, vol. 19, no. 14, pp. 9371–9383, 2019.
@@ -461,145 +463,185 @@
 - کجا: ۲-۳-۹، ۲-۴، جدول ۱
 - چرا: ارزیابی یادگیری تقویتی با تعداد کم بذر؛ پشتوانۀ گزارش بازۀ اطمینان.
 
-**[128]** R. J. Lempert, D. G. Groves, S. W. Popper, and S. C. Bankes, "A general, analytic method for generating robust strategies and narrative scenarios," Management Science, vol. 52, no. 4, pp. 514–528, 2006.
+**[128]** T. Silver, K. Allen, J. Tenenbaum, and L. Kaelbling, "Residual policy learning," arXiv:1812.06298, 2018.
+- کجا: ۲-۳-۹، ۲-۴، ۳-۴-۱۷، ۴-۳-۴
+- چرا: یادگیری باقی‌مانده؛ عامل از یک سیاست سادهٔ موجود شروع می‌کند و فقط اصلاح آن را یاد می‌گیرد. پایهٔ طرح نهایی عامل پرسش سوم (افزوده در بازنویسی آذر ۱۴۰۵).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [165]
+
+**[129]** T. Johannink, S. Bahl, A. Nair, J. Luo, A. Kumar, M. Loskyll, J. A. Ojea, E. Solowjow, and S. Levine, "Residual reinforcement learning for robot control," in Proc. IEEE Int. Conf. Robotics and Automation (ICRA), 2019, pp. 6023–6029.
+- کجا: ۲-۳-۹، ۲-۴، ۳-۴-۱۷، ۴-۳-۴
+- چرا: نمونهٔ دوم یادگیری تقویتی باقی‌مانده روی یک کنترل‌گر دستی (افزوده در بازنویسی آذر ۱۴۰۵).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [166]
+
+**[130]** A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in Proc. 16th Int. Conf. Machine Learning (ICML), 1999, pp. 278–287.
+- کجا: ۲-۳-۹، ۳-۴-۱۷
+- چرا: شکل‌دهی پاداش مبتنی بر پتانسیل که سیاست بهینه را تغییر نمی‌دهد؛ پایهٔ «قیمت بودجه» در آموزش عامل (افزوده در بازنویسی آذر ۱۴۰۵).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [167]
+
+**[131]** R. J. Lempert, D. G. Groves, S. W. Popper, and S. C. Bankes, "A general, analytic method for generating robust strategies and narrative scenarios," Management Science, vol. 52, no. 4, pp. 514–528, 2006.
 - کجا: ۲-۳-۱۰
 - چرا: تصمیم‌گیری مقاوم در عدم قطعیت عمیق؛ پشتوانۀ سنجش سیاست‌ها روی دوره‌های با پارامترهای نامعلوم.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [128]
 
-**[129]** Y. Chow, A. Tamar, S. Mannor, and M. Pavone, "Risk-sensitive and robust decision-making: A CVaR optimization approach," in Advances in Neural Information Processing Systems 28, 2015.
+**[132]** Y. Chow, A. Tamar, S. Mannor, and M. Pavone, "Risk-sensitive and robust decision-making: A CVaR optimization approach," in Advances in Neural Information Processing Systems 28, 2015.
 - کجا: ۲-۳-۱۰
 - چرا: ارزش در معرض خطر شرطی در فرایند تصمیم مارکوف؛ پیوند ریسک و مقاوم بودن.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [129]
 
-**[130]** J. H. Kwakkel, "The Exploratory Modeling Workbench: An open source toolkit for exploratory modeling, scenario discovery, and (multi-objective) robust decision making," Environmental Modelling & Software, vol. 96, pp. 239–250, 2017.
+**[133]** J. H. Kwakkel, "The Exploratory Modeling Workbench: An open source toolkit for exploratory modeling, scenario discovery, and (multi-objective) robust decision making," Environmental Modelling & Software, vol. 96, pp. 239–250, 2017.
 - کجا: ۲-۳-۱۰
 - چرا: مدل‌سازی اکتشافی؛ استفاده از مدل برای کاوش، نه پیش‌بینی.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [130]
 
-**[131]** V. A. W. J. Marchau, W. E. Walker, P. J. T. M. Bloemen, and S. W. Popper, Eds., Decision Making under Deep Uncertainty: From Theory to Practice. Cham, Switzerland: Springer, 2019.
+**[134]** V. A. W. J. Marchau, W. E. Walker, P. J. T. M. Bloemen, and S. W. Popper, Eds., Decision Making under Deep Uncertainty: From Theory to Practice. Cham, Switzerland: Springer, 2019.
 - کجا: ۲-۳-۱۰
 - چرا: کتاب مرجع تصمیم‌گیری در عدم قطعیت عمیق.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [131]
 
-**[132]** J. Xing et al., "Deep learning for prediction of the air quality response to emission changes," Environmental Science & Technology, vol. 54, no. 14, pp. 8589–8600, 2020.
+**[135]** J. Xing et al., "Deep learning for prediction of the air quality response to emission changes," Environmental Science & Technology, vol. 54, no. 14, pp. 8589–8600, 2020.
 - کجا: ۲-۳-۱۰
 - چرا: جانشین یادگیری عمیق برای پاسخ کیفیت هوا به تغییر انتشار.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [132]
 
-**[133]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Graph neural network approach to predict the effects of road capacity reduction policies: A case study for Paris, France," arXiv:2408.06762, 2024.
+**[136]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Graph neural network approach to predict the effects of road capacity reduction policies: A case study for Paris, France," arXiv:2408.06762, 2024.
 - کجا: ۲-۳-۱۰، ۲-۴، جدول ۱
 - چرا: شبکۀ گراف جانشین شبیه‌ساز عامل‌محور برای سیاست کاهش ظرفیت (پاریس)؛ همتای مدل مواجهۀ این پژوهش.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [133]
 
-**[134]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Machine learning surrogates for optimizing transportation policies with agent-based models," arXiv:2501.11057, 2025.
+**[137]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Machine learning surrogates for optimizing transportation policies with agent-based models," arXiv:2501.11057, 2025.
 - کجا: ۲-۳-۱۰
 - چرا: ادامۀ کار بالا: گراف به‌عنوان جانشین برای سنجیدن سیاست‌های فراوان.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [134]
 
-**[135]** S. Liu, G. Geng, Y. Xiang, H. Hu, X. Liu, X. Huang, and Q. Zhang, "A deep-learning model for predicting daily PM2.5 concentration in response to emission reduction," arXiv:2506.18018, 2025.
+**[138]** S. Liu, G. Geng, Y. Xiang, H. Hu, X. Liu, X. Huang, and Q. Zhang, "A deep-learning model for predicting daily PM2.5 concentration in response to emission reduction," arXiv:2506.18018, 2025.
 - کجا: ۲-۳-۱۰، ۲-۴، جدول ۱
 - چرا: جانشین یادگیری عمیق مدل CMAQ (۲۰۲۵)؛ آموخته از شبیه‌سازی، نه اندازه‌گیری.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [135]
 
-**[136]** A. Alami, V. Lakshmanan, and A. Sciarretta, "Optimal low emission zones scheduling as an example of transport policy backcasting," arXiv:2505.07451, 2025.
+**[139]** A. Alami, V. Lakshmanan, and A. Sciarretta, "Optimal low emission zones scheduling as an example of transport policy backcasting," arXiv:2505.07451, 2025.
 - کجا: ۲-۳-۱۰
 - چرا: بهینه‌سازی برنامۀ زمانی منطقۀ کم‌انتشار با هدف CO₂ (پس‌نگری).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [136]
 
-**[137]** A. Burzacchi and M. Pistore, "Evaluating impacts of traffic regulations in complex mobility systems using scenario-based simulations," Transport Policy, vol. 189, 104381, 2026.
+**[140]** A. Burzacchi and M. Pistore, "Evaluating impacts of traffic regulations in complex mobility systems using scenario-based simulations," Transport Policy, vol. 189, 104381, 2026.
 - کجا: ۲-۳-۱۰، ۲-۴، جدول ۱
 - چرا: تازه‌ترین چارچوب ارزیابی پیش از اجرای محدودیت تردد (۲۰۲۶).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [137]
 
-**[138]** J. Li, J. Grübel, A. Nadi, M. Snelder, B. van Arem, and J. Gao, "Digital twin federation for urban mobility assessment: Definition, pillars, and a human-in-the-loop functional architecture," Transportation Research Part A: Policy and Practice, vol. 211, 105086, 2026.
+**[141]** J. Li, J. Grübel, A. Nadi, M. Snelder, B. van Arem, and J. Gao, "Digital twin federation for urban mobility assessment: Definition, pillars, and a human-in-the-loop functional architecture," Transportation Research Part A: Policy and Practice, vol. 211, 105086, 2026.
 - کجا: ۲-۳-۱۰
 - چرا: همزاد دیجیتال برای ارزیابی تحرک شهری با انسان در حلقه (۲۰۲۶).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [138]
 
-**[139]** H. Shahbazi, R. Ganjiazad, V. Hosseini, and M. Hamedi, "Investigating the influence of traffic emission reduction plans on Tehran air quality using WRF/CAMx modeling tools," Transportation Research Part D: Transport and Environment, vol. 57, pp. 484–495, 2017.
+**[142]** H. Shahbazi, R. Ganjiazad, V. Hosseini, and M. Hamedi, "Investigating the influence of traffic emission reduction plans on Tehran air quality using WRF/CAMx modeling tools," Transportation Research Part D: Transport and Environment, vol. 57, pp. 484–495, 2017.
 - کجا: ۲-۳-۱۱، ۲-۴
 - چرا: شبیه‌سازی اثر طرح‌های ترافیکی تهران بر کیفیت هوا (WRF/CAMx).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [139]
 
-**[140]** S. Kabiri, M. Hajihosseinlou, and S. Kabiri, "Introducing the RZ model for definition and optimization of the boundary of low emission zones," International Journal of Low-Carbon Technologies, vol. 14, no. 4, pp. 516–532, 2019.
+**[143]** S. Kabiri, M. Hajihosseinlou, and S. Kabiri, "Introducing the RZ model for definition and optimization of the boundary of low emission zones," International Journal of Low-Carbon Technologies, vol. 14, no. 4, pp. 516–532, 2019.
 - کجا: ۲-۳-۱۱، جدول ۱
 - چرا: طراحی مرز منطقۀ کم‌انتشار تهران بر پایۀ کیلومتر سفر؛ نزدیک به قاعدۀ «کانون بر اساس کیلومتر سفر».
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [140]
 
-**[141]** H. Shahbazi, A. Hassani, and V. Hosseini, "Evaluation of Tehran clean air action plan using emission inventory approach," Urban Climate, vol. 27, pp. 446–456, 2019.
+**[144]** H. Shahbazi, A. Hassani, and V. Hosseini, "Evaluation of Tehran clean air action plan using emission inventory approach," Urban Climate, vol. 27, pp. 446–456, 2019.
 - کجا: ۲-۳-۱۱، ۲-۴، جدول ۱
 - چرا: ارزیابی برنامۀ هوای پاک تهران با سیاهه؛ ارزیابی یک سناریوی ازپیش‌تعیین‌شده.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [141]
 
-**[142]** M. Rahmatinia et al., "Impact of suspending traffic management plan in Tehran on air quality and COVID-19 mortality and morbidity," Journal of Air Pollution and Health, vol. 5, no. 3, 2021.
+**[145]** M. Rahmatinia et al., "Impact of suspending traffic management plan in Tehran on air quality and COVID-19 mortality and morbidity," Journal of Air Pollution and Health, vol. 5, no. 3, 2021.
 - کجا: ۲-۳-۱۱
 - چرا: مقایسۀ اجرا و تعلیق طرح ترافیک تهران در ۲۰۲۰.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [142]
 
-**[143]** A. Moradi and D. Zeuss, "Investigation of the spatiotemporal patterns of air quality over the metropolitan area of Tehran, using TROPOMI and OMI data," Air Quality, Atmosphere & Health, vol. 17, no. 2, pp. 371–387, 2024.
+**[146]** A. Moradi and D. Zeuss, "Investigation of the spatiotemporal patterns of air quality over the metropolitan area of Tehran, using TROPOMI and OMI data," Air Quality, Atmosphere & Health, vol. 17, no. 2, pp. 371–387, 2024.
 - کجا: ۲-۳-۱۱، جدول ۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [143]
 
-**[144]** M. T. Abbasi, A. A. Alesheikh, and F. Rezaie, "A lightweight spatiotemporal graph framework leveraging clustered monitoring networks and copula-based pollutant dependency for PM2.5 forecasting," Land, vol. 14, no. 8, 1589, 2025.
+**[147]** M. T. Abbasi, A. A. Alesheikh, and F. Rezaie, "A lightweight spatiotemporal graph framework leveraging clustered monitoring networks and copula-based pollutant dependency for PM2.5 forecasting," Land, vol. 14, no. 8, 1589, 2025.
 - کجا: ۲-۳-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [144]
 
-**[145]** A. M. Kafi, M. Hosseinipoor, and M. Zare Shahne, "Evaluating the suitability of Sentinel-5P satellite data for air quality monitoring in Tehran," Science of the Total Environment, vol. 1049, 182069, 2026.
+**[148]** A. M. Kafi, M. Hosseinipoor, and M. Zare Shahne, "Evaluating the suitability of Sentinel-5P satellite data for air quality monitoring in Tehran," Science of the Total Environment, vol. 1049, 182069, 2026.
 - کجا: ۲-۳-۱۱، ۴-۲-۹
 - چرا: سنجش مناسب بودن داده‌های سنتینل-۵پی برای پایش کیفیت هوای تهران (۲۰۲۶)؛ تازه‌ترین پژوهش ماهواره‌ای تهران.
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [145]
 
-**[146]** A. Tahooni, A. Kakroodi, M. Kiavarz, and H. Mansourian, "Assessing the feasibility of Landsat-driven NO2 prediction: A spatial cross-validation framework," ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, vol. X-4/W8-2025, pp. 751–757, 2026.
+**[149]** A. Tahooni, A. Kakroodi, M. Kiavarz, and H. Mansourian, "Assessing the feasibility of Landsat-driven NO2 prediction: A spatial cross-validation framework," ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, vol. X-4/W8-2025, pp. 751–757, 2026.
 - کجا: ۲-۳-۱۱، ۲-۴، جدول ۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [146]
 
-**[147]** T. Saito and M. Rehmsmeier, "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets," PLoS ONE, vol. 10, no. 3, e0118432, 2015.
+**[150]** T. Saito and M. Rehmsmeier, "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets," PLoS ONE, vol. 10, no. 3, e0118432, 2015.
 - کجا: ۳-۳
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [147]
 
-**[148]** D. Shepard, "A two-dimensional interpolation function for irregularly-spaced data," in Proc. 23rd ACM National Conference, 1968, pp. 517–524.
+**[151]** D. Shepard, "A two-dimensional interpolation function for irregularly-spaced data," in Proc. 23rd ACM National Conference, 1968, pp. 517–524.
 - کجا: ۳-۴-۲
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [148]
 
-**[149]** World Resources Institute, C40 Cities and ICLEI, Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC). Washington, DC: WRI, 2014.
+**[152]** World Resources Institute, C40 Cities and ICLEI, Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC). Washington, DC: WRI, 2014.
 - کجا: ۳-۴-۳
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [149]
 
-**[150]** IPCC, 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 1: General Guidance and Reporting, Chapter 3: Uncertainties. Hayama, Japan: IGES, 2006.
+**[153]** IPCC, 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 1: General Guidance and Reporting, Chapter 3: Uncertainties. Hayama, Japan: IGES, 2006.
 - کجا: ۳-۴-۳
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [150]
 
-**[151]** J. de D. Ortúzar and L. G. Willumsen, Modelling Transport, 4th ed. Chichester, UK: Wiley, 2011.
+**[154]** J. de D. Ortúzar and L. G. Willumsen, Modelling Transport, 4th ed. Chichester, UK: Wiley, 2011.
 - کجا: ۳-۴-۴
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [151]
 
-**[152]** S. P. Lloyd, "Least squares quantization in PCM," IEEE Transactions on Information Theory, vol. 28, no. 2, pp. 129–137, 1982.
+**[155]** S. P. Lloyd, "Least squares quantization in PCM," IEEE Transactions on Information Theory, vol. 28, no. 2, pp. 129–137, 1982.
 - کجا: ۳-۴-۴
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [152]
 
-**[153]** J. G. Wardrop, "Some theoretical aspects of road traffic research," Proceedings of the Institution of Civil Engineers, Part II, vol. 1, no. 3, pp. 325–378, 1952.
+**[156]** J. G. Wardrop, "Some theoretical aspects of road traffic research," Proceedings of the Institution of Civil Engineers, Part II, vol. 1, no. 3, pp. 325–378, 1952.
 - کجا: ۳-۴-۴
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [153]
 
-**[154]** L. J. LeBlanc, E. K. Morlok, and W. P. Pierskalla, "An efficient approach to solving the road network equilibrium traffic assignment problem," Transportation Research, vol. 9, no. 5, pp. 309–318, 1975.
+**[157]** L. J. LeBlanc, E. K. Morlok, and W. P. Pierskalla, "An efficient approach to solving the road network equilibrium traffic assignment problem," Transportation Research, vol. 9, no. 5, pp. 309–318, 1975.
 - کجا: ۳-۴-۴
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [154]
 
-**[155]** E. W. Dijkstra, "A note on two problems in connexion with graphs," Numerische Mathematik, vol. 1, pp. 269–271, 1959.
+**[158]** E. W. Dijkstra, "A note on two problems in connexion with graphs," Numerische Mathematik, vol. 1, pp. 269–271, 1959.
 - کجا: ۳-۴-۴
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [155]
 
-**[156]** Bureau of Public Roads, Traffic Assignment Manual. Washington, DC: U.S. Department of Commerce, 1964.
+**[159]** Bureau of Public Roads, Traffic Assignment Manual. Washington, DC: U.S. Department of Commerce, 1964.
 - کجا: ۳-۴-۴، ۳-۴-۱۵
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [156]
 
-**[157]** M. Barth and K. Boriboonsomsin, "Real-world carbon dioxide impacts of traffic congestion," Transportation Research Record, no. 2058, pp. 163–171, 2008.
+**[160]** M. Barth and K. Boriboonsomsin, "Real-world carbon dioxide impacts of traffic congestion," Transportation Research Record, no. 2058, pp. 163–171, 2008.
 - کجا: ۳-۴-۵
 - چرا: منحنی تجربی CO₂ بر حسب میانگین سرعت خودروهای سبک؛ شکل ضریب نسبی مصرف سوخت در تخصیص انتشار جاده‌ای سطح دوم سیاهه (پروندۀ speed_fuel.py مرحلۀ نخست). در بازبینی فصل‌های ۳ و ۴ افزوده شد (docs/thesis/review).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [157]
 
-**[158]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
+**[161]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
 - کجا: ۳-۴-۱۰، ۳-۴-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [158]
 
-**[159]** I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. Conf. Learning Representations (ICLR), 2019.
+**[162]** I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. Conf. Learning Representations (ICLR), 2019.
 - کجا: ۳-۴-۱۰
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [159]
 
-**[160]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
+**[163]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
 - کجا: ۳-۴-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [160]
 
-**[161]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
+**[164]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
 - کجا: ۳-۴-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [161]
 
-**[162]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
+**[165]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
 - کجا: ۳-۴-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [162]
 
-**[163]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
+**[166]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
 - کجا: ۳-۴-۱۱
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [163]
 
-**[164]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
+**[167]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
 - کجا: ۳-۴-۱۵
-
-**[165]** T. Silver, K. Allen, J. Tenenbaum, and L. Kaelbling, "Residual policy learning," arXiv:1812.06298, 2018.
-- کجا: ۳-۴-۱۷
-- چرا: یادگیری باقی‌مانده؛ عامل از یک سیاست سادهٔ موجود شروع می‌کند و فقط اصلاح آن را یاد می‌گیرد. پایهٔ طرح نهایی عامل پرسش سوم (افزوده در بازنویسی آذر ۱۴۰۵).
-
-**[166]** T. Johannink, S. Bahl, A. Nair, J. Luo, A. Kumar, M. Loskyll, J. A. Ojea, E. Solowjow, and S. Levine, "Residual reinforcement learning for robot control," in Proc. IEEE Int. Conf. Robotics and Automation (ICRA), 2019, pp. 6023–6029.
-- کجا: ۳-۴-۱۷
-- چرا: نمونهٔ دوم یادگیری تقویتی باقی‌مانده روی یک کنترل‌گر دستی (افزوده در بازنویسی آذر ۱۴۰۵).
-
-**[167]** A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in Proc. 16th Int. Conf. Machine Learning (ICML), 1999, pp. 278–287.
-- کجا: ۳-۴-۱۷
-- چرا: شکل‌دهی پاداش مبتنی بر پتانسیل که سیاست بهینه را تغییر نمی‌دهد؛ پایهٔ «قیمت بودجه» در آموزش عامل (افزوده در بازنویسی آذر ۱۴۰۵).
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [164]
 
 **[168]** J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, "High-dimensional continuous control using generalized advantage estimation," in Proc. Int. Conf. Learning Representations (ICLR), 2016.
 - کجا: ۳-۴-۱۷ (پیش از بازنویسی آذر ۱۴۰۵: [165])
