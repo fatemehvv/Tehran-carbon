@@ -31,23 +31,36 @@ class Exposure:
     scenario's pattern is the baseline plus the sum of the district responses, scaled to each district's own factor
     (the RQ2 response checks found local, additive effects). Its error against the full model is logged."""
 
-    def __init__(self, frozen, year: int, e: dict, quantile: float):
+    def __init__(self, frozen, year: int, e: dict, quantile: float, cache_dir=None):
+        """cache_dir: the baseline prediction and the emulator's district responses are saved there (keyed by the
+        frozen run, the year and the perturbation) and reused, since they cost 1 + D full-model passes per year."""
         self.fr, self.e = frozen, e
         self.X = frozen.data.X[int(year)]
         T = self.X.shape[0]
         self.dom = frozen.data.label_domain
         self.pop = frozen.physical(self.X[0], e["population_feature"])
-        self.base = frozen.model.predict(self.X)
+        self.linear = e.get("linear")
+        cache = None
+        if cache_dir is not None and self.linear:
+            from pathlib import Path
+            cache = Path(cache_dir) / f"emulator_{frozen.run_id}_{int(year)}_{float(self.linear['perturbation']):g}.npz"
+        if cache is not None and cache.exists():
+            got = np.load(cache)
+            self.base, self.J = got["base"], got["J"]
+        else:
+            self.base = frozen.model.predict(self.X)
         self.thr = np.array([np.quantile(self.base[t][self.dom], quantile) for t in range(T)])
         self.pex0 = np.array([self.pex(t, self.base[t]) for t in range(T)])
         # mean baseline z of the domain cells of each district (observation; hotspot ranking of static policies)
         Fd = frozen.F * self.dom.ravel()[:, None]
         self.zbar = np.stack([np.nan_to_num(self.base[t].ravel()) @ Fd for t in range(T)]) / np.maximum(Fd.sum(0), 1e-12)
-        self.linear = e.get("linear")
-        if self.linear:
+        if self.linear and not hasattr(self, "J"):
             f, D = float(self.linear["perturbation"]), frozen.F.shape[1]
             self.J = np.stack([self._full(np.where(np.arange(D) == i, f, 1.0)) - self.base for i in range(D)], 1)
             self.J = (self.J / (1 - f)).reshape(T, D, -1).astype(np.float32)     # change of z per unit cut, (T, D, N)
+            if cache is not None:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                np.savez(cache, base=self.base, J=self.J)
 
     def _full(self, factor: np.ndarray, t: slice = slice(None)) -> np.ndarray:
         """Prediction of the full model with every road feature of district i scaled by factor[i]."""

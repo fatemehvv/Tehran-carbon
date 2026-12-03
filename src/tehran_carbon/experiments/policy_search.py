@@ -18,6 +18,7 @@ import time
 
 import numpy as np
 
+from ..config import Config
 from ..rl.city import CityTransport
 from ..rl.env import CarbonPolicyEnv, Exposure, ResidualEnv
 from ..rl.policies import AgentPolicy, ResidualPolicy, StaticPolicy
@@ -33,7 +34,8 @@ class PolicySearch:
     def env(self, year: int) -> CarbonPolicyEnv:
         """A new environment of a year (its inputs are built once and shared)."""
         if year not in self.inputs:
-            ex = Exposure(self.frozen, year, self.r["exposure"], float(self.frozen.cfg["data"]["target"]["hotspot_quantile"]))
+            ex = Exposure(self.frozen, year, self.r["exposure"], float(self.frozen.cfg["data"]["target"]["hotspot_quantile"]),
+                          Config.path(self.cfg, "interim") / "rl_emulator")
             city = CityTransport.from_config(self.cfg, year, self.frozen.F, self.frozen.ids)
             weather = severity = None
             if self.r.get("temporal") == "daily":
@@ -102,6 +104,31 @@ class PolicySearch:
         model.save(self.run.path("models", f"ppo_{year}_s{seed}.zip"))
         return model
 
+    def train_all(self, jobs: list, workers: int) -> dict:
+        """Train every (year, seed, timesteps, base) job; workers > 1 trains in forked processes (one CPU thread
+        each, the simulator inputs already built and shared) and reloads the saved models. Same seeds, same agents."""
+        from stable_baselines3 import PPO
+        global _SEARCH
+        models = {}
+        if workers <= 1:
+            for a, s, steps, base in jobs:
+                self.run.log(f"training agent on {a}, seed {s} ({steps} steps)")
+                t0 = time.time()
+                models[a, s] = self.train_agent(a, s, steps, base)
+                self.run.log(f"  trained in {(time.time() - t0) / 60:.1f} min")
+            return models
+        import multiprocessing as mp
+        for a in {j[0] for j in jobs}:
+            self.env(a)                                          # build the inputs once, before the fork
+        _SEARCH = self
+        self.run.log(f"training {len(jobs)} agents in {workers} processes ({jobs[0][2]} steps each)")
+        with mp.get_context("fork").Pool(min(workers, len(jobs))) as pool:
+            for a, s, minutes in pool.imap_unordered(_train_job, jobs):
+                self.run.log(f"  agent {a}, seed {s}: trained in {minutes:.1f} min")
+        for a, s, _, _ in jobs:
+            models[a, s] = PPO.load(self.run.path("models", f"ppo_{a}_s{s}.zip"), device=self.r["agent"]["device"])
+        return models
+
     def run_all(self, smoke: bool = False) -> dict:
         r, years = self.r, [int(y) for y in self.cfg["years"]]
         ev, ag = dict(r["evaluation"]), dict(r["agent"])
@@ -120,7 +147,7 @@ class PolicySearch:
             env, t0 = self.env(y), time.time()
             static_eval[y] = self.evaluate(env, statics, eval_seeds)
             self.run.log(f"static policies on {y}: {len(statics)} x {len(eval_seeds)} episodes, "
-                         f"{(time.time() - t0) / (12 * len(statics) * len(eval_seeds)) * 1e3:.1f} ms per step")
+                         f"{(time.time() - t0) / (env.T * len(statics) * len(eval_seeds)) * 1e3:.1f} ms per step")
 
         tuned, agents, metrics, bases = {}, {}, {}, {}
         for a in years:
@@ -131,20 +158,18 @@ class PolicySearch:
                     best[p.family] = (p.name, float(R[i].mean()))
             tuned[a] = {f: n for f, (n, _) in best.items()}
             self.run.log(f"tuned on {a}: " + "; ".join(f"{n} ({v:.4f})" for n, v in best.values()))
-            base = None
             if ag.get("residual"):
                 # residual agent: it corrects the best static policy of the training year (tuning episodes only)
-                base = statics[int(np.argmax(R.mean(1)))]
-                bases[a] = base.name
-                self.run.log(f"residual agent on {a}: base policy {base.name}, correction scale {ag['residual']['scale']}")
-            agents[a] = []
-            for s in ag["seeds"]:
-                self.run.log(f"training agent on {a}, seed {s} ({int(ag['timesteps'])} steps)")
-                t0 = time.time()
-                model = self.train_agent(a, int(s), int(ag["timesteps"]), base)
-                self.run.log(f"  trained in {(time.time() - t0) / 60:.1f} min")
-                agents[a].append(AgentPolicy(f"rl_s{s}", model) if base is None
-                                 else ResidualPolicy(f"rl_s{s}", model, base, float(ag["residual"]["scale"])))
+                bases[a] = statics[int(np.argmax(R.mean(1)))]
+                self.run.log(f"residual agent on {a}: base policy {bases[a].name}, "
+                             f"correction scale {ag['residual']['scale']}")
+
+        jobs = [(a, int(s), int(ag["timesteps"]), bases.get(a)) for a in years for s in ag["seeds"]]
+        models = self.train_all(jobs, int(ag.get("workers", 1)))
+        for a in years:
+            agents[a] = [AgentPolicy(f"rl_s{s}", models[a, s]) if a not in bases
+                         else ResidualPolicy(f"rl_s{s}", models[a, s], bases[a], float(ag["residual"]["scale"]))
+                         for s in (int(s) for s in ag["seeds"])]
 
         for a in years:
             for b in years:
@@ -160,6 +185,18 @@ class PolicySearch:
                 self.run.log(f"{a} -> {b}: " + ", ".join(f"{k} {v:.4f}" for k, v in metrics[f"{a}to{b}"].items()))
         self.run.save_json("tuned.json", {str(a): t for a, t in tuned.items()})
         if bases:
-            self.run.save_json("residual_base.json", {str(a): n for a, n in bases.items()})
+            self.run.save_json("residual_base.json", {str(a): p.name for a, p in bases.items()})
         self.run.save_json("metrics.json", {"mean_return": metrics})
         return {k: {p: round(v, 4) for p, v in m.items()} for k, m in metrics.items()}
+
+
+_SEARCH: PolicySearch | None = None          # the search a forked training worker inherits
+
+
+def _train_job(job) -> tuple[int, int, float]:
+    import torch
+    torch.set_num_threads(1)
+    a, s, steps, base = job
+    t0 = time.time()
+    _SEARCH.train_agent(a, s, steps, base)
+    return a, s, (time.time() - t0) / 60
