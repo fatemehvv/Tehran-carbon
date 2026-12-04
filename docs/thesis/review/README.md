@@ -17,6 +17,7 @@
 | `source/apply_guide_content.py`، `source/smart_city_refs.json`، `source/apply_chart_data.py` | فقط نسخه اصلی: صفحه‌های آغازین، شهر هوشمند، چکیده و فصل‌های ۱ و ۵ (گام 17a)، و پیوست ج، داده‌های نمودارهای فصل ۴ (گام 17c) |
 | `source/apply_requests_d5_d18.py` | درخواست‌های د۵ تا د۱۸ (`requests.md`): جلد، قلم B Titr و شماره فارسی عنوان‌ها، متن ۳-۱ تا ۳-۳، پرانتز تو در تو در ارجاع‌ها؛ روی هر دو نسخه |
 | `source/apply_requests_d19_d20.py` | درخواست‌های د۱۹ و د۲۰: بازنویسی «انتخاب متغیر هدف» در ۳-۳ (با منابع و پاورقی‌هایش) و قلم B Nazanin برای متن جدول‌ها؛ روی هر دو نسخه |
+| `source/apply_requests_d21_d24.py` | درخواست‌های د۲۱ تا د۲۴: برچسب «برآورد سیاهه انتشار» در شکل (۳-۱)، بازنویسی سه پاراگراف CO₂ و OCO در ۳-۳ (پاراگراف OCO-3 دو پاراگراف شد) و ردیف هم‌خوان جدول (۳-۲)؛ روی هر دو نسخه |
 | `requests.md` | فهرست درخواست‌های تغییری که در گفتگو تصمیم می‌گیریم، و آنچه اعمال شده است |
 
 ترتیب کار: اول `reading_guide.md`، بعد خود فایل Word، و در آخر `issues.md`.
@@ -91,6 +92,8 @@ python ../docs/thesis/review/source/apply_requests_d5_d18.py rq review && python
 بعد همان گام‌های PDF، `tocfix_v2.py pages` و zip پایین. برای نسخه اصلی، `docs/thesis/thesis_v2_chapters_1-5.docx` همان کامیت و `main`.
 
 **د۱۹ و د۲۰.** همین‌طور، پس از د۵ تا د۱۸ (کامیت `a042a9a`): `apply_requests_d19_d20.py <پوشه> review` یا `main`، بعد `tocfix_v2.py structure` و همان گام‌های پایین. برای PDF، قلم Vazirmatn باید نصب باشد و در fontconfig جای قلم‌های B بنشیند (نکته لیبره‌آفیس در `docs/thesis/v2_source/README.md`).
+
+**د۲۱ تا د۲۴.** پس از د۱۹ و د۲۰ (کامیت `fb700ea`): شکل (۳-۱) با `python ../docs/thesis/v2_source/fa_figures.py ../docs/tables - fig <پوشه Vazirmatn> framework` ساخته می‌شود؛ بعد `apply_requests_d21_d24.py <پوشه> review fig/fa_framework.png` یا `main`، `tocfix_v2.py structure` و همان گام‌های پایین. شکل به matplotlib 3.10 یا تازه‌تر نیاز دارد.
 
 **از گام ۱۷.** در گام ۱۷ (راهنمای نگارش دانشگاه) نسخه اصلی صفحه‌های آغازین تازه و پیوست ج گرفت، و `build_rq12.py` برای این ساختار نوشته نشده است. برای همین، گام‌های 17b و 17d و دو گام فهرست مستقیم روی همین فایل اجرا شدند. نسخه گام ۱۶ این فایل در کامیت `d0d7e0d` است. از ریشه مخزن:
 
