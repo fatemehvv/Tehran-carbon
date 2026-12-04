@@ -98,8 +98,8 @@ wy1, wy0 = LAT0 - R0 * D, LAT0 - R1 * D
 
 FW = WIDTH
 HA = FW * 0.60 / (1.05 * KX)                # height of panel (a) in inches, true aspect
-HB = 2.45                                   # height of panel (b)
-FH = 0.35 + HA + 0.62 + 0.42 + HB + 0.30
+HB = 2.0                                    # height of panel (b)
+FH = 0.35 + HA + 0.72 + HB + 0.30           # legend inside panel (a), so that figure and caption fit a page
 fig = plt.figure(figsize=(FW, FH))
 ax = fig.add_axes([0.0, (FH - 0.35 - HA) / FH, 1.0, HA / FH])
 ax.imshow(cls, extent=[LON0, LON1, LAT1, LAT0], cmap=cmap, vmin=0, vmax=2, interpolation="nearest", zorder=0)
@@ -135,13 +135,13 @@ ax.annotate("", xy=(50.90, 35.935), xytext=(50.90, 35.885),
             arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1, mutation_scale=9), zorder=6)
 ax.text(50.90, 35.875, "شمال", ha="center", va="top", fontsize=7.5, zorder=6)
 
+# legend in the empty corner south-east of the counties, above the scale bar (the caption explains the colours)
 handles = [Patch(fc=SEQ[1], ec="none", label="دامنه برچسب"),
-           Patch(fc="#ecebe7", ec="none", label="سلول‌های بی‌انتشار محدوده مرکزی (کوه و بیابان)"),
-           Line2D([], [], color=INK, lw=1.3, label="مرز سه شهرستان محدوده مرکزی"),
-           Line2D([], [], color=INK2, lw=0.45, label="مرز مناطق ۲۲گانه شهرداری")]
-handles = handles[2:] + handles[:2]         # matplotlib fills columns left to right; Persian reads right to left
-leg = ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.0, -0.055), ncol=2, columnspacing=2.0,
-                handlelength=1.6, handletextpad=0.6, markerfirst=False)
+           Patch(fc="#ecebe7", ec="none", label="سلول بی‌انتشار"),
+           Line2D([], [], color=INK, lw=1.3, label="مرز شهرستان‌ها"),
+           Line2D([], [], color=INK2, lw=0.45, label="مرز مناطق")]
+leg = ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(0.995, 0.12), ncol=1, handlelength=1.4,
+                handletextpad=0.5, markerfirst=False, labelspacing=0.45, borderaxespad=0.2)
 ax.set_title(f"(الف) کادر مطالعه: {fa(W)} ستون × {fa(H)} ردیف = {fa(H * W)} سلول", loc="right", pad=5)
 
 # ---------------------------------------------------------------- panel (b)
