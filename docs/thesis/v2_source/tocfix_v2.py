@@ -127,10 +127,13 @@ if mode == "structure":
             assert k == list(range(1, len(k) + 1)), (prefix, ch, k)
         assert [c for c, n in nums] == sorted([c for c, n in nums], key=chs.index), (prefix, "chapters out of order")
         L = [i for i, (s, e, t, p) in enumerate(E) if 'w:val="TableofFigures"' in p and "w:anchor=" in p and ptext(p).startswith(prefix)]
-        assert L == list(range(L[0], L[-1] + 1)) and len(items) >= len(L) >= 3
+        assert L == list(range(L[0], L[-1] + 1)) and len(L) >= 3 and len(items) >= 3
         plain = E[L[1]][3]
         assert "fldCharType=\"begin\"" not in plain.split("<w:hyperlink")[0] and plain.rstrip().endswith("</w:hyperlink></w:p>")
-        src = [E[i][3] for i in L[:-1]] + [plain] * (len(items) - len(L)) + [E[L[-1]][3]]
+        if len(items) >= len(L):
+            src = [E[i][3] for i in L[:-1]] + [plain] * (len(items) - len(L)) + [E[L[-1]][3]]
+        else:                          # fewer captions than entries (a table was removed): the first and last entries
+            src = [E[i][3] for i in L[:len(items) - 1]] + [E[L[-1]][3]]      # keep the field begin and end
         new = [set_entry(sp, anchor=a, text=t, page="0") for sp, (a, t) in zip(src, items)]
         edits[L[0]] = "".join(new)
         for i in L[1:]:
