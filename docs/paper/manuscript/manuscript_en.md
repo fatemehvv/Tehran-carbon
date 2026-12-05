@@ -95,12 +95,13 @@ gradient-boosting and linear baselines for health outcomes and bike-share riders
 for geospatial data relate closely to kriging (Zhan & Datta, 2024; Abémgnigni Njifon & Schuhmacher, 2024). Simple
 baselines remain strong: in Berlin a random forest matched a spatial GNN for urban NO₂ (Schmidt & Ong, 2026), a graph
 model of city CO₂ did not beat an MLP or XGBoost until extra constraints were added (Shao et al., 2026), and simple
-interpolation beat data-driven GNNs for urban PM2.5 (Du et al., 2026). Evaluation matters as much: GNN residuals can
+interpolation beat a purely data-driven GNN for urban PM2.5 (Du et al., 2026). Evaluation matters as much: GNN residuals can
 remain spatially autocorrelated (Bao et al., 2024), a GNN can fail under leave-one-cluster-out validation (Flores et al.,
 2026), reported skill for satellite NO₂ varies with the validation strategy (Zhang et al., 2026), random
-cross-validation overstates skill for autocorrelated targets (Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma,
-2022; Wadoux et al., 2021; Milà et al., 2022; Linnenbrink et al., 2026), bootstrap inference is unreliable with few,
-unequal clusters (Cameron et al., 2008; MacKinnon et al., 2023), deep models vary from seed to seed (Bouthillier et al.,
+cross-validation can overstate skill when samples are clustered or the model must predict away from its training data
+(Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma, 2022; Milà et al., 2022), although spatial cross-validation
+is no general remedy either (Wadoux et al., 2021; Linnenbrink et al., 2026), cluster-robust inference is unreliable with
+few clusters of unequal size (Cameron et al., 2008; MacKinnon et al., 2023), deep models vary from seed to seed (Bouthillier et al.,
 2021), and pre-processing that sees the test area inflates skill (Kapoor & Narayanan, 2023).
 
 Table 1 compares the reach of GNNs and their baselines in fifteen studies whose full texts describe both. In most of them, the baselines use only their own location, a neighbourhood of a different size, or one whose size is not reported. Three studies come close. In Liang et al. (2023) a linear SLX baseline averaged over the same nearest stations
@@ -127,7 +128,7 @@ narrows to this gap.
 | Gueterbock et al. (2025) | Hourly NO₂ with TROPOMI; 8 sites, Bristol | GraphSAGE, 2 hops (3 and 5 sampled neighbours) | XGBoost, MLP, CNN: per-site inputs; neighbours n.r. | n.r. |
 | Bai et al. (2025) | Daily PM2.5 maps; global, 1 km | Graph attention over the 32 site-specific random forests most similar in nine scene attributes (scene space, not distance); 32 chosen by trial and error | Random forest, arithmetic mean and weighted mean combining the same 32 estimates. XGBoost, STRF, GWR: settings in the supplement | Partly: same 32 inputs, in scene space, not varied; the attention network lowered the error by 8.5 % against the random forest |
 | Ma et al. (2025) | Urbanisation level (3 classes); SA2 areas, Greater Perth, and synthetic hexagons | GIGNN: aggregation over 2nd-order contiguity neighbours ("default 2nd order") in graph-convolution layers; layers n.r. | GAT, GIN, ChebNet, MPNN: n.r. Random forest: own-unit features only | No; the authors note that the fixed 2nd-order aggregation may mismatch the spatial lag order and then trails the random forest |
-| Du et al. (2026) | PM2.5 imputation; 41 sensors, Fresno | 5 layers on complete graphs (all sensors) | Inverse-distance weighting, mean fill: all sensors. Kriging, Gaussian process: n.r. Geo-LSTM: K nearest, K n.r. | Partly; simple interpolation beat the data-driven GNNs |
+| Du et al. (2026) | PM2.5 imputation; 41 sensors, Fresno | 5 layers on complete graphs (all sensors) | Inverse-distance weighting, mean fill: all sensors. Kriging, Gaussian process: n.r. Geo-LSTM: K nearest, K n.r. | Partly; simple interpolation beat the purely data-driven GNN baseline |
 | Zhao et al. (2026) | Health outcome; 4,835 areas of 1–4 km², London | GATv2, 2 layers on contiguity (2 steps) | Spatial lag model, GWR: weights and bandwidth n.r. RF, LightGBM: none | n.r.; 2- and 3-step graphs lowered skill |
 | Schmidt & Ong (2026) | Hourly NO₂; 16 stations, Berlin (3 held out) | Graph convolution, contrastive embedding and attention over all stations; edges weighted by similarity of distance to the city centre | RF: buffers of 25–500 m, plus the NO₂ of all other stations with the same weights (its most important feature) | Roughly (same weights, lag of the measured NO₂); R² 0.58 vs 0.61 |
 | Mohseni et al. (2026) | Station-to-station ridership; bike share, Toronto | GraphSAGE, 6 layers (6 hops) | Linear regression, XGBoost, ANN: own-station features (points of interest within 2.5 km). Spatial regression: weights n.r. | No |
@@ -761,7 +762,7 @@ four conference papers (NeurIPS, ICLR, MLSys), Holm (1979) and the thesis (Vafai
 - Lakens, D. (2017). Equivalence tests: a practical primer for t tests, correlations, and meta-analyses. *Social Psychological and Personality Science*, 8, 355–362. https://doi.org/10.1177/1948550617697177
 - Li, H., Qiu, J., Zhang, K., & Zheng, B. (2025). Monitoring fossil fuel CO₂ emissions from co-emitted NO₂ observed from space: progress, challenges, and future perspectives. *Frontiers of Environmental Science & Engineering*, 19, 2. https://doi.org/10.1007/s11783-025-1922-x
 - Liang, Y., Ding, F., Huang, G., & Zhao, Z. (2023). Deep trip generation with graph neural networks for bike sharing system expansion. *Transportation Research Part C: Emerging Technologies*, 154, 104241. https://doi.org/10.1016/j.trc.2023.104241
-- Linnenbrink, J., Nowosad, J., & Meyer, H. (2026). Moving beyond spatial and random cross-validation in environmental modelling: a call for prediction-domain adaptive evaluation. arXiv:2605.13689. https://doi.org/10.48550/arXiv.2605.13689
+- Linnenbrink, J., Nowosad, J., & Meyer, H. (2026). Moving beyond spatial and random cross-validation in environmental modelling: a call for prediction-domain adaptive evaluation. *Ecography*, e08938. https://doi.org/10.1002/ecog.08938
 - Liu, P., Chen, Y., Liang, X., Li, H., Biljecki, F., & Stouffs, R. (2025). A graph neural network for small-area estimation: integrating spatial regularisation, heterogeneous spatial units, and Bayesian inference. *International Journal of Geographical Information Science*, 40, 2358–2396. https://doi.org/10.1080/13658816.2025.2597971
 - Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2016). Understanding the effective receptive field in deep convolutional neural networks. *Advances in Neural Information Processing Systems*, 29.
 - Ma, X., Zhang, Z., & Song, Y. (2025). Geographically informed graph neural networks. *Spatial Statistics*, 69, 100920. https://doi.org/10.1016/j.spasta.2025.100920

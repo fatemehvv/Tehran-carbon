@@ -125,6 +125,8 @@ def reference(e: dict) -> str:
             s += f" {e['volume']}" + (f"({e['number']})" if e.get("number") else "")
         if e.get("pages"):
             s += f":{clean(e['pages'])}"
+        elif e.get("eid"):  # article number of an online-first paper without a volume, as sn-basic prints it
+            s += (":" if e.get("volume") else " ") + clean(e["eid"])
         s += "."
     if e.get("doi"):
         s += f" https://doi.org/{e['doi']}"
