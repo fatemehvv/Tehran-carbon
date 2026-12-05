@@ -90,7 +90,7 @@ for x, t, src in OUTS:
 XG = (13 + 11 + 50 - SW / 2) / 2          # the gap between the calibration boxes and the steps
 ax.plot([50 - SW / 2 - 0.6, XG], [44, 44], color=INK2, lw=1.0, zorder=1, solid_capstyle="butt")
 arrow((XG, 44), (XG, 7 + 4.5 + 0.6))
-arrow((60, 26 - SH / 2 - 0.5), (70, 7 + 4.5 + 0.6), rad=0.0)
+arrow((62, 26 - SH / 2 - 0.5), (62, 7 + 4.5 + 0.6))          # straight down: x=62 lies in both boxes
 ax.text(50, 14.6, "خروجی", ha="center", va="center", fontsize=8.5, color=INK2, weight="bold")
 
 fig.savefig(OUT)
