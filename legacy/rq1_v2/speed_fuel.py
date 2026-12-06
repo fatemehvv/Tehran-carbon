@@ -2,7 +2,7 @@
 
 Source: Barth, M. & Boriboonsomsin, K. (2008). Real-world carbon dioxide impacts of traffic congestion.
 Transportation Research Record 2058, 163-171. doi:10.3141/2058-20.
-Their real-world fit (from on-road measurements, light-duty fleet), with x = average speed in mph:
+Their real-world fit (CMEM-modelled emissions on real-world driving patterns, light-duty fleet), x = average speed in mph:
     ln(CO2 g/mile) = 7.613534994965560 - 0.138565467462594 x + 0.003915102063854 x^2
                      - 0.000049451361017 x^3 + 0.000000238630156 x^4
 The curve is U-shaped: high at low (congested) speed, a minimum near 72-80 km/h, rising again at high speed.
