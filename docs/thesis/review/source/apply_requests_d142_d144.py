@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Requests د۱۴۱ to د۱۴۳ of the review (docs/thesis/review/requests.md), on the main thesis only:
+"""Requests د۱۴۲ to د۱۴۴ of the review (docs/thesis/review/requests.md), on the main thesis only:
 
-    python apply_requests_d141_d143.py <unpacked dir> main
+    python apply_requests_d142_d144.py <unpacked dir> main
 
 Round 3 of the plan in docs/thesis/review/content_review.md, cut to its three main items: a list of contributions in
 1-3, each tied to a gap of 2-4; two sources in chapter 1 (IPCC AR6 WGIII chapter 8, new, for the urban share of
@@ -469,10 +469,10 @@ def append(key, text):
 assert which == "main", "chapter 1 and the references are only in the main thesis"
 BEFORE = "\n".join(ptext(m.group(0)) for m in body_paras())
 assert "آزمون تاییدی یافته‌ها روی سالی تازه" in BEFORE, "د۱۳۲ to د۱۴۰ are not applied"
-assert "سهم این پژوهش در برابر شش شکاف" not in BEFORE, "د۱۴۱ to د۱۴۳ are already applied"
+assert "سهم این پژوهش در برابر شش شکاف" not in BEFORE, "د۱۴۲ to د۱۴۴ are already applied"
 EN_D = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
 
-# ---- د۱۴۲ (part 1): renumber every citation (first citation order after two new ones in chapter 1) ----
+# ---- د۱۴۳ (part 1): renumber every citation (first citation order after two new ones in chapter 1) ----
 OLD_N = 180
 
 
@@ -525,14 +525,14 @@ gaps = [seg[a.end():b.start()] for a, b in zip(sorted(entries.values(), key=lamb
 assert all(g.strip() == "" for g in gaps), "something between reference entries"
 x = x[:REF_A] + seg[:first.start()] + "".join(parts) + seg[lastm.end():] + x[REF_B:]
 
-# ---- د۱۴۲ (part 2): the two citations in chapter 1 ----
+# ---- د۱۴۳ (part 2): the two citations in chapter 1 ----
 # (sub, not morph: morph keeps the citation groups of a paragraph unchanged)
 sub("بیشتر انتشار CO₂ ناشی از سوخت‌های فسیلی در شهرها رخ می‌دهد، و",
     "بیشتر انتشار گازهای گلخانه‌ای جهان به شهرها نسبت داده می‌شود: سهم شهرها از انتشار CO₂ و متان در سال ۲۰۲۰ حدود ۶۷ تا ۷۲ درصد برآورد شده است [۱]. از سوی دیگر،")
 sub("که بیشترین ستون NO₂ را در میان شهرهای بزرگ دارد،", "که بیشترین ستون NO₂ را در میان شهرهای بزرگ دارد [۲]،",
     inpara="مرور پژوهش‌های پیشین در فصل دوم نشان می‌دهد که مدل‌های یادگیری ماشین")
 
-# ---- د۱۴۱: contributions in 1-3, each tied to a gap of 2-4 ----
+# ---- د۱۴۲: contributions in 1-3, each tied to a gap of 2-4 ----
 m = the_para("بنابراین هنوز چارچوبی وجود ندارد", start=True)
 intro_head = para_head(m.group(0))
 list_head = para_head(the_para("فرضیه اول: همگرایی", start=True).group(0))
@@ -548,7 +548,7 @@ block = intro_head + run("سهم این پژوهش در برابر شش شکاف
 block += "".join(list_head + run(t) + "</w:p>" for t in ITEMS)
 x = x[:m.end()] + block + x[m.end():]
 
-# ---- د۱۴۳: scope of the decision layer in 1-7 ----
+# ---- د۱۴۴: scope of the decision layer in 1-7 ----
 append("محدوده موضوعی.",
        " لایه تصمیم تنها اهرم ترافیکی را می‌سنجد، زیرا داده ترافیک و مدل سفر شبیه‌سازی آن را ممکن می‌کنند. ساختمان‌ها، که بیشترین سهم انتشار دامنه یک را دارند، در سیاهه و پیش‌بینی هستند، ولی اهرمی در شبیه‌ساز ندارند.")
 
@@ -574,4 +574,4 @@ assert labels == list(range(1, OLD_N + 2)), labels[:5]
 for label, new in LOG:
     print("format note:", label, "|", new)
 DOC.write_text(x, encoding="utf-8")
-print("requests د۱۴۱ to د۱۴۳ applied on the main file;", n_cit, "citations renumbered")
+print("requests د۱۴۲ to د۱۴۴ applied on the main file;", n_cit, "citations renumbered")
