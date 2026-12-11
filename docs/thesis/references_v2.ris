@@ -1,3 +1,23 @@
+TY  - CHAP
+TI  - Urban systems and other settlements
+AU  - Lwasa, S.
+AU  - Seto, K. C.
+AU  - Bai, X.
+AU  - Blanco, H.
+AU  - Gurney, K. R.
+AU  - Kılkış, Ş.
+AU  - Lucon, O.
+AU  - Murakami, J.
+AU  - Pan, J.
+AU  - Sharifi, A.
+AU  - Yamagata, Y.
+PY  - 2022
+T2  - Climate Change 2022: Mitigation of Climate Change. Contribution of Working Group III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change
+PB  - Cambridge University Press
+CY  - Cambridge, UK
+DO  - 10.1017/9781009157926.010
+ER  - 
+
 TY  - JOUR
 TI  - Towards monitoring localized CO 2 emissions from space: co-located regional CO 2 and NO 2 enhancements observed by the OCO-2 and S5P satellites
 AU  - Maximilian Reuter
@@ -2084,4 +2104,67 @@ VL  - 45
 IS  - 5
 SP  - 817-820
 DO  - 10.1177/2399808318796416
+ER  - 
+
+TY  - JOUR
+TI  - Cross-city transfer learning for Sentinel-5P-driven NO2 prediction in data-sparse urban environments
+AU  - Janku, F.
+AU  - Mauro, F.
+AU  - Russo, L.
+AU  - Memar, B.
+AU  - Sebastianelli, A.
+AU  - Gamba, P.
+AU  - Ullo, S. L.
+PY  - 2026
+T2  - ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences
+VL  - XI-3-2026
+SP  - 633-640
+DO  - 10.5194/isprs-annals-XI-3-2026-633-2026
+ER  - 
+
+TY  - JOUR
+TI  - Towards dynamic lockdown strategies controlling pandemic spread under healthcare resource budget
+AU  - Roy, S.
+AU  - Dutta, R.
+AU  - Ghosh, P.
+PY  - 2021
+T2  - Applied Network Science
+VL  - 6
+SP  - 2
+DO  - 10.1007/s41109-020-00349-0
+ER  - 
+
+TY  - GEN
+TI  - COVID-19 pandemic cyclic lockdown optimization using reinforcement learning
+AU  - Arango, M.
+AU  - Pelov, L.
+PY  - 2020
+T2  - arXiv preprint
+M1  - arXiv:2009.04647
+UR  - https://arxiv.org/abs/2009.04647
+ER  - 
+
+TY  - JOUR
+TI  - Continuous residual reinforcement learning for traffic signal control optimization
+AU  - Aslani, M.
+AU  - Seipel, S.
+AU  - Wiering, M.
+PY  - 2018
+T2  - Canadian Journal of Civil Engineering
+VL  - 45
+IS  - 8
+SP  - 690-702
+DO  - 10.1139/cjce-2017-0408
+ER  - 
+
+TY  - JOUR
+TI  - Design of a pollution ontology-based event generation framework for the dynamic application of traffic restrictions
+AU  - Ruiz de Gauna, D. E.
+AU  - Sánchez, L. E.
+AU  - Ruiz-Iniesta, A.
+PY  - 2023
+T2  - PeerJ Computer Science
+VL  - 9
+SP  - e1534
+DO  - 10.7717/peerj-cs.1534
 ER  - 
