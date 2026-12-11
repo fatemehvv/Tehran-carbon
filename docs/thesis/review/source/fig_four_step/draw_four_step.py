@@ -20,7 +20,7 @@ FONT, OUT = sys.argv[1:3]
 for _f in Path(FONT).glob("Vazirmatn-*.ttf"):
     matplotlib.font_manager.fontManager.addfont(str(_f))
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#8a8984"
-BLUE, BLUE_L, ORANGE, ORANGE_L, GRAY_L = "#256abf", "#e3eefc", "#eb6834", "#fdebe2", "#f2f1ed"
+BLUE, BLUE_L, ORANGE, ORANGE_L, GRAY_L = "#0a7396", "#e3f0f5", "#e0a526", "#fbf3df", "#f2f1ed"
 plt.rcParams.update({"font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "text.color": INK,
                      "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white"})
 

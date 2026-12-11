@@ -33,8 +33,8 @@ for _f in Path(FONT).glob("Vazirmatn-*.ttf"):
     matplotlib.font_manager.fontManager.addfont(str(_f))
 
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e0"
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+SERIES = ["#0a7396", "#e0a526", "#b84a62", "#3fa79c", "#5b559a", "#8c6a14", "#7a2e45", "#4a5a66"]
+SEQ = ["#d3e6ee", "#a6cddd", "#6eaec8", "#3a8fb0", "#0a7396", "#075870", "#043e4f"]
 WIDTH = 6.3
 plt.rcParams.update({
     "font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "axes.titlesize": 9, "xtick.labelsize": 7.5,
@@ -122,8 +122,8 @@ for name, (x, y) in LBL.items():
             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
 
 # window of panel (b)
-ax.add_patch(Rectangle((wx0, wy0), wx1 - wx0, wy1 - wy0, fill=False, ec=SERIES[1], lw=1.4, zorder=6))
-ax.text(wx1 + 0.008, wy1, "ب", ha="left", va="bottom", fontsize=8.5, weight="bold", color=SERIES[1], zorder=6)
+ax.add_patch(Rectangle((wx0, wy0), wx1 - wx0, wy1 - wy0, fill=False, ec=SERIES[2], lw=1.4, zorder=6))
+ax.text(wx1 + 0.008, wy1, "ب", ha="left", va="bottom", fontsize=8.5, weight="bold", color=SERIES[2], zorder=6)
 
 # scale bar (10 km at the latitude of the bar) and north arrow
 sy = 35.385
@@ -163,7 +163,7 @@ hm = to_utm(hcell)
 fr = {k: to_utm(g).intersection(hm).area / hm.area for k, g in districts.items() if g.intersects(hcell)}
 fr = {k: v for k, v in fr.items() if v > 0.005}
 print("highlighted cell fractions:", {k: round(v, 3) for k, v in fr.items()})
-cols_b = {k: c for k, c in zip(sorted(fr, key=lambda k: -fr[k]), ["#cde2fb", "#fbd9c9"])}
+cols_b = {k: c for k, c in zip(sorted(fr, key=lambda k: -fr[k]), ["#d3e6ee", "#f3dde3"])}
 for k, c in cols_b.items():
     part = districts[k].intersection(hcell)
     for p in getattr(part, "geoms", [part]):
@@ -186,7 +186,7 @@ for k, (x, y) in DL.items():
     assert districts[k].contains(Point(x, y)), k
     bx.text(x, y, f"منطقه {fa(k)}", ha="center", va="center", fontsize=8, color=INK2, zorder=4,
             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-bx.add_patch(Rectangle((hx0, hy1 - D), D, D, fill=False, ec=SERIES[1], lw=1.6, zorder=6))
+bx.add_patch(Rectangle((hx0, hy1 - D), D, D, fill=False, ec=SERIES[2], lw=1.6, zorder=6))
 # cell size, drawn on the top-right cell of the window
 tx0, ty1 = wx1 - D, wy1
 bx.annotate("", xy=(tx0, wy0 - 0.0012), xytext=(tx0 + D, wy0 - 0.0012),
@@ -201,7 +201,7 @@ bx.set_aspect(1 / KX)
 bx.set_xticks([])
 bx.set_yticks([])
 for s_ in bx.spines.values():
-    s_.set_color(SERIES[1])
+    s_.set_color(SERIES[2])
     s_.set_linewidth(1.4)
 fig.text((BX + WB) / FW, (BY + HB + 0.08) / FH, "(ب) بزرگ‌نمایی: سلول‌های شبکه روی مرز مناطق",
          ha="right", va="bottom", fontsize=9)
