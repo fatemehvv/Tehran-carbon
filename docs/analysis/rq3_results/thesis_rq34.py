@@ -167,7 +167,7 @@ for k, v in tabs.items():
 
 # ================================================================================================ Persian figures
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e0"
-BLUE, ORANGE, GREEN, RED = "#2a78d6", "#eb6834", "#1baf7a", "#e34948"
+BLUE, ORANGE, GREEN, RED = "#0a7396", "#e0a526", "#3fa79c", "#b84a62"
 WIDTH = 6.3
 plt.rcParams.update({
     "font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "axes.titlesize": 9, "axes.labelsize": 8.5,

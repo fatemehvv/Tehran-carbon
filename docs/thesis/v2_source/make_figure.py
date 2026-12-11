@@ -22,7 +22,7 @@ th { font-weight:600; font-size:19px; line-height:1.4; padding:10px 8px; border-
 th:first-child { width:310px; }
 td { text-align:center; font-size:26px; padding:6px 4px; border-bottom:1px solid #d0d7de; }
 td.name { text-align:right; font-size:20px; font-weight:500; padding-right:6px; }
-tr.me td { background:#FFD6C1; font-weight:700; border-bottom:2px solid #1f2328; }
+tr.me td { background:#f6e6b8; font-weight:700; border-bottom:2px solid #1f2328; }
 .y { color:#1f2328; } .n { color:#57606a; } .r { color:#8c959f; }
 .legend { margin-top:16px; font-size:19px; color:#424a53; text-align:center; word-spacing:2px; }
 """

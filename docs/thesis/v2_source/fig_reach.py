@@ -39,7 +39,7 @@ def tick(fmt):
 
 
 d = pd.read_csv(CSV, encoding="utf-8-sig")
-COL = {"SLX-OLS": "#2a78d6", "SLX-GBM": "#e8663a", "SLX-RF": "#2a9d8f"}
+COL = {"SLX-OLS": "#0a7396", "SLX-GBM": "#e0a526", "SLX-RF": "#3fa79c"}
 NAME = {"SLX-OLS": "وقفه مکانی، حداقل مربعات", "SLX-GBM": "وقفه مکانی، تقویت گرادیانی", "SLX-RF": "وقفه مکانی، جنگل تصادفی"}
 fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6))
 for ax, metric, ylab in ((axes[0], "spearman", "همبستگی رتبه‌ای اسپیرمن"), (axes[1], "pr_auc", "سطح زیر منحنی دقت–بازیابی")):
@@ -47,7 +47,7 @@ for ax, metric, ylab in ((axes[0], "spearman", "همبستگی رتبه‌ای �
         for year, ls, mk in ((1402, "-", "o"), (1403, "--", "s")):
             t = d[(d.family == fam) & (d.year == year)].sort_values("reach_km")
             ax.plot(t.reach_km, t[metric], ls=ls, marker=mk, ms=3.5, lw=1.4, color=c, mec="white", mew=0.6)
-    for fam, c, dx in (("MLP", MUTED, 0.0), ("SAGE", "#7b3fb5", 0.0)):
+    for fam, c, dx in (("MLP", MUTED, 0.0), ("SAGE", "#b84a62", 0.0)):
         for year, mk, off in ((1402, "o", -0.6), (1403, "s", 0.6)):
             t = d[(d.family == fam) & (d.year == year)]
             if t.empty:
@@ -67,7 +67,7 @@ for ax, metric, ylab in ((axes[0], "spearman", "همبستگی رتبه‌ای �
     ax.set_xticks([0, 10, 20, 30, 40])
 from matplotlib.lines import Line2D  # noqa: E402
 handles = [Line2D([], [], color=c, lw=1.6) for c in COL.values()] + [
-    Line2D([], [], color="#7b3fb5", marker="o", ls="none", ms=6), Line2D([], [], color=MUTED, marker="o", ls="none", ms=6),
+    Line2D([], [], color="#b84a62", marker="o", ls="none", ms=6), Line2D([], [], color=MUTED, marker="o", ls="none", ms=6),
     Line2D([], [], color=INK2, lw=1.4, ls="-", marker="o", ms=3.5), Line2D([], [], color=INK2, lw=1.4, ls="--", marker="s", ms=3.5)]
 labels = [fa(n) for n in NAME.values()] + [fa("شبکه گراف سه‌لایه (میانگین پنج بذر؛ خط: بازه تک‌بذرها)"),
                                           fa("پرسپترون چندلایه، بدون همسایگی"), fa("۱۴۰۲"), fa("۱۴۰۳")]
