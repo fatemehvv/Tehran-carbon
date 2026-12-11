@@ -23,6 +23,9 @@ INK, INK2, MUTED = "#0b0b0b", "#52514e", "#8a8984"
 BLUE, BLUE_L, ORANGE, ORANGE_L, GRAY_L = "#0a7396", "#e3f0f5", "#e0a526", "#fbf3df", "#f2f1ed"
 plt.rcParams.update({"font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "text.color": INK,
                      "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white"})
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "v2_source"))
+import fa_font  # noqa: E402  (B Nazanin lettering, request d153)
+fa_font.setup(FONT)
 
 fig, ax = plt.subplots(figsize=(6.3, 6.0))
 ax.set_xlim(0, 100)

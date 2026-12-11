@@ -20,6 +20,9 @@ plt.rcParams.update({"font.family": "Vazirmatn", "font.size": 9, "axes.edgecolor
                      "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "legend.frameon": False,
                      "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white"})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fa_font  # noqa: E402  (B Nazanin lettering, request d153)
+fa_font.setup(FONT)
 FA = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
 
 

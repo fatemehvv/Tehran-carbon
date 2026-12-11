@@ -41,6 +41,9 @@ plt.rcParams.update({
     "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "legend.frameon": False, "axes.edgecolor": MUTED,
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "savefig.dpi": 300, "savefig.bbox": "tight",
     "figure.facecolor": "white"})
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "v2_source"))
+import fa_font  # noqa: E402  (B Nazanin lettering, request d153)
+fa_font.setup(FONT)
 FA = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
 
 

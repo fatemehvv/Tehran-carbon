@@ -12,19 +12,26 @@ FONT, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 MARK = {"yes": '<span class="y">●</span>', "no": '<span class="n">○</span>', "nr": '<span class="r">–</span>'}
 faces = "".join(f"@font-face {{ font-family:'Vazirmatn'; font-weight:{w}; src:url('file://{FONT}/Vazirmatn-{n}.ttf'); }}\n"
                 for w, n in ((400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")))
+# request d153: B Nazanin, the font of the thesis text, with FreeSerif and Vazirmatn for the characters it lacks;
+# every size 1.2 times its earlier value (B Nazanin is narrower and looks smaller at the same size), see fa_font.py
+NAZ = [p for p in FONT.iterdir() if "nazanin" in p.name.lower() and p.suffix.lower() == ".ttf"]
+if not NAZ:
+    raise SystemExit(f"no B Nazanin .ttf in {FONT}")
+faces += f"@font-face {{ font-family:'B Nazanin'; src:url('file://{NAZ[0]}'); }}\n"
+faces += "@font-face { font-family:'FreeSerif'; src:url('file:///usr/share/fonts/truetype/freefont/FreeSerif.ttf'); }\n"
 css = faces + """
-body { margin:0; background:#fff; font-family:'Vazirmatn'; color:#1f2328; }
+body { margin:0; background:#fff; font-family:'B Nazanin','FreeSerif','Vazirmatn'; color:#1f2328; }
 .wrap { width:1200px; padding:24px 30px 20px; box-sizing:border-box; }
-h2 { font-size:24px; font-weight:700; margin:6px 0 6px; }
+h2 { font-size:29px; font-weight:700; margin:6px 0 6px; }
 h2.second { margin-top:30px; }
 table { border-collapse:collapse; width:100%; table-layout:fixed; }
-th { font-weight:600; font-size:19px; line-height:1.4; padding:10px 8px; border-bottom:2px solid #1f2328; vertical-align:bottom; }
+th { font-weight:700; font-size:23px; line-height:1.4; padding:10px 8px; border-bottom:2px solid #1f2328; vertical-align:bottom; }
 th:first-child { width:310px; }
 td { text-align:center; font-size:26px; padding:6px 4px; border-bottom:1px solid #d0d7de; }
-td.name { text-align:right; font-size:20px; font-weight:500; padding-right:6px; }
+td.name { text-align:right; font-size:24px; font-weight:400; padding-right:6px; }
 tr.me td { background:#f6e6b8; font-weight:700; border-bottom:2px solid #1f2328; }
 .y { color:#1f2328; } .n { color:#57606a; } .r { color:#8c959f; }
-.legend { margin-top:16px; font-size:19px; color:#424a53; text-align:center; word-spacing:2px; }
+.legend { margin-top:16px; font-size:23px; color:#424a53; text-align:center; word-spacing:2px; }
 """
 parts = []
 for i, (title, cols, rows) in enumerate(C.FIGURE_PANELS):

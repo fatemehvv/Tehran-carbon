@@ -53,6 +53,9 @@ plt.rcParams.update({
     "axes.titlecolor": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
     "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True, "lines.linewidth": 2, "figure.dpi": 100,
     "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white", "axes.unicode_minus": True})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fa_font  # noqa: E402  (B Nazanin lettering, request d153)
+fa_font.setup(FONT)
 
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
