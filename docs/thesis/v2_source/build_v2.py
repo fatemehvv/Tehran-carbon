@@ -164,7 +164,7 @@ def table_xml(header, rows, pcts) -> str:
     pre = re.sub(r"<w:tblGrid>.*?</w:tblGrid>", f"<w:tblGrid>{grid}</w:tblGrid>", pre, flags=re.S)
 
     def cell(text, pct, head):
-        shd = '<w:shd w:val="clear" w:color="auto" w:fill="FFD6C1"/>' if head else ""
+        shd = '<w:shd w:val="clear" w:color="auto" w:fill="D3E6EE"/>' if head else ""
         return (f'<w:tc><w:tcPr><w:tcW w:w="{pct}" w:type="pct"/>{shd}<w:vAlign w:val="center"/></w:tcPr>'
                 f'<w:p><w:pPr><w:pStyle w:val="a1"/><w:rPr><w:rtl/></w:rPr></w:pPr>{run(text, bold=head)}</w:p></w:tc>')
     trh = '<w:tr><w:trPr><w:cantSplit/><w:tblHeader/><w:jc w:val="center"/></w:trPr>'
