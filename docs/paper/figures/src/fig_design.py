@@ -17,8 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 W, H = 1400, 1300
 INK, INK2, MUTED, GRID, PAPER = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e0", "#f4f3ef"
-GNN, SLX, NOG, NAVY = "#2a78d6", "#eb6834", "#8a8984", "#104281"
-GNN_T, SLX_T, NOG_T, NAVY_T, ZONE = "#dce9f8", "#fbe3d8", "#ecebe7", "#e3eaf3", "#f3f6fa"
+GNN, SLX, NOG, NAVY = "#0a7396", "#e0a526", "#8a8984", "#043e4f"
+GNN_T, SLX_T, NOG_T, NAVY_T, ZONE = "#dcecf2", "#f8ebcb", "#ecebe7", "#e1ecf0", "#f2f7f9"
 S1, S2, S3, S4 = 17, 18.5, 20, 23
 
 TXT = {

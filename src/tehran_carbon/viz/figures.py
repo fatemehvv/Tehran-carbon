@@ -18,9 +18,9 @@ from ..config import ROOT
 from ..tracking import RunRegistry
 
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e0"
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
-DIV = ["#104281", "#2a78d6", "#f0efec", "#e34948", "#a32b2a"]
+SERIES = ["#0a7396", "#e0a526", "#b84a62", "#3fa79c", "#5b559a", "#8c6a14", "#7a2e45", "#4a5a66"]
+SEQ = ["#d3e6ee", "#a6cddd", "#6eaec8", "#3a8fb0", "#0a7396", "#075870", "#043e4f"]
+DIV = ["#043e4f", "#0a7396", "#f0efec", "#e0a526", "#8c6a14"]
 WIDTH = 6.3                                         # inches, A4 text width
 YEARS = ["1402", "1403"]
 POLICY_LABEL = {"none": "No action", "uniform": "Uniform", "winter": "Winter only", "hotspot": "Hotspot (by NO2)",

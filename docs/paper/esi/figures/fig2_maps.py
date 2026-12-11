@@ -3,8 +3,9 @@ held-out year 2025-26 and their hotspots, on a longitude/latitude frame.
 
 The maps are those of the thesis figure docs/figures/fig06_maps_1404.png (`python main.py figures`), whose run
 outputs are not in the repository. That figure draws every grid cell as a uniform block of 605/126 = 4.80 px, so the
-colour of each of the 72 x 126 cells is read at the block centre and the same colours are drawn again; no value is
-re-computed or re-coloured. The script stops unless every panel gives the 2,436 label cells of the article, every
+colour of each of the 72 x 126 cells is read at the block centre and drawn again; no value is re-computed. The
+colours are moved to the article's palette (petrol blue, mustard, maroon): every cell of panels a-b takes the colour at
+the same position of the new diverging map, and each hotspot class of panel c its new colour (new_palette). The script stops unless every panel gives the 2,436 label cells of the article, every
 block is uniform, the three panels share one domain and panel c holds the four colours of the hotspot classes.
 
 Changes from the thesis figure: a frame with longitude and latitude, cells drawn at their true shape (east-west
@@ -35,7 +36,9 @@ CELL = 605.0 / W                                                # px per cell in
 # top-left corner (px) of the grid in each panel of the thesis figure, located from the cell edges
 ORIGIN = {"a": (30.0, 187.13), "b": (660.0, 187.18), "c": (1290.0, 79.53)}
 LIM = 1.914                     # colour-bar limit of the thesis figure (98th percentile of |z|), read off its bar
-HOT = {"both": "#1baf7a", "observed only": "#2a78d6", "predicted only": "#eb6834", "other label cells": "#f0efec"}
+HOT_OLD = {"both": "#1baf7a", "observed only": "#2a78d6", "predicted only": "#eb6834", "other label cells": "#f0efec"}   # as drawn in the thesis figure
+HOT = {"both": SERIES[2], "observed only": SERIES[0], "predicted only": SERIES[1], "other label cells": "#f0efec"}
+DIV_OLD = ["#104281", "#2a78d6", "#f0efec", "#e34948", "#a32b2a"]      # diverging palette of the thesis figure
 TEHRAN = (51.389, 35.689)                                       # lon, lat
 
 
@@ -60,9 +63,33 @@ def read_cells() -> dict[str, np.ndarray]:
     if not (domain["a"] == domain["c"]).all() or not (domain["b"] == domain["c"]).all():
         raise SystemExit("the panels do not share one label domain")
     found = {"#%02x%02x%02x" % tuple(c) for c in cells["c"][domain["c"]]}
-    if found != set(HOT.values()):
-        raise SystemExit(f"panel c colours {sorted(found)}, expected {sorted(HOT.values())}")
-    return cells
+    if found != set(HOT_OLD.values()):
+        raise SystemExit(f"panel c colours {sorted(found)}, expected {sorted(HOT_OLD.values())}")
+    return new_palette(cells, domain["c"])
+
+
+def new_palette(cells: dict[str, np.ndarray], domain: np.ndarray) -> dict[str, np.ndarray]:
+    """The same cells in the article's palette: a cell of panels a-b takes the colour at the same position of the new
+    diverging colour map (each cell sits on one of the 256 steps of the old map), a hotspot class its new colour."""
+    from matplotlib.colors import LinearSegmentedColormap, to_rgb
+    old = np.rint(LinearSegmentedColormap.from_list("o", DIV_OLD)(np.linspace(0, 1, 256))[:, :3] * 255)
+    new = np.rint(LinearSegmentedColormap.from_list("n", DIV)(np.linspace(0, 1, 256))[:, :3] * 255)
+    out = {}
+    for k in ("a", "b"):
+        v = cells[k][domain]
+        d = np.abs(v[:, None, :] - old[None]).sum(2)
+        if d.min(1).max() > 3:
+            raise SystemExit(f"panel {k}: a cell is not on the diverging colour map of the thesis figure")
+        rgb = np.full((H, W, 3), 255)
+        rgb[domain] = new[d.argmin(1)]
+        out[k] = rgb.astype(int)
+    hot = {tuple(np.rint(np.array(to_rgb(o)) * 255).astype(int)): np.rint(np.array(to_rgb(HOT[n])) * 255).astype(int)
+           for n, o in HOT_OLD.items()}
+    rgb = np.full((H, W, 3), 255)
+    for i, j in zip(*np.nonzero(domain)):
+        rgb[i, j] = hot[tuple(cells["c"][i, j])]
+    out["c"] = rgb.astype(int)
+    return out
 
 
 def rgba(rgb: np.ndarray) -> np.ndarray:
