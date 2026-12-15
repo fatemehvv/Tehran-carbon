@@ -124,7 +124,7 @@ def timing(top_image=None, top_box=None, top_lim=None):
     a2.set_xticklabels(MONTHS, fontsize=7.5)
     a2.set_xlim(-0.7, 11.7)
     a2.invert_xaxis()
-    a2.set_ylabel("روزهای محدودیت خرج‌شده")
+    a2.set_ylabel("روزهای محدودیت مصرف‌شده")
     a2.grid(axis="x", visible=False)
     fa_ticks(a2, "y")
     a2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
