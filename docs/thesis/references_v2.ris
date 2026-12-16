@@ -182,6 +182,22 @@ DO  - 10.5194/amt-17-3439-2024
 ER  - 
 
 TY  - JOUR
+TI  - پایش غلظت دی‌اکسید نیتروژن در دوره کووید-۱۹ با استفاده از داده‌های ماهواره سنتینل-۵ (مطالعه موردی: کلان‌شهر شیراز)
+AU  - عبدالعظیمی, هادی
+AU  - فرهادی, هادی
+AU  - روستا, حسین
+AU  - مختاری, نسرین
+PY  - 1402
+T2  - مخاطرات محیط طبیعی
+VL  - 12
+IS  - 38
+SP  - 113-130
+DO  - 10.22111/jneh.2023.45267.1949
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
+ER  - 
+
+TY  - JOUR
 TI  - The Open-source Data Inventory for Anthropogenic CO 2 , version 2016 (ODIAC2016): a global monthly fossil fuel CO 2 gridded emissions data product for tracer transport simulations and surface flux inversions
 AU  - Tomohiro Oda
 AU  - Shamil Maksyutov
@@ -229,6 +245,34 @@ VL  - 7
 IS  - 1
 SP  - 121
 DO  - 10.1038/s41597-020-0462-2
+ER  - 
+
+TY  - CONF
+TI  - سیاهه انتشار آلایندگی مقدماتی شهر تهران برای سال مبنای ۱۳۹۲
+AU  - شهبازی, حسین
+AU  - تقوایی, سینا
+AU  - حسینی, وحید
+AU  - افشین, حسین
+PY  - 1394
+T2  - چهارمین همایش ملی مدیریت آلودگی هوا و صدا
+CY  - تهران
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
+ER  - 
+
+TY  - JOUR
+TI  - مدل‌سازی فضایی انتشار آلاینده‌های هوا از منابع متحرک در کلان‌شهر کرج
+AU  - معین‌الدینی, مظاهر
+AU  - علی طالشی, محمدصالح
+AU  - عظیمی یانچشمه, رخساره
+PY  - 1396
+T2  - محیط زیست طبیعی
+VL  - 70
+IS  - 4
+SP  - 935-947
+DO  - 10.22059/jne.2017.226747.1334
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
 ER  - 
 
 TY  - JOUR
@@ -314,6 +358,20 @@ ER  -
 
 TY  - GEN
 N1  - S. Halleck Vega and J. P. Elhorst, "The SLX model," Journal of Regional Science, vol. 55, no. 3, pp. 339–363, 2015.
+ER  - 
+
+TY  - JOUR
+TI  - مدل‌سازی توزیع غلظت آلاینده‌های NO2 و O3 با توان تفکیک مکانی مناسب با استفاده از تلفیق داده‌های زمینی و ماهواره‌ای
+AU  - هادیان, امیر
+AU  - مرادی‌زاده, مینا
+PY  - 1403
+T2  - سنجش از دور و GIS ایران
+VL  - 16
+IS  - 2
+SP  - 85-104
+DO  - 10.48308/gisj.2023.103726
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
 ER  - 
 
 TY  - CPAPER
@@ -569,6 +627,34 @@ PY  - 2025
 DO  - 10.3386/w33584
 ER  - 
 
+TY  - JOUR
+TI  - ارزیابی و مقایسه فنی تاثیر طرح زوج یا فرد با سیاست نرخ‌گذاری محدوده، در میزان کاهش آلاینده‌های تولید شده از تردد وسایل نقلیه (مطالعه موردی: محدوده منتخب در شهر تهران)
+AU  - طیرانی یوسف‌آبادی, امیر
+AU  - ماهپور, علیرضا
+AU  - جوانشیر, حسن
+PY  - 1399
+T2  - پژوهشنامه حمل و نقل
+VL  - 17
+IS  - 63
+SP  - 81-96
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
+ER  - 
+
+TY  - JOUR
+TI  - تاثیر تغییر سیاست قیمت‌گذاری محدوده طرح ترافیک در انتخاب وسیله سفر (نمونه موردی: شهر تهران)
+AU  - ممدوحی, امیررضا
+AU  - همرنگ دیرجی قورتلار, اسلام
+PY  - 1400
+T2  - مهندسی عمران شریف
+VL  - 2-37
+IS  - 1/1
+SP  - 13-21
+DO  - 10.24200/j30.2020.53968.2606
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
+ER  - 
+
 TY  - CPAPER
 TI  - Dynamic Electronic Toll Collection via Multi-Agent Deep Reinforcement Learning with Edge-Based Graph Convolutional Networks
 AU  - Wei Qiu
@@ -591,6 +677,21 @@ VL  - 19
 IS  - 8
 SP  - 720-729
 DO  - 10.1080/15568318.2024.2364728
+ER  - 
+
+TY  - JOUR
+TI  - عملکرد یادگیری تقویتی عمیق در کنترل تطبیقی فاز گردش به چپ چراغ راهنمایی
+AU  - گلپایگانی, الهام
+AU  - بابازاده, عباس
+AU  - نیری, امید
+PY  - 1404
+T2  - مهندسی عمران شریف
+VL  - 41
+IS  - 3
+SP  - 25-34
+DO  - 10.24200/j30.2024.64476.3329
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
 ER  - 
 
 TY  - JOUR
@@ -697,6 +798,21 @@ DO  - 10.1016/j.tranpol.2026.104381
 ER  - 
 
 TY  - JOUR
+TI  - بررسی اثرات گسترش اتوبوس‌های تندرو شهری بر ترافیک و آلودگی هوا با استفاده از مدل EMME/2 و IVE (مطالعه موردی: خط شماره ۱۰ مسیر برگشت دانشگاه آزاد به سمت میدان آزادی)
+AU  - اشرفی, خسرو
+AU  - فاتحی, سید مهدی
+AU  - پوته‌ریگی, محمد
+PY  - 1397
+T2  - پژوهش در بهداشت محیط
+VL  - 4
+IS  - 3
+SP  - 165-184
+DO  - 10.22038/jreh.2018.35275.1242
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
+ER  - 
+
+TY  - JOUR
 TI  - Investigating the influence of traffic emission reduction plans on Tehran air quality using WRF/CAMx modeling tools
 AU  - Hossein Shahbazi
 AU  - Rouhollah Ganjiazad
@@ -707,6 +823,22 @@ T2  - Transportation Research Part D: Transport and Environment
 VL  - 57
 SP  - 484-495
 DO  - 10.1016/j.trd.2017.08.001
+ER  - 
+
+TY  - JOUR
+TI  - مطالعه عددی موردی تغییرات زمانی–مکانی غلظت‌های سطحی دی‌اکسید نیتروژن و ازن در تهران با استفاده از مدل WRF-Chem
+AU  - شیرین, مژگان
+AU  - قرایلو, مریم
+AU  - علی‌اکبری بیدختی, عباسعلی
+AU  - پگاه‌فر, نفیسه
+PY  - 1402
+T2  - فیزیک زمین و فضا
+VL  - 49
+IS  - 2
+SP  - 471-490
+DO  - 10.22059/jesphys.2022.346020.1007449
+LA  - fa
+N1  - سال انتشار به تقویم شمسی است.
 ER  - 
 
 TY  - JOUR
@@ -760,15 +892,7 @@ DO  - 10.1016/j.scitotenv.2026.182069
 ER  - 
 
 TY  - GEN
-N1  - D. Shepard, "A two-dimensional interpolation function for irregularly-spaced data," in Proc. 23rd ACM National Conference, 1968, pp. 517–524.
-ER  - 
-
-TY  - GEN
 N1  - IPCC, 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 1: General Guidance and Reporting; Volume 2: Energy. Hayama, Japan: IGES, 2006.
-ER  - 
-
-TY  - GEN
-N1  - World Resources Institute, C40 Cities and ICLEI, Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC). Washington, DC: WRI, 2014.
 ER  - 
 
 TY  - GEN
@@ -804,14 +928,6 @@ ER  -
 
 TY  - GEN
 N1  - L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
-ER  - 
-
-TY  - GEN
-N1  - G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
-ER  - 
-
-TY  - GEN
-N1  - J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
 ER  - 
 
 TY  - GEN

@@ -2,6 +2,8 @@
 
 این فایل همۀ منابع فایل `thesis_v2_chapters_1-5.docx` را به ترتیب شمارۀ فعلی (نخستین ارجاع در متن، روش IEEE) نگه می‌دارد. «کجا» شمارۀ بخش‌هایی است که منبع در آن‌ها ارجاع شده است. برای منابعی که در نسخۀ نخست (پرسش‌های سوم و چهارم و مراجع پروپوزال) یا در این نسخه (نتایج شاخۀ `paper_TC`: شعاع دید، استنباط با بلوک‌های کم، کنترل نشت و مقاله‌های تازۀ گراف و NO₂) افزوده شدند، دلیل آوردن هم آمده است.
 
+> **د۱۵۵، د۱۵۷ و د۱۷۵ (آذر ۱۴۰۵، در `review/requests.md`).** کوتاه کردن فصل ۳ (د۱۵۵) دو منبع را برداشت (GPC و شپرد) و کوتاه کردن فصل ۴ (د۱۵۷) دو منبع دیگر را (شیفر و کوهن): ۷۴ منبع به ۷۰ رسید. د۱۷۵ نه منبع فارسی به فصل ۲ افزود: ۷۹ منبع. پس از هر گام، منابع به ترتیب نخستین ارجاع دوباره شماره خوردند؛ شماره پیش از هر گام زیر هر منبع آمده است. «کجا» از متن کنونی دوباره ساخته شد. جمله‌های «چرا» از گام‌های پیشین‌اند. چهار منبع برداشته‌شده، با یادداشت کاملشان، در پایان این فایل آمده‌اند. این فایل و `references_v2.ris` تا د۱۷۵ از د۱۵۴ به‌روز نشده بودند؛ همان دو فایل بی‌هیچ تغییری در `references_archive/` نگه داشته شده‌اند (`references_notes_v2_d154.md` و `references_v2_d154.ris`).
+
 > **گام ۲۰ (آذر ۱۴۰۵، د۱۵۴ در `review/requests.md`).** شمار منابع از ۱۸۶ به ۷۴ رسید. فصل ۲ شصت منبع، فصل ۳ سی‌وچهار و فصل ۴ چهارده منبع دارد (برخی در چند فصل)، و فصل‌های ۱ و ۵ و پیوست‌ها بی‌منبع‌اند. در فصل ۲ منابعی ماندند که کاری نزدیک به کار فنی این پژوهش کرده‌اند یا روش و داده آن بر آن‌ها تکیه دارد. بخش شهر هوشمند (۲-۳-۱۱ پیشین) در ۲-۲ و بخش شبیه‌سازی پیش از اجرا (۲-۳-۱۰ پیشین) در ۲-۳-۹ ادغام شد، و پژوهش‌های تهران اکنون ۲-۳-۱۰ است. در فصل ۳ تنها منابعی ماندند که عدد، روش یا داده آن‌ها به کار رفته است، و در فصل ۴ تنها مقایسه‌های اصلی؛ جاهای دیگر به بخش مرور ادبیات ارجاع می‌دهند. دو منبع IPCC ۲۰۰۶ در یک مدخل آمدند. منابع حذف‌شده در پایان این فایل، با شماره پیش از گام ۲۰، آمده‌اند. همه منابع به ترتیب نخستین ارجاع دوباره شماره خوردند و شماره پیشین هر منبع زیر آن آمده است؛ «کجا» از متن پس از این گام دوباره ساخته شد. جمله «چرا» از گام‌های پیشین است؛ فهرست بخش‌هایی که پیش‌تر در پرانتز پایان آن می‌آمد برداشته شد، چون «کجا» جای آن را دارد.
 
 > **گام ۱۹ (آذر ۱۴۰۵، د۱۴۶ تا د۱۴۸ در `review/requests.md`).** پنج منبع تازه در مرور ادبیات افزوده شد: یانکو و همکاران ۲۰۲۶، روی و همکاران ۲۰۲۱، آرانگو و پلوف ۲۰۲۰، اسلانی و همکاران ۲۰۱۸ و روئیس دِ گائونا و همکاران ۲۰۲۳. همه با صفحه ناشر یا arXiv سنجیده شدند. سه منبع تهران ([157] تا [159]) اکنون منبع جدول (۴-۱۷) هم هستند. همه منابع به ترتیب نخستین ارجاع دوباره شماره خوردند و شمار منابع ۱۸۶ شد. شماره پیشین هر منبع جابه‌جاشده زیر آن آمده است.
@@ -40,7 +42,7 @@
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [9]
 
 **[6]** W. L. Hamilton, R. Ying, and J. Leskovec, "Inductive representation learning on large graphs," in Advances in Neural Information Processing Systems 30, 2017.
-- کجا: ۲-۲، ۳-۴-۱۱، جدول (۳-۶)
+- کجا: ۲-۲، ۳-۴-۱۱، جدول (۳-۵)
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [7]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [11]
 
@@ -51,7 +53,7 @@
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [12]
 
 **[8]** D. A. Griffith, "Effective geographic sample size in the presence of spatial autocorrelation," Annals of the Association of American Geographers, vol. 95, no. 4, pp. 740–760, 2005.
-- کجا: ۲-۲، ۲-۳-۶، ۴-۳-۱
+- کجا: ۲-۲، ۲-۳-۶
 - چرا: اندازۀ نمونۀ مؤثر در حضور خودهمبستگی مکانی؛ پشتوانۀ عدد ۴٫۹ برای هدف.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [8]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [13]
@@ -63,430 +65,547 @@
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [14]
 
 **[10]** J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, "Proximal policy optimization algorithms," arXiv:1707.06347, 2017.
-- کجا: ۲-۲، ۳-۳، ۳-۴-۱۷
+- کجا: ۲-۲، ۳-۴-۱۶
 - چرا: الگوریتم PPO؛ اکنون در مبانی نظری فصل ۲ هم آمده.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [9]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [15]
 
 **[11]** R. T. Rockafellar and S. Uryasev, "Optimization of conditional value-at-risk," Journal of Risk, vol. 2, no. 3, pp. 21–41, 2000.
-- کجا: ۲-۲، ۲-۳-۹، ۳-۴-۱۸
+- کجا: ۲-۲، ۲-۳-۹، ۳-۴-۱۷
 - چرا: تعریف ارزش در معرض خطر شرطی؛ معیار ریسک پرسش چهارم.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [12]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [18]
 
 **[12]** J. P. Veefkind et al., "TROPOMI on the ESA Sentinel-5 Precursor: A GMES mission for global observations of the atmospheric composition for climate, air quality and ozone layer applications," Remote Sensing of Environment, vol. 120, pp. 70–83, 2012.
-- کجا: ۲-۳-۱، ۳-۳
+- کجا: ۲-۳-۱
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [13]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [19]
 
 **[13]** C. G. MacDonald, J.-P. Mastrogiacomo, J. L. Laughner, J. K. Hedelius, R. Nassar, and D. Wunch, "Estimating enhancement ratios of nitrogen dioxide, carbon monoxide and carbon dioxide using satellite observations," Atmospheric Chemistry and Physics, vol. 23, pp. 3493–3516, 2023.
-- کجا: ۲-۳-۱، ۲-۳-۱۰، جدول (۲-۱)، ۳-۳، ۴-۳-۳
+- کجا: ۲-۳-۱، ۲-۳-۱۰، جدول (۲-۱)، ۳-۳
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [21]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [27]
 
 **[14]** S. Beirle and T. Wagner, "A new method for estimating megacity NOx emissions and lifetimes from satellite observations," Atmospheric Measurement Techniques, vol. 17, no. 11, pp. 3439–3453, 2024.
-- کجا: ۲-۳-۱، جدول (۲-۱)، ۳-۳، ۴-۳-۲
+- کجا: ۲-۳-۱، جدول (۲-۱)، ۴-۳-۲
 - چرا: روش تازۀ برآورد انتشار و عمر NOx کلان‌شهرها (حدود ۲٫۴ ساعت، ۱۰۰ شهر)؛ پشتوانۀ عمر کوتاه NO₂.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [23]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [29]
 
-**[15]** T. Oda, S. Maksyutov, and R. J. Andres, "The Open-source Data Inventory for Anthropogenic CO2, version 2016 (ODIAC2016): A global monthly fossil fuel CO2 gridded emissions data product for tracer transport simulations and surface flux inversions," Earth System Science Data, vol. 10, pp. 87–107, 2018.
-- کجا: ۲-۳-۲، ۲-۳-۳، جدول (۳-۱)، ۴-۲-۲
+**[15]** ه. عبدالعظیمی، ه. فرهادی، ح. روستا و ن. مختاری، «پایش غلظت دی‌اکسید نیتروژن در دوره کووید-۱۹ با استفاده از داده‌های ماهواره سنتینل-۵ (مطالعه موردی: کلان‌شهر شیراز)»، مخاطرات محیط طبیعی، دوره ۱۲، شماره ۳۸، ص. ۱۱۳–۱۳۰، ۱۴۰۲.
+- کجا: ۲-۳-۱
+- چرا: NO₂ سنتینل-۵ پیش‌درآمد در یک کلان‌شهر ایران (شیراز، ۲۰۱۹ و ۲۰۲۰): بیشینه در هسته مرکزی و پرتردد شهر، و باد با بیشترین همبستگی با میانگین ماهانه در میان عوامل اقلیمی؛ پشتوانه جای باد و دما در ویژگی‌های مدل.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[16]** T. Oda, S. Maksyutov, and R. J. Andres, "The Open-source Data Inventory for Anthropogenic CO2, version 2016 (ODIAC2016): A global monthly fossil fuel CO2 gridded emissions data product for tracer transport simulations and surface flux inversions," Earth System Science Data, vol. 10, pp. 87–107, 2018.
+- کجا: ۲-۳-۲، ۲-۳-۳، جدول (۳-۱)، ۴-۲-۱
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [28]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [34]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [15]
 
-**[16]** K. R. Gurney et al., "Comparison of global downscaled versus bottom-up fossil fuel CO2 emissions at the urban scale in four U.S. urban areas," Journal of Geophysical Research: Atmospheres, vol. 124, no. 5, pp. 2823–2840, 2019.
+**[17]** K. R. Gurney et al., "Comparison of global downscaled versus bottom-up fossil fuel CO2 emissions at the urban scale in four U.S. urban areas," Journal of Geophysical Research: Atmospheres, vol. 124, no. 5, pp. 2823–2840, 2019.
 - کجا: ۲-۳-۲، ۲-۳-۳، ۲-۴، جدول (۲-۱)
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [29]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [35]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [16]
 
-**[17]** M. Crippa et al., "High resolution temporal profiles in the Emissions Database for Global Atmospheric Research," Scientific Data, vol. 7, 121, 2020.
-- کجا: ۲-۳-۲، جدول (۳-۱)، ۴-۲-۲
+**[18]** M. Crippa et al., "High resolution temporal profiles in the Emissions Database for Global Atmospheric Research," Scientific Data, vol. 7, 121, 2020.
+- کجا: ۲-۳-۲، جدول (۳-۱)، ۴-۲-۱
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [30]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [36]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [17]
 
-**[18]** H. Shahbazi, A. M. Abolmaali, H. Alizadeh, H. Salavati, H. Zokaei, R. Zandavi, S. Torbatian, D. Yazgi, and V. Hosseini, "An emission inventory update for Tehran: The difference between air pollution and greenhouse gas source contributions," Atmospheric Research, vol. 275, 106240, 2022.
-- کجا: ۲-۳-۲، ۲-۳-۱۰، ۲-۴، جدول (۲-۱)، جدول (۳-۳)، ۳-۴-۳، ۳-۵، ۴-۲-۲
+**[19]** ح. شهبازی، س. تقوایی، و. حسینی و ح. افشین، «سیاهه انتشار آلایندگی مقدماتی شهر تهران برای سال مبنای ۱۳۹۲»، در چهارمین همایش ملی مدیریت آلودگی هوا و صدا، تهران، ۱۳۹۴.
+- کجا: ۲-۳-۲، ۲-۳-۱۰
+- چرا: سیاهه پایین‌به‌بالای مقدماتی تهران برای سال ۱۳۹۲، با مدل بین‌المللی انتشار خودرو (IVE) و حجم ترافیک مدل تقاضای سفر؛ پیشینه سیاهه ۲۰۲۲ همین گروه.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[20]** م. معین‌الدینی، م. ص. علی طالشی و ر. عظیمی یانچشمه، «مدل‌سازی فضایی انتشار آلاینده‌های هوا از منابع متحرک در کلان‌شهر کرج»، محیط زیست طبیعی، دوره ۷۰، شماره ۴، ص. ۹۳۵–۹۴۷، ۱۳۹۶.
+- کجا: ۲-۳-۲
+- چرا: نقشه انتشار منابع متحرک کرج روی شبکه‌ای با سلول‌های ۵۰ متری با همان مدل انتشار، CO₂ هم در آن.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[21]** H. Shahbazi, A. M. Abolmaali, H. Alizadeh, H. Salavati, H. Zokaei, R. Zandavi, S. Torbatian, D. Yazgi, and V. Hosseini, "An emission inventory update for Tehran: The difference between air pollution and greenhouse gas source contributions," Atmospheric Research, vol. 275, 106240, 2022.
+- کجا: ۲-۳-۲، ۲-۳-۱۰، ۲-۴، جدول (۲-۱)، جدول (۳-۳)، ۳-۴-۳، ۴-۲-۱
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [32]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [38]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [18]
 
-**[19]** X. Liang and X. Li, "Carbon emission causal discovery and multi-step forecasting for global cities," Cities, vol. 148, 104881, 2024.
+**[22]** X. Liang and X. Li, "Carbon emission causal discovery and multi-step forecasting for global cities," Cities, vol. 148, 104881, 2024.
 - کجا: ۲-۳-۳، جدول (۲-۱)
 - چرا: مرجع پروپوزال؛ پیش‌بینی انتشار کربن شهرها با شبکۀ گراف (FC-HGNN)؛ نشان می‌دهد گراف میان شهرهاست، نه درون شهر.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [34]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [40]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [19]
 
-**[20]** J. Zeng, Y. Liu, J. Ding, J. Yuan, and Y. Li, "Estimating on-road transportation carbon emissions from open data of road network and origin-destination flow data," arXiv:2402.05153, 2024.
+**[23]** J. Zeng, Y. Liu, J. Ding, J. Yuan, and Y. Li, "Estimating on-road transportation carbon emissions from open data of road network and origin-destination flow data," arXiv:2402.05153, 2024.
 - کجا: ۲-۳-۳، ۲-۴، جدول (۲-۱)، ۳-۳، ۳-۴-۱۱، ۴-۳-۲
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [36]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [42]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [20]
 
-**[21]** J. Zeng et al., "OpenCarbon: A contrastive learning-based cross-modality neural approach for high-resolution carbon emission prediction using open data," in Proc. 34th Int. Joint Conf. Artificial Intelligence (IJCAI), 2025, pp. 9999–10007.
+**[24]** J. Zeng et al., "OpenCarbon: A contrastive learning-based cross-modality neural approach for high-resolution carbon emission prediction using open data," in Proc. 34th Int. Joint Conf. Artificial Intelligence (IJCAI), 2025, pp. 9999–10007.
 - کجا: ۲-۳-۳، ۲-۳-۶، ۲-۴، جدول (۲-۱)
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [37]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [43]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [21]
 
-**[22]** W. Shao et al., "Mapping Chinese urban carbon emissions with a graph-based multi-branch deep learning framework," GIScience & Remote Sensing, vol. 63, no. 1, 2631837, 2026.
+**[25]** W. Shao et al., "Mapping Chinese urban carbon emissions with a graph-based multi-branch deep learning framework," GIScience & Remote Sensing, vol. 63, no. 1, 2631837, 2026.
 - کجا: ۲-۳-۳
 - چرا: نقشه‌سازی کربن شهری چین با گراف چندشاخه و نظارت ضعیف (۲۰۲۶)؛ برچسب سطح شهر کم است.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [42]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [48]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [22]
 
-**[23]** J. Arevalo, T. Solorio, M. Montes-y-Gómez, and F. A. González, "Gated multimodal units for information fusion," in ICLR Workshop Track, 2017, arXiv:1702.01992.
+**[26]** J. Arevalo, T. Solorio, M. Montes-y-Gómez, and F. A. González, "Gated multimodal units for information fusion," in ICLR Workshop Track, 2017, arXiv:1702.01992.
 - کجا: ۲-۳-۴، ۳-۴-۱۰
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [43]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [49]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [23]
 
-**[24]** S. Halleck Vega and J. P. Elhorst, "The SLX model," Journal of Regional Science, vol. 55, no. 3, pp. 339–363, 2015.
-- کجا: ۲-۳-۴، ۲-۳-۵، ۲-۴، جدول (۳-۶)، ۳-۴-۱۴
+**[27]** S. Halleck Vega and J. P. Elhorst, "The SLX model," Journal of Regional Science, vol. 55, no. 3, pp. 339–363, 2015.
+- کجا: ۲-۳-۴، ۲-۳-۵، ۲-۴، جدول (۳-۵)
 - چرا: مدل SLX در اقتصادسنجی فضایی؛ مبنای مدل‌های وقفۀ مکانی.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [44]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [50]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [24]
 
-**[25]** S. Wang, Y. Li, J. Zhang, Q. Meng, L. Meng, and F. Gao, "PM2.5-GNN: A domain knowledge enhanced graph neural network for PM2.5 forecasting," in Proc. 28th Int. Conf. Advances in Geographic Information Systems (SIGSPATIAL), 2020, pp. 163–166.
-- کجا: ۲-۳-۴، ۳-۳، ۳-۴-۱۲
+**[28]** ا. هادیان و م. مرادی‌زاده، «مدل‌سازی توزیع غلظت آلاینده‌های NO₂ و O₃ با توان تفکیک مکانی مناسب با استفاده از تلفیق داده‌های زمینی و ماهواره‌ای»، سنجش از دور و GIS ایران، سال ۱۶، شماره ۲، ص. ۸۵–۱۰۴، ۱۴۰۳.
+- کجا: ۲-۳-۴، ۲-۳-۱۰، جدول (۲-۱)
+- چرا: تنها نقشه یک‌کیلومتری NO₂ تهران در کارهای مرورشده: تلفیق سنتینل-۵ پیش‌درآمد و ۲۱ ایستگاه با حذف اریبی و کریجینگ؛ هدف غلظت ایستگاه‌هاست و ایستگاه‌های آزمون تصادفی برگزیده شده‌اند.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[29]** S. Wang, Y. Li, J. Zhang, Q. Meng, L. Meng, and F. Gao, "PM2.5-GNN: A domain knowledge enhanced graph neural network for PM2.5 forecasting," in Proc. 28th Int. Conf. Advances in Geographic Information Systems (SIGSPATIAL), 2020, pp. 163–166.
+- کجا: ۲-۳-۴، ۳-۳
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [49]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [55]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [25]
 
-**[26]** K. H. Hettige, J. Ji, S. Xiang, C. Long, G. Cong, and J. Wang, "AirPhyNet: Harnessing physics-guided neural networks for air quality prediction," in Proc. Int. Conf. Learning Representations (ICLR), 2024.
-- کجا: ۲-۳-۴، ۳-۳، ۳-۴-۱۲
+**[30]** K. H. Hettige, J. Ji, S. Xiang, C. Long, G. Cong, and J. Wang, "AirPhyNet: Harnessing physics-guided neural networks for air quality prediction," in Proc. Int. Conf. Learning Representations (ICLR), 2024.
+- کجا: ۲-۳-۴، ۳-۳
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [53]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [59]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [26]
 
-**[27]** S. Wang, Y. Zhang, X. Lin, X. Piao, Y. Hu, and B. Yin, "CMDNet: A cross-modality spatiotemporal graph network for enhanced air pollution prediction with high-resolution satellite data," IEEE Transactions on Geoscience and Remote Sensing, vol. 63, pp. 1–14, 2025.
+**[31]** S. Wang, Y. Zhang, X. Lin, X. Piao, Y. Hu, and B. Yin, "CMDNet: A cross-modality spatiotemporal graph network for enhanced air pollution prediction with high-resolution satellite data," IEEE Transactions on Geoscience and Remote Sensing, vol. 63, pp. 1–14, 2025.
 - کجا: ۲-۳-۴
 - چرا: شبکۀ گراف چندوجهی برای پیش‌بینی آلودگی هوا (۲۰۲۵)؛ همجوشی و گراف در کنار هم.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [57]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [63]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [64]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [27]
 
-**[28]** L. Grinsztajn, E. Oyallon, and G. Varoquaux, "Why do tree-based models still outperform deep learning on typical tabular data?," in Advances in Neural Information Processing Systems 35, Datasets and Benchmarks Track, 2022.
+**[32]** L. Grinsztajn, E. Oyallon, and G. Varoquaux, "Why do tree-based models still outperform deep learning on typical tabular data?," in Advances in Neural Information Processing Systems 35, Datasets and Benchmarks Track, 2022.
 - کجا: ۲-۳-۴، ۲-۴، ۴-۳-۲
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [60]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [66]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [67]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [28]
 
-**[29]** G. Hoek, R. Beelen, K. de Hoogh, D. Vienneau, J. Gulliver, P. Fischer, and D. Briggs, "A review of land-use regression models to assess spatial variation of outdoor air pollution," Atmospheric Environment, vol. 42, no. 33, pp. 7561–7578, 2008.
+**[33]** G. Hoek, R. Beelen, K. de Hoogh, D. Vienneau, J. Gulliver, P. Fischer, and D. Briggs, "A review of land-use regression models to assess spatial variation of outdoor air pollution," Atmospheric Environment, vol. 42, no. 33, pp. 7561–7578, 2008.
 - کجا: ۲-۳-۵
 - چرا: مرور رگرسیون کاربری زمین؛ حلقه‌های بافر همان ساختار مدل وقفۀ مکانی‌اند.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [61]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [67]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [68]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [29]
 
-**[30]** H. Gao, F. Yang, Y. Yang, Y. Xu, and Y. Su, "Adaptive receptive field graph neural networks," Neural Networks, vol. 190, 107658, 2025.
+**[34]** H. Gao, F. Yang, Y. Yang, Y. Xu, and Y. Su, "Adaptive receptive field graph neural networks," Neural Networks, vol. 190, 107658, 2025.
 - کجا: ۲-۳-۵، جدول (۲-۱)
 - چرا: شبکۀ گراف با میدان دید تطبیقی (۲۰۲۵)؛ نشان می‌دهد میدان دید یک انتخاب طراحی مهم است.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [71]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [77]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [78]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [30]
 
-**[31]** R. Schmidt and L. L. S. Ong, "From leaves to breezes: Machine learning based prediction of nitrogen dioxide concentration from surrounding urban greenery and meteorological, spatial, and traffic characteristics in Berlin, Germany," Ecological Informatics, vol. 93, 103568, 2026.
+**[35]** R. Schmidt and L. L. S. Ong, "From leaves to breezes: Machine learning based prediction of nitrogen dioxide concentration from surrounding urban greenery and meteorological, spatial, and traffic characteristics in Berlin, Germany," Ecological Informatics, vol. 93, 103568, 2026.
 - کجا: ۲-۳-۵، ۲-۴، جدول (۲-۱)، ۴-۳-۲
 - چرا: NO₂ شهری برلین با ۱۶ ایستگاه (۲۰۲۶)؛ دقت برابر جنگل تصادفی و شبکۀ گراف مکانی، هم‌سو با یافتۀ این پژوهش.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [76]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [82]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [83]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [31]
 
-**[32]** S. Du, H. Wei, D. Y. Lee, Z. Hu, and S. Pan, "Graph-based physics-guided urban PM2.5 air quality imputation with constrained monitoring data," ACM Transactions on Sensor Networks, vol. 22, no. 4, pp. 1–23, 2026.
+**[36]** S. Du, H. Wei, D. Y. Lee, Z. Hu, and S. Pan, "Graph-based physics-guided urban PM2.5 air quality imputation with constrained monitoring data," ACM Transactions on Sensor Networks, vol. 22, no. 4, pp. 1–23, 2026.
 - کجا: ۲-۳-۵، ۲-۴
 - چرا: شبکه‌های گراف داده‌محور بدون فیزیک از درون‌یابی مکانی ساده بهتر نبودند (PM2.5 شهری، ۲۰۲۶).
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [77]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [83]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [84]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [32]
 
-**[33]** D. R. Roberts et al., "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure," Ecography, vol. 40, no. 8, pp. 913–929, 2017.
-- کجا: ۲-۳-۶، ۲-۴، ۳-۳، ۳-۴-۹
+**[37]** D. R. Roberts et al., "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure," Ecography, vol. 40, no. 8, pp. 913–929, 2017.
+- کجا: ۲-۳-۶، ۲-۴، ۳-۳
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [82]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [88]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [89]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [33]
 
-**[34]** D. Lakens, "Equivalence tests: A practical primer for t tests, correlations, and meta-analyses," Social Psychological and Personality Science, vol. 8, no. 4, pp. 355–362, 2017.
+**[38]** D. Lakens, "Equivalence tests: A practical primer for t tests, correlations, and meta-analyses," Social Psychological and Personality Science, vol. 8, no. 4, pp. 355–362, 2017.
 - کجا: ۲-۳-۶
 - چرا: آزمون هم‌ارزی (دو آزمون یک‌طرفه)؛ مبنای حکم «هم‌ارز» با حاشیۀ ۰٫۰۲.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [83]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [89]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [90]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [34]
 
-**[35]** S. Holm, "A simple sequentially rejective multiple test procedure," Scandinavian Journal of Statistics, vol. 6, no. 2, pp. 65–70, 1979.
+**[39]** S. Holm, "A simple sequentially rejective multiple test procedure," Scandinavian Journal of Statistics, vol. 6, no. 2, pp. 65–70, 1979.
 - کجا: ۲-۳-۶
 - چرا: تعدیل هولم برای مقایسه‌های چندگانه.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [84]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [90]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [91]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [35]
 
-**[36]** P. Ploton et al., "Spatial validation reveals poor predictive performance of large-scale ecological mapping models," Nature Communications, vol. 11, 4540, 2020.
+**[40]** P. Ploton et al., "Spatial validation reveals poor predictive performance of large-scale ecological mapping models," Nature Communications, vol. 11, 4540, 2020.
 - کجا: ۲-۳-۶، ۲-۴، جدول (۲-۱)، ۴-۳-۲
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [88]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [94]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [95]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [36]
 
-**[37]** X. Bouthillier et al., "Accounting for variance in machine learning benchmarks," in Proceedings of Machine Learning and Systems, vol. 3, 2021.
+**[41]** X. Bouthillier et al., "Accounting for variance in machine learning benchmarks," in Proceedings of Machine Learning and Systems, vol. 3, 2021.
 - کجا: ۲-۳-۶، ۲-۳-۹، ۲-۴
 - چرا: نوسان بذر می‌تواند هم‌اندازۀ تفاوت گزارش‌شده میان روش‌ها باشد؛ پشتوانۀ پنج بذر و گزارش تک‌بذرها.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [94]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [100]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [101]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [37]
 
-**[38]** S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, 100804, 2023.
+**[42]** S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, 100804, 2023.
 - کجا: ۲-۳-۶
 - چرا: نشت در پیش‌پردازش از دلایل بحران تکرارپذیری؛ پشتوانۀ بررسی کنترل نشت لایۀ ایستگاه‌ها.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [95]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [101]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [102]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [38]
 
-**[39]** J. G. MacKinnon, M. Ø. Nielsen, and M. D. Webb, "Cluster-robust inference: A guide to empirical practice," Journal of Econometrics, vol. 232, no. 2, pp. 272–299, 2023.
-- کجا: ۲-۳-۶، ۲-۴، ۳-۴-۱۹
+**[43]** J. G. MacKinnon, M. Ø. Nielsen, and M. D. Webb, "Cluster-robust inference: A guide to empirical practice," Journal of Econometrics, vol. 232, no. 2, pp. 272–299, 2023.
+- کجا: ۲-۳-۶، ۲-۴، ۳-۴-۱۸
 - چرا: راهنمای استنباط با خوشه‌های کم و نابرابر؛ همان دلیل بالا.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [96]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [102]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [103]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [39]
 
-**[40]** Transport for London, "Central London Congestion Charging: Impacts Monitoring – Second Annual Report," London, 2004.
-- کجا: ۲-۳-۷، جدول (۲-۱)، جدول (۳-۷)، ۳-۴-۱۵
+**[44]** Transport for London, "Central London Congestion Charging: Impacts Monitoring – Second Annual Report," London, 2004.
+- کجا: ۲-۳-۷، جدول (۲-۱)، جدول (۳-۶)
 - چرا: شواهد لندن؛ پشتوانۀ کشش تأخیر در شبیه‌ساز و مرور شواهد قیمت‌گذاری.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [99]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [105]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [106]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [40]
 
-**[41]** J. Eliasson, "A cost–benefit analysis of the Stockholm congestion charging system," Transportation Research Part A: Policy and Practice, vol. 43, no. 4, pp. 468–480, 2009.
-- کجا: ۲-۳-۷، جدول (۳-۷)، ۳-۴-۱۵
+**[45]** J. Eliasson, "A cost–benefit analysis of the Stockholm congestion charging system," Transportation Research Part A: Policy and Practice, vol. 43, no. 4, pp. 468–480, 2009.
+- کجا: ۲-۳-۷، جدول (۳-۶)
 - چرا: تحلیل هزینه–فایدۀ استکهلم؛ پشتوانۀ کشش تأخیر و مرور شواهد.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [101]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [107]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [108]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [41]
 
-**[42]** E. Guerra, A. Sandweiss, and S. D. Park, "Does rationing really backfire? A critical review of the literature on license-plate-based driving restrictions," Transport Reviews, vol. 42, no. 5, pp. 604–625, 2022.
+**[46]** E. Guerra, A. Sandweiss, and S. D. Park, "Does rationing really backfire? A critical review of the literature on license-plate-based driving restrictions," Transport Reviews, vol. 42, no. 5, pp. 604–625, 2022.
 - کجا: ۲-۳-۷، جدول (۲-۱)
 - چرا: مرور انتقادی ۴۰ مقالۀ تجربی دربارۀ محدودیت پلاک؛ جمع‌بندی شواهد.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [107]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [113]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [114]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [42]
 
-**[43]** D. E. Ruiz de Gauna, L. E. Sánchez, and A. Ruiz-Iniesta, "Design of a pollution ontology-based event generation framework for the dynamic application of traffic restrictions," PeerJ Computer Science, vol. 9, Art. no. e1534, 2023, doi: 10.7717/peerj-cs.1534.
+**[47]** D. E. Ruiz de Gauna, L. E. Sánchez, and A. Ruiz-Iniesta, "Design of a pollution ontology-based event generation framework for the dynamic application of traffic restrictions," PeerJ Computer Science, vol. 9, Art. no. e1534, 2023, doi: 10.7717/peerj-cs.1534.
 - کجا: ۲-۳-۷
 - چرا: محدودیت پویای تردد بر پایه پروتکل آلودگی مادرید با داده واقعی؛ نزدیک‌ترین کار به محدودیت وابسته به آلودگی. د۱۴۶.
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [156]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [43]
 
-**[44]** C. Cook et al., "The network-wide effects of congestion pricing: Evidence from New York City," National Bureau of Economic Research, Cambridge, MA, Working Paper 33584, 2025.
+**[48]** C. Cook et al., "The network-wide effects of congestion pricing: Evidence from New York City," National Bureau of Economic Research, Cambridge, MA, Working Paper 33584, 2025.
 - کجا: ۲-۳-۷، جدول (۲-۱)
 - چرا: تازه‌ترین شاهد قیمت‌گذاری ورود (نیویورک ۲۰۲۵)؛ کاهش کوچک حجم، افزایش بزرگ سرعت؛ پشتوانۀ کشش تأخیر و یافتۀ «محدودیت ملایم».
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [108]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [114]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [115]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [44]
 
-**[45]** W. Qiu, H. Chen, and B. An, "Dynamic electronic toll collection via multi-agent deep reinforcement learning with edge-based graph convolutional networks," in Proc. 28th Int. Joint Conf. Artificial Intelligence (IJCAI), 2019, pp. 4568–4574.
+**[49]** ا. طیرانی یوسف‌آبادی، ع. ماهپور و ح. جوانشیر، «ارزیابی و مقایسه فنی تاثیر طرح زوج یا فرد با سیاست نرخ‌گذاری محدوده، در میزان کاهش آلاینده‌های تولید شده از تردد وسایل نقلیه (مطالعه موردی: محدوده منتخب در شهر تهران)»، پژوهشنامه حمل و نقل، سال ۱۷، شماره ۶۳، ص. ۸۱–۹۶، ۱۳۹۹.
+- کجا: ۲-۳-۷، ۲-۳-۱۰، ۲-۴، جدول (۲-۱)
+- چرا: سنجش پس از اجرای گسترش قیمت‌گذاری طرح ترافیک و طرح زوج و فرد در یک محدوده مرکزی تهران با شبیه‌سازی خرد ترافیک؛ پشتوانه این‌که دو طرح اثر یکسانی بر انتشار ندارند و ارزیابی‌ها بیشتر پس از اجرا هستند.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[50]** ا. ممدوحی و ا. همرنگ دیرجی قورتلار، «تاثیر تغییر سیاست قیمت‌گذاری محدوده طرح ترافیک در انتخاب وسیله سفر (نمونه موردی: شهر تهران)»، مهندسی عمران شریف، دوره ۲-۳۷، شماره ۱/۱، ص. ۱۳–۲۱، ۱۴۰۰.
+- کجا: ۲-۳-۷، ۲-۳-۱۰، ۲-۴
+- چرا: سنجش پیش از اجرای چند نرخ ساعتی طرح ترافیک با پرسش از کاربران: تقاضای خودروی شخصی به هزینه حساس است و بیشتر کسانی که خودرو را کنار می‌گذارند به حمل‌ونقل همگانی می‌روند؛ انتشار برآورد نشد.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[51]** W. Qiu, H. Chen, and B. An, "Dynamic electronic toll collection via multi-agent deep reinforcement learning with edge-based graph convolutional networks," in Proc. 28th Int. Joint Conf. Artificial Intelligence (IJCAI), 2019, pp. 4568–4574.
 - کجا: ۲-۳-۸، ۲-۴
 - چرا: یادگیری تقویتی چندعاملی با شبکۀ گراف برای عوارض پویا؛ نزدیک‌ترین ترکیب گراف و یادگیری تقویتی در قیمت‌گذاری.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [109]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [115]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [116]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [45]
 
-**[46]** J. Jung, I. Kim, and J. Yoon, "EcoMRL: Deep reinforcement learning-based traffic signal control for urban air quality," International Journal of Sustainable Transportation, vol. 19, no. 8, pp. 720–729, 2025.
+**[52]** J. Jung, I. Kim, and J. Yoon, "EcoMRL: Deep reinforcement learning-based traffic signal control for urban air quality," International Journal of Sustainable Transportation, vol. 19, no. 8, pp. 720–729, 2025.
 - کجا: ۲-۳-۸، ۲-۳-۹، ۲-۴، جدول (۲-۱)
 - چرا: کنترل چراغ با هدف گازهای گلخانه‌ای؛ نمونۀ هدف انتشار در پاداش.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [116]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [122]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [123]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [46]
 
-**[47]** J. Li, Y. Zhang, S. Yu, H. Qin, and Z. Xu, "AI-driven urban planning optimization: A graph neural network and genetic algorithm framework for tackling peak-hour challenges," Sustainable Cities and Society, vol. 126, 106407, 2025.
+**[53]** ا. گلپایگانی، ع. بابازاده و ا. نیری، «عملکرد یادگیری تقویتی عمیق در کنترل تطبیقی فاز گردش به چپ چراغ راهنمایی»، مهندسی عمران شریف، دوره ۴۱، شماره ۳، ص. ۲۵–۳۴، ۱۴۰۴.
+- کجا: ۲-۳-۸، ۲-۳-۹، ۲-۳-۱۰، ۲-۴
+- چرا: یادگیری تقویتی عمیق برای فاز گردش به چپ در شبیه‌ساز سومو با داده یک تقاطع تهران؛ رقیب آن تنها روش یادگیری تقویتی دیگری بود، نه کنترل ثابت یا سیاستی ساده.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[54]** J. Li, Y. Zhang, S. Yu, H. Qin, and Z. Xu, "AI-driven urban planning optimization: A graph neural network and genetic algorithm framework for tackling peak-hour challenges," Sustainable Cities and Society, vol. 126, 106407, 2025.
 - کجا: ۲-۳-۸، جدول (۲-۱)
 - چرا: مرجع پروپوزال؛ شبکۀ گراف درون حلقۀ بهینه‌سازی (الگوریتم ژنتیک) برای ترافیک و کربن ساعت اوج؛ نزدیک‌ترین کار به معماری لایۀ تصمیم.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [117]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [123]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [124]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [47]
 
-**[48]** N. Parishad, M. Yildirimoglu, and M. Hickman, "An equity-aware, data-driven congestion pricing: Application of constrained deep reinforcement learning," Transportation Research Part C: Emerging Technologies, vol. 189, 105713, 2026.
+**[55]** N. Parishad, M. Yildirimoglu, and M. Hickman, "An equity-aware, data-driven congestion pricing: Application of constrained deep reinforcement learning," Transportation Research Part C: Emerging Technologies, vol. 189, 105713, 2026.
 - کجا: ۲-۳-۸، ۲-۴، جدول (۲-۱)
 - چرا: تازه‌ترین قیمت‌گذاری ازدحام با یادگیری تقویتی مقید (۲۰۲۶)؛ عوارض محدوده‌ای.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [121]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [127]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [128]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [48]
 
-**[49]** S. Roy, R. Dutta, and P. Ghosh, "Towards dynamic lockdown strategies controlling pandemic spread under healthcare resource budget," Applied Network Science, vol. 6, Art. no. 2, 2021, doi: 10.1007/s41109-020-00349-0.
+**[56]** S. Roy, R. Dutta, and P. Ghosh, "Towards dynamic lockdown strategies controlling pandemic spread under healthcare resource budget," Applied Network Science, vol. 6, Art. no. 2, 2021, doi: 10.1007/s41109-020-00349-0.
 - کجا: ۲-۳-۸، ۲-۴
 - چرا: یادگیری تقویتی برای محدودیت تحرک میان مناطق با بودجه منابع درمانی؛ نزدیک‌ترین کار به اهرم محدودیت با بودجه. د۱۴۶.
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [130]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [49]
 
-**[50]** H. Mania, A. Guy, and B. Recht, "Simple random search of static linear policies is competitive for reinforcement learning," in Advances in Neural Information Processing Systems 31, 2018.
+**[57]** H. Mania, A. Guy, and B. Recht, "Simple random search of static linear policies is competitive for reinforcement learning," in Advances in Neural Information Processing Systems 31, 2018.
 - کجا: ۲-۳-۹، ۲-۴، جدول (۲-۱)، ۴-۳-۴
 - چرا: سیاست‌های ساده با یادگیری تقویتی رقابت می‌کنند؛ پشتوانۀ رقیب‌های ایستای قوی.
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [124]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [130]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [133]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [50]
 
-**[51]** T. Silver, K. Allen, J. Tenenbaum, and L. Kaelbling, "Residual policy learning," arXiv:1812.06298, 2018.
-- کجا: ۲-۳-۹، ۲-۴، ۳-۴-۱۷
+**[58]** T. Silver, K. Allen, J. Tenenbaum, and L. Kaelbling, "Residual policy learning," arXiv:1812.06298, 2018.
+- کجا: ۲-۳-۹، ۲-۴، ۳-۴-۱۶
 - چرا: یادگیری باقی‌مانده؛ عامل از یک سیاست سادهٔ موجود شروع می‌کند و فقط اصلاح آن را یاد می‌گیرد. پایهٔ طرح نهایی عامل پرسش سوم (افزوده در بازنویسی آذر ۱۴۰۵).
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [165]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [128]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [134]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [137]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [51]
 
-**[52]** A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in Proc. 16th Int. Conf. Machine Learning (ICML), 1999, pp. 278–287.
-- کجا: ۲-۳-۹، ۳-۴-۱۷
+**[59]** A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in Proc. 16th Int. Conf. Machine Learning (ICML), 1999, pp. 278–287.
+- کجا: ۲-۳-۹، ۳-۴-۱۶
 - چرا: شکل‌دهی پاداش مبتنی بر پتانسیل که سیاست بهینه را تغییر نمی‌دهد؛ پایهٔ «قیمت بودجه» در آموزش عامل (افزوده در بازنویسی آذر ۱۴۰۵).
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [167]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [130]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [136]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [139]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [52]
 
-**[53]** M. Aslani, S. Seipel, and M. Wiering, "Continuous residual reinforcement learning for traffic signal control optimization," Canadian Journal of Civil Engineering, vol. 45, no. 8, pp. 690–702, 2018, doi: 10.1139/cjce-2017-0408.
+**[60]** M. Aslani, S. Seipel, and M. Wiering, "Continuous residual reinforcement learning for traffic signal control optimization," Canadian Journal of Civil Engineering, vol. 45, no. 8, pp. 690–702, 2018, doi: 10.1139/cjce-2017-0408.
 - کجا: ۲-۳-۹، ۲-۴
 - چرا: یادگیری تقویتی باقی‌مانده در کنترل چراغ راهنمایی؛ ادعای «یادگیری باقی‌مانده در حمل‌ونقل» را محدود می‌کند. د۱۴۶.
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [140]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [53]
 
-**[54]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Graph neural network approach to predict the effects of road capacity reduction policies: A case study for Paris, France," arXiv:2408.06762, 2024.
+**[61]** E. Natterer, R. Engelhardt, S. Hörl, and K. Bogenberger, "Graph neural network approach to predict the effects of road capacity reduction policies: A case study for Paris, France," arXiv:2408.06762, 2024.
 - کجا: ۲-۳-۹، ۲-۴، جدول (۲-۱)
 - چرا: شبکۀ گراف جانشین شبیه‌ساز عامل‌محور برای سیاست کاهش ظرفیت (پاریس)؛ همتای مدل مواجهۀ این پژوهش.
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [133]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [136]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [142]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [146]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [54]
 
-**[55]** A. Burzacchi and M. Pistore, "Evaluating impacts of traffic regulations in complex mobility systems using scenario-based simulations," Transport Policy, vol. 189, 104381, 2026.
+**[62]** A. Burzacchi and M. Pistore, "Evaluating impacts of traffic regulations in complex mobility systems using scenario-based simulations," Transport Policy, vol. 189, 104381, 2026.
 - کجا: ۲-۳-۹، ۲-۴، جدول (۲-۱)
 - چرا: تازه‌ترین چارچوب ارزیابی پیش از اجرای محدودیت تردد (۲۰۲۶).
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [137]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [140]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [146]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [150]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [55]
 
-**[56]** H. Shahbazi, R. Ganjiazad, V. Hosseini, and M. Hamedi, "Investigating the influence of traffic emission reduction plans on Tehran air quality using WRF/CAMx modeling tools," Transportation Research Part D: Transport and Environment, vol. 57, pp. 484–495, 2017.
+**[63]** خ. اشرفی، س. م. فاتحی و م. پوته‌ریگی، «بررسی اثرات گسترش اتوبوس‌های تندرو شهری بر ترافیک و آلودگی هوا با استفاده از مدل EMME/2 و IVE (مطالعه موردی: خط شماره ۱۰ مسیر برگشت دانشگاه آزاد به سمت میدان آزادی)»، پژوهش در بهداشت محیط، دوره ۴، شماره ۳، ص. ۱۶۵–۱۸۴، ۱۳۹۷.
+- کجا: ۲-۳-۹، ۲-۳-۱۰، ۲-۴
+- چرا: سنجش سناریویی خط ۱۰ اتوبوس تندرو تهران با مدل تقاضای سفر و مدل بین‌المللی انتشار خودرو؛ داده اندازه‌گیری‌شده برای صحت‌سنجی انتشار در دست نبود.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[64]** H. Shahbazi, R. Ganjiazad, V. Hosseini, and M. Hamedi, "Investigating the influence of traffic emission reduction plans on Tehran air quality using WRF/CAMx modeling tools," Transportation Research Part D: Transport and Environment, vol. 57, pp. 484–495, 2017.
 - کجا: ۲-۳-۱۰، ۲-۴، ۴-۳-۵
 - چرا: شبیه‌سازی اثر طرح‌های ترافیکی تهران بر کیفیت هوا (WRF/CAMx).
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [139]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [142]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [152]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [157]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [56]
 
-**[57]** S. Kabiri, M. Hajihosseinlou, and S. Kabiri, "Introducing the RZ model for definition and optimization of the boundary of low emission zones," International Journal of Low-Carbon Technologies, vol. 14, no. 4, pp. 516–532, 2019.
+**[65]** م. شیرین، م. قرایلو، ع. ع. علی‌اکبری بیدختی و ن. پگاه‌فر، «مطالعه عددی موردی تغییرات زمانی–مکانی غلظت‌های سطحی دی‌اکسید نیتروژن و ازن در تهران با استفاده از مدل WRF-Chem»، فیزیک زمین و فضا، دوره ۴۹، شماره ۲، ص. ۴۷۱–۴۹۰، ۱۴۰۲.
+- کجا: ۲-۳-۱۰، ۲-۴
+- چرا: شبیه‌سازی فیزیکی NO₂ و ازن تهران با مدل جفت‌شده هواشناسی و شیمی جو و سیاهه جهانی: جای بیشینه NO₂ کم‌وبیش درست، ولی NO₂ ایستگاه‌ها بسیار کمتر از واقع.
+- افزوده در د۱۷۵ (آذر ۱۴۰۵): منبع فارسی؛ متن کامل مقاله خوانده شد.
+
+**[66]** S. Kabiri, M. Hajihosseinlou, and S. Kabiri, "Introducing the RZ model for definition and optimization of the boundary of low emission zones," International Journal of Low-Carbon Technologies, vol. 14, no. 4, pp. 516–532, 2019.
 - کجا: ۲-۳-۱۰، جدول (۲-۱)، ۴-۳-۵
 - چرا: طراحی مرز منطقۀ کم‌انتشار تهران بر پایۀ کیلومتر سفر؛ نزدیک به قاعدۀ «کانون بر اساس کیلومتر سفر».
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [140]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [143]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [153]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [158]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [57]
 
-**[58]** H. Shahbazi, A. Hassani, and V. Hosseini, "Evaluation of Tehran clean air action plan using emission inventory approach," Urban Climate, vol. 27, pp. 446–456, 2019.
+**[67]** H. Shahbazi, A. Hassani, and V. Hosseini, "Evaluation of Tehran clean air action plan using emission inventory approach," Urban Climate, vol. 27, pp. 446–456, 2019.
 - کجا: ۲-۳-۱۰، ۲-۴، جدول (۲-۱)، ۴-۳-۵
 - چرا: ارزیابی برنامۀ هوای پاک تهران با سیاهه؛ ارزیابی یک سناریوی ازپیش‌تعیین‌شده.
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [141]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [144]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [154]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [159]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [58]
 
-**[59]** M. T. Abbasi, A. A. Alesheikh, and F. Rezaie, "A lightweight spatiotemporal graph framework leveraging clustered monitoring networks and copula-based pollutant dependency for PM2.5 forecasting," Land, vol. 14, no. 8, 1589, 2025.
+**[68]** M. T. Abbasi, A. A. Alesheikh, and F. Rezaie, "A lightweight spatiotemporal graph framework leveraging clustered monitoring networks and copula-based pollutant dependency for PM2.5 forecasting," Land, vol. 14, no. 8, 1589, 2025.
 - کجا: ۲-۳-۱۰
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [144]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [147]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [157]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [162]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [59]
 
-**[60]** A. M. Kafi, M. Hosseinipoor, and M. Zare Shahne, "Evaluating the suitability of Sentinel-5P satellite data for air quality monitoring in Tehran," Science of the Total Environment, vol. 1049, 182069, 2026.
+**[69]** A. M. Kafi, M. Hosseinipoor, and M. Zare Shahne, "Evaluating the suitability of Sentinel-5P satellite data for air quality monitoring in Tehran," Science of the Total Environment, vol. 1049, 182069, 2026.
 - کجا: ۲-۳-۱۰
 - چرا: سنجش مناسب بودن داده‌های سنتینل-۵پی برای پایش کیفیت هوای تهران (۲۰۲۶)؛ تازه‌ترین پژوهش ماهواره‌ای تهران.
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [145]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [148]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [158]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [163]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [60]
 
-**[61]** D. Shepard, "A two-dimensional interpolation function for irregularly-spaced data," in Proc. 23rd ACM National Conference, 1968, pp. 517–524.
-- کجا: ۳-۴-۲
-- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [148]
-- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [151]
-- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [161]
-- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [166]
-
-**[62]** IPCC, 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 1: General Guidance and Reporting; Volume 2: Energy. Hayama, Japan: IGES, 2006.
+**[70]** IPCC, 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 1: General Guidance and Reporting; Volume 2: Energy. Hayama, Japan: IGES, 2006.
 - کجا: ۳-۴-۳، جدول (۳-۳)
 - چرا: رهنمود IPCC ۲۰۰۶: رویکرد بخشی سطح یک برای انتشار CO₂ احتراق سوخت (جلد ۲) و روش ترکیب عدم قطعیت پارامترهای سیاهه و کران‌های ۹۵ درصدی آن‌ها (جلد ۱، فصل ۳).
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [2]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [162]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [167]
 - در گام ۲۰ منبع جداگانه [169] پیشین (جلد ۱، فصل ۳: عدم قطعیت‌ها، از همین رهنمود) در همین مدخل آمد.
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [62]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [61]
 
-**[63]** World Resources Institute, C40 Cities and ICLEI, Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC). Washington, DC: WRI, 2014.
-- کجا: ۳-۴-۳
-- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [149]
-- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [152]
-- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [163]
-- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [168]
-
-**[64]** J. de D. Ortúzar and L. G. Willumsen, Modelling Transport, 4th ed. Chichester, UK: Wiley, 2011.
+**[71]** J. de D. Ortúzar and L. G. Willumsen, Modelling Transport, 4th ed. Chichester, UK: Wiley, 2011.
 - کجا: ۳-۴-۴
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [151]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [154]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [165]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [170]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [64]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [62]
 
-**[65]** Bureau of Public Roads, Traffic Assignment Manual. Washington, DC: U.S. Department of Commerce, 1964.
-- کجا: ۳-۴-۴، ۳-۴-۱۵
+**[72]** Bureau of Public Roads, Traffic Assignment Manual. Washington, DC: U.S. Department of Commerce, 1964.
+- کجا: ۳-۴-۴
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [156]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [159]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [170]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [175]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [65]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [63]
 
-**[66]** M. Barth and K. Boriboonsomsin, "Real-world carbon dioxide impacts of traffic congestion," Transportation Research Record, no. 2058, pp. 163–171, 2008.
+**[73]** M. Barth and K. Boriboonsomsin, "Real-world carbon dioxide impacts of traffic congestion," Transportation Research Record, no. 2058, pp. 163–171, 2008.
 - کجا: ۳-۴-۵
 - چرا: منحنی تجربی CO₂ بر حسب میانگین سرعت خودروهای سبک؛ شکل ضریب نسبی مصرف سوخت در تخصیص انتشار جاده‌ای سطح دوم سیاهه (پروندۀ speed_fuel.py مرحلۀ نخست). در بازبینی فصل‌های ۳ و ۴ افزوده شد (docs/thesis/review).
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [157]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [160]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [171]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [176]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [66]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [64]
 
-**[67]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
-- کجا: ۳-۴-۱۰، جدول (۳-۶)
+**[74]** J. H. Friedman, "Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189–1232, 2001.
+- کجا: ۳-۴-۱۰، جدول (۳-۵)
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [158]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [161]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [172]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [177]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [67]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [65]
 
-**[68]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
-- کجا: جدول (۳-۶)
+**[75]** T. N. Kipf and M. Welling, "Semi-supervised classification with graph convolutional networks," in Proc. Int. Conf. Learning Representations (ICLR), 2017.
+- کجا: جدول (۳-۵)
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [160]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [163]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [174]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [179]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [68]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [66]
 
-**[69]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
-- کجا: جدول (۳-۶)
+**[76]** S. Brody, U. Alon, and E. Yahav, "How attentive are graph attention networks?," in Proc. Int. Conf. Learning Representations (ICLR), 2022.
+- کجا: جدول (۳-۵)
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [161]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [164]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [175]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [180]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [69]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [67]
 
-**[70]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
-- کجا: جدول (۳-۶)
+**[77]** L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
+- کجا: جدول (۳-۵)
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [162]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [165]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [176]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [181]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [70]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [68]
 
-**[71]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
+**[78]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
+- کجا: جدول (۳-۶)
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [164]
+- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [167]
+- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [178]
+- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [183]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [73]
+- شماره پیش از د۱۵۷ (آذر ۱۴۰۵): [71]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [69]
+
+**[79]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
+- کجا: ۳-۴-۱۸
+- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [169]
+- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [180]
+- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [185]
+- شماره پیش از د۱۵۵ (آذر ۱۴۰۵): [74]
+- شماره پیش از د۱۵۷ (آذر ۱۴۰۵): [72]
+- شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [70]
+
+## منابع حذف‌شده در د۱۵۵ و د۱۵۷
+
+شماره پیش از گام برداشته شدن، و یادداشت کامل منبع با شماره گام ۲۰ (د۱۵۴).
+
+**د۱۵۵، [61]** D. Shepard, "A two-dimensional interpolation function for irregularly-spaced data," in Proc. 23rd ACM National Conference, 1968, pp. 517–524.
+- کجا: ۳-۴-۲
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [148]
+- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [151]
+- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [161]
+- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [166]
+
+**د۱۵۵، [63]** World Resources Institute, C40 Cities and ICLEI, Global Protocol for Community-Scale Greenhouse Gas Emission Inventories (GPC). Washington, DC: WRI, 2014.
+- کجا: ۳-۴-۳
+- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [149]
+- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [152]
+- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [163]
+- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [168]
+
+**د۱۵۷، [69]** G. Shafer, A Mathematical Theory of Evidence. Princeton, NJ: Princeton University Press, 1976.
 - کجا: ۳-۴-۱۱
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [170]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [181]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [186]
 
-**[72]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
+**د۱۵۷، [70]** J. Cohen, "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit," Psychological Bulletin, vol. 70, no. 4, pp. 213–220, 1968.
 - کجا: ۳-۴-۱۱
 - شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [163]
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [166]
 - شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [177]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [182]
-
-**[73]** T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
-- کجا: جدول (۳-۷)
-- شمارهٔ پیش از گام ۱۴ (آذر ۱۴۰۵): [164]
-- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [167]
-- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [178]
-- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [183]
-
-**[74]** B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
-- کجا: ۳-۴-۱۹
-- شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [169]
-- شماره پیش از گام ۱۹ (آذر ۱۴۰۵): [180]
-- شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [185]
 
 ## منابع حذف‌شده در گام ۲۰ (د۱۵۴)
 
