@@ -4,160 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سناریوهای کاهش کربن تهران</title>
-<meta name="claude:search" content="داشبورد تصمیم‌یار فارسی برای مدیران شهری تهران. کاربر با چند سؤال ساده (کجا، کی، چقدر) سناریوی محدودیت ورود خودرو می‌سازد و اثر آن بر کربن، زمان سفر و سلامت را با پیشنهاد اصلی مقایسه می‌کند؛ نقشه مناطق و تقویم ماهانه روزهای آلوده و محدودیت را نشان می‌دهد. Scenario builder and decision-support dashboard.">
+<meta name="claude:search" content="داشبورد تصمیم‌یار فارسی برای مدیران شهری تهران با ظاهری شبیه تابلوهای سازمان حمل‌ونقل: نوار سبز تیره با پیشنهاد اصلی، سه عدد کلیدی و نقشه مناطق. کاربر با چند سؤال ساده (کجا، کی، چقدر) سناریوی محدودیت ورود خودرو می‌سازد و اثر آن بر کربن، زمان سفر و سلامت را با پیشنهاد مقایسه می‌کند؛ نقشه و تقویم ماهانه روزهای آلوده و محدودیت را نشان می‌دهد. Scenario builder and decision-support dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
 <style>
   :root {
-    --ink: #1d1d1b; --ink2: #52514e; --muted: #8a8984; --line: #d9d8d2; --line2: #ebeae5;
-    --bg: #f4f3ef; --panel: #ffffff; --head: #26333f; --sel: #fbf3df;
-    --blue: #2a78d6; --red: #e34948;
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #0d1714);
+    --soft: light-dark(#f3f6f2, #14211d);
+    --ink: light-dark(#14211d, #e9f0ea);
+    --ink2: light-dark(#4b5a55, #a9b8b1);
+    --line: light-dark(#d7ded9, #2a3a35);
+    --green: #00463c;
+    --lime: #e6f5c8;
+    --coral: #ff6f59;
+    --sel: light-dark(#00463c, #e6f5c8);
+    --selInk: light-dark(#ffffff, #0d1714);
+    --good: light-dark(#00634f, #9fe0b4);
+    --bad: light-dark(#d2412b, #ff8a78);
+    --bar: light-dark(#00463c, #b9e39a);
+    --bar2: light-dark(#b7c4bf, #4a5b55);
+    --m0: light-dark(#eef2ee, #22312c);
+    --m1: light-dark(#00463c, #c8ef9a);
+    --mline: light-dark(#8d9b96, #5d6e68);
+    --mtext: light-dark(#2f3d38, #dbe5df);
   }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 Vazirmatn, Tahoma, "Segoe UI", sans-serif; overflow-x: clip; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-  header { background: var(--head); color: #f2f1ec; padding: 18px 0 16px; }
-  header h1 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.3; margin: 0; font-weight: 800; }
-  header p { font-size: 14px; color: #c4c8cc; margin: 4px 0 0; }
-  main { padding: 16px 0 30px; }
-  .panel { background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; margin-bottom: 14px; }
-  h2 { font-size: 18px; margin: 0 0 10px; }
-  h3 { font-size: 16px; margin: 0 0 8px; }
-  .note, .mean { font-size: 14px; color: var(--ink2); margin: 8px 0 0; }
-  .mean { background: #f7f6f2; border-right: 3px solid var(--blue); padding: 6px 10px; color: var(--ink); }
+  html { scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 Vazirmatn, Tahoma, "Segoe UI", sans-serif; overflow-x: clip; }
+  .in { max-width: 1240px; margin: 0 auto; }
+  .band { padding-block: clamp(26px, 4vw, 56px); padding-inline: max(5vw, 16px); }
+  h2 { font-size: clamp(21px, 2.4vw, 27px); line-height: 1.35; margin: 0 0 6px; font-weight: 800; }
+  h3 { font-size: 18px; line-height: 1.4; margin: 0 0 4px; font-weight: 700; }
+  .sub { color: var(--ink2); font-size: 15px; margin: 0 0 16px; }
+  .mean { font-size: 15px; margin: 12px 0 0; padding: 10px 14px; background: var(--soft); border-right: 3px solid var(--bar); }
 
-  .rec { background: var(--blue); color: #fff; border: none; padding: 18px 20px; }
-  .rec .lab { font-size: 14px; opacity: .85; }
-  .rec .what { font-size: clamp(18px, 2.4vw, 23px); font-weight: 800; line-height: 1.6; margin: 2px 0 8px; }
-  .rec .res { font-size: 16px; }
-  .rec button { margin-top: 12px; background: #fff; color: var(--blue); border: none; font: inherit; font-weight: 600;
-                padding: 8px 18px; min-height: 44px; cursor: pointer; }
-  .rec button:focus-visible, .seg button:focus-visible, tbody tr:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }
+  /* ---------- hero */
+  .hero { background: var(--green); color: #fff; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .kicker { color: var(--lime); font-size: 15px; margin: 0 0 10px; }
+  .hero h1 { font-size: clamp(26px, 3.6vw, 44px); line-height: 1.3; margin: 0; font-weight: 800; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; border-top: 1px solid rgba(230, 245, 200, .35); }
+  .figs div { padding: 12px 0 0 14px; }
+  .figs div + div { padding-right: 14px; border-right: 1px solid rgba(230, 245, 200, .35); }
+  .figs b { display: block; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; color: var(--lime); font-weight: 800; }
+  .figs span { font-size: 14px; color: #cfe3d9; }
+  .hero button { margin-top: 24px; background: var(--lime); color: var(--green); border: 0; font: inherit; font-weight: 700;
+                 font-size: 16px; padding: 10px 22px; min-height: 48px; cursor: pointer; }
+  .hero figure { margin: 0; }
+  .hero canvas { width: 100%; height: auto; }
+  .hero figcaption { font-size: 14px; color: #cfe3d9; margin-top: 6px; }
+  .src { font-size: 13px; color: #b5cfc4; margin: 14px 0 0; }
 
-  .q { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line2); }
-  .q > span { font-weight: 600; font-size: 15px; }
-  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
-  .seg button { font: inherit; font-size: 15px; min-height: 44px; padding: 6px 14px; background: #fff; color: var(--ink);
-                border: 1px solid #b9b8b2; cursor: pointer; }
-  .seg button.on { background: var(--head); border-color: var(--head); color: #fff; }
-  .seg button:disabled { color: #b9b8b2; border-style: dashed; cursor: not-allowed; background: #faf9f6; }
-  .star { color: #f5b400; margin-right: 4px; }
-  .seg button.on .star { color: #ffd54a; }
-  .q .hint { grid-column: 2; font-size: 13px; color: var(--muted); }
-  #yours { font-size: 16px; margin: 12px 0 0; padding: 10px 12px; background: var(--sel); }
+  /* ---------- builder */
+  .q { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q > span { font-weight: 700; font-size: 17px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { font: inherit; font-size: 16px; min-height: 46px; padding: 6px 16px; background: var(--bg); color: var(--ink);
+                border: 1.5px solid var(--line); cursor: pointer; }
+  .seg button:hover:not(:disabled) { border-color: var(--bar); }
+  .seg button.on { background: var(--sel); border-color: var(--sel); color: var(--selInk); font-weight: 700; }
+  .seg button:disabled { color: var(--bar2); border-style: dashed; cursor: not-allowed; }
+  .star { color: #e3a100; margin-right: 5px; }
+  .seg button.on .star { color: light-dark(#e6f5c8, #00463c); }
+  .q .hint { grid-column: 2; font-size: 14px; color: var(--ink2); }
+  .legendline { font-size: 14px; color: var(--ink2); margin: 12px 0 0; }
+  #yours { font-size: 17px; margin: 16px 0 0; padding: 14px 16px; background: var(--soft); border-right: 4px solid var(--bar); }
+  button:focus-visible, tbody tr:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
 
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-  .tile { background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; }
-  .tile .k { font-size: 15px; color: var(--ink2); font-weight: 600; }
-  .tile .v { font-size: 34px; font-weight: 800; line-height: 1.3; }
-  .tile .u { font-size: 14px; color: var(--ink2); }
-  .tile .v.good { color: #11855a; } .tile .v.bad { color: #c0392b; }
-  .cmpbar { margin-top: 10px; font-size: 13px; color: var(--ink2); }
-  .cmpbar div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
-  .cmpbar i { display: inline-block; height: 10px; background: var(--blue); flex: none; }
-  .cmpbar i.ref { background: var(--muted); }
-  .cmpbar b { width: 92px; flex: none; font-weight: normal; }
+  /* ---------- effects */
+  .effects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); margin-top: 26px; }
+  .eff { padding: 14px 0 4px 18px; }
+  .eff + .eff { padding-right: 18px; border-right: 1px solid var(--line); }
+  .eff .k { font-size: 15px; color: var(--ink2); font-weight: 500; }
+  .eff .v { font-size: clamp(34px, 4vw, 48px); font-weight: 800; line-height: 1.2; }
+  .eff .v.good { color: var(--good); } .eff .v.bad { color: var(--bad); }
+  .eff .u { font-size: 14px; color: var(--ink2); }
+  .cmp { margin-top: 10px; font-size: 14px; color: var(--ink2); }
+  .cmp div { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .cmp i { display: inline-block; height: 10px; background: var(--bar); flex: none; }
+  .cmp i.ref { background: var(--bar2); }
+  .cmp em { font-style: normal; width: 90px; flex: none; }
 
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  canvas { display: block; max-width: 100%; }
-  .legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); margin-top: 6px; flex-wrap: wrap; }
-  .ramp { width: 140px; height: 10px; border: 1px solid var(--line); }
-  .sw { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-left: 4px; }
-
-  .mrow { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px; padding: 3px 0; }
-  .mrow.h { color: var(--ink2); border-bottom: 1px solid var(--line2); padding-bottom: 5px; }
+  /* ---------- map + months */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .soft { background: var(--soft); }
+  #map { width: 100%; height: auto; display: block; }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2); margin-top: 8px; flex-wrap: wrap; }
+  .ramp { width: 130px; height: 10px; }
+  .sw { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-left: 5px; }
+  .mrow { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; padding: 3px 0; }
+  .mrow.h { color: var(--ink2); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 3px; }
   .mrow .b { display: flex; align-items: center; gap: 6px; }
-  .mrow .b i { display: inline-block; height: 12px; flex: none; }
+  .mrow .b i { display: inline-block; height: 13px; flex: none; }
+  .soft .mean { background: var(--bg); }
 
+  /* ---------- table */
   .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th { text-align: right; font-weight: normal; color: var(--ink2); border-bottom: 1px solid var(--line); padding: 5px 6px; white-space: nowrap; }
-  td { border-bottom: 1px solid var(--line2); padding: 7px 6px; white-space: nowrap; }
-  td.num { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th { text-align: right; font-weight: 500; color: var(--ink2); border-bottom: 2px solid var(--ink); padding: 8px 8px; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--line); padding: 10px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   tbody tr { cursor: pointer; }
-  tbody tr:hover { background: #f7f6f2; }
-  tbody tr.sel { background: var(--sel); }
-  .bar { height: 9px; background: var(--muted); display: inline-block; vertical-align: middle; margin-left: 6px; }
-  tr.sel .bar { background: var(--blue); }
-  .tag { font-size: 12px; color: #9a6b00; margin-right: 6px; }
+  tbody tr:hover { background: var(--soft); }
+  tbody tr.sel { background: light-dark(#e6f5c8, #1f3a2c); }
+  .bar { height: 10px; background: var(--bar2); display: inline-block; vertical-align: middle; margin-left: 8px; }
+  tr.sel .bar { background: var(--bar); }
+  .tag { font-size: 13px; color: light-dark(#00634f, #b9e39a); margin-right: 8px; font-weight: 700; }
+  .worse { color: var(--bad); }
 
-  .tip { position: fixed; pointer-events: none; background: #26333f; color: #f2f1ec; font-size: 13px; padding: 4px 8px;
+  /* ---------- footer */
+  footer { background: var(--green); color: #e1ece6; }
+  footer h2 { color: #fff; }
+  footer ul { margin: 6px 0 0; padding-right: 20px; max-width: 900px; }
+  footer li { margin: 6px 0; font-size: 15px; }
+  footer a { color: var(--lime); }
+
+  .tip { position: fixed; pointer-events: none; background: #14211d; color: #f2f1ec; font-size: 14px; padding: 4px 10px;
          display: none; z-index: 10; white-space: nowrap; }
-  footer { font-size: 14px; color: var(--ink2); padding: 4px 0 28px; }
-  footer ul { margin: 6px 0 0; padding-right: 20px; }
-  footer li { margin: 3px 0; }
-  @media (max-width: 900px) { .tiles, .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .hero .in, .two { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 600px) {
+    .figs, .effects { grid-template-columns: minmax(0, 1fr); }
+    .figs div, .figs div + div, .eff, .eff + .eff { padding: 10px 0; border-right: 0; border-bottom: 1px solid rgba(127, 127, 127, .3); }
     .q { grid-template-columns: minmax(0, 1fr); }
     .q .hint { grid-column: 1; }
-    td:first-child { white-space: normal; min-width: 130px; }
-    .mrow { grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+    td:first-child { white-space: normal; min-width: 140px; }
+    .mrow { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; font-size: 13px; }
   }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>کاهش کربن حمل‌ونقل تهران: کدام محدودیت ورود خودرو بهتر است؟</h1>
-    <p>نمونه اولیه داشبورد تصمیم‌یار · نتایج شبیه‌سازی سال ۱۴۰۳ برای ۲۲ منطقه شهرداری</p>
+<section class="band hero" aria-labelledby="rec">
+  <div class="in">
+    <div>
+      <p class="kicker">پیشنهاد برای کاهش کربن حمل‌ونقل تهران · شبیه‌سازی سال ۱۴۰۳</p>
+      <h1 id="rec"></h1>
+      <div class="figs" id="figs"></div>
+      <button type="button" id="rec-go">این سناریو را باز کن</button>
+    </div>
+    <figure>
+      <canvas id="heromap" aria-label="نقشه ۲۲ منطقه تهران؛ مناطق محدودشده در پیشنهاد پررنگ‌اند"></canvas>
+      <figcaption id="herocap"></figcaption>
+    </figure>
   </div>
-</header>
+</section>
 
-<main class="wrap">
-  <section class="panel rec" aria-labelledby="rec-lab">
-    <div class="lab" id="rec-lab">پیشنهاد</div>
-    <div class="what" id="rec-what"></div>
-    <div class="res" id="rec-res"></div>
-    <button type="button" id="rec-go">نمایش همین سناریو</button>
-  </section>
-
-  <section class="panel" aria-labelledby="b-title">
+<section class="band" aria-labelledby="b-title">
+  <div class="in">
     <h2 id="b-title">سناریوی خودتان را بسازید</h2>
+    <p class="sub">به چهار سؤال جواب دهید؛ نتیجه پایین همین بخش کنار پیشنهاد می‌آید.</p>
     <div class="q"><span>کجا؟</span><div class="seg" id="q-where"></div></div>
     <div class="q"><span>کِی؟</span><div class="seg" id="q-when"></div><div class="hint" id="h-when"></div></div>
     <div class="q" id="row-r"><span>چقدر سخت؟</span><div class="seg" id="q-r"></div><div class="hint">درصد خودروهای شخصی که در روزهای محدودیت نباید وارد شوند</div></div>
     <div class="q" id="row-k"><span>چند منطقه؟</span><div class="seg" id="q-k"></div></div>
     <div class="q" id="row-below"><span>کدام روزها کم‌باد حساب شوند؟</span><div class="seg" id="q-below"></div></div>
-    <p class="note"><span class="star">★</span> گزینه‌ای که شبیه‌سازی بهترین تشخیص داد. گزینه‌های خط‌چین در شبیه‌سازی آزموده نشده‌اند.</p>
+    <p class="legendline"><span class="star">★</span>گزینه‌ای که شبیه‌سازی بهترین تشخیص داد · گزینه‌های خط‌چین آزموده نشده‌اند</p>
     <p id="yours"></p>
-  </section>
+    <div class="effects" id="effects"></div>
+  </div>
+</section>
 
-  <div class="tiles" id="tiles"></div>
-
-  <div class="grid2">
-    <section class="panel">
+<section class="band soft">
+  <div class="in two">
+    <div>
       <h3>کجای شهر محدود می‌شود؟</h3>
       <canvas id="map" aria-label="نقشه ۲۲ منطقه تهران با شدت محدودیت هر منطقه"></canvas>
       <div class="legend"><span>بدون محدودیت</span><span class="ramp" id="ramp"></span><span id="ramp-max"></span></div>
       <p class="mean" id="m-map"></p>
-    </section>
-    <section class="panel">
-      <h3>کِی محدود می‌شود؟ روزهای آلوده و محدودیت هر ماه</h3>
+    </div>
+    <div>
+      <h3>کِی محدود می‌شود؟</h3>
       <div id="months"></div>
       <p class="mean" id="m-months"></p>
-    </section>
+    </div>
   </div>
+</section>
 
-  <section class="panel">
-    <h3>مقایسه با سناریوهای دیگر — روی هر ردیف بزنید تا نمایش داده شود</h3>
+<section class="band">
+  <div class="in">
+    <h2>مقایسه با سناریوهای دیگر</h2>
+    <p class="sub">روی هر ردیف بزنید تا بالا نمایش داده شود.</p>
     <div class="scroll"><table id="cmp"></table></div>
-  </section>
-</main>
+  </div>
+</section>
 
-<div class="wrap">
-  <footer>
-    <b>پیش از تصمیم بدانید</b>
+<footer class="band">
+  <div class="in">
+    <h2>پیش از تصمیم بدانید</h2>
     <ul>
       <li>عددها از شبیه‌سازی سال ۱۴۰۳ می‌آیند، نه از اجرای واقعی.</li>
       <li>همه سناریوها سقف سالانه یکسانی دارند: معادل ۳۰ روز محدودیت ۳۰ درصدی در کل شهر. محدودیت سخت‌تر زودتر به سقف می‌رسد و بعد متوقف می‌شود.</li>
-      <li>«مناطق پرترافیک» مناطقی‌اند که طبق جدول تولید و جذب سفر ۱۴۰۳ سازمان حمل‌ونقل و ترافیک شهرداری بیشترین کیلومتر سفر خودرویی ورودی را دارند. منابع دیگر، مثل اطلس کلان‌شهر تهران، منطقه ۱۲ را هم جزو پرجذب‌ترین مناطق می‌دانند.</li>
+      <li>«مناطق پرترافیک» مناطقی‌اند که طبق جدول تولید و جذب سفر ۱۴۰۳ سازمان حمل‌ونقل و ترافیک شهرداری بیشترین کیلومتر سفر خودرویی ورودی را دارند. منابع دیگر، مثل <a href="https://atlas.tehran.ir/Default.aspx?tabid=121">اطلس کلان‌شهر تهران</a>، منطقه ۱۲ را هم جزو پرجذب‌ترین مناطق می‌دانند.</li>
       <li>«روز آلوده» روزی است که آلودگی NO₂ آن بالاتر از میانگین سال باشد.</li>
       <li>شبیه‌ساز در سطح منطقه است، نه خیابان؛ نمی‌بیند که بخشی از ترافیک به مناطق اطراف برود.</li>
       <li>هزینه اجرا، مقبولیت اجتماعی و هزینه سیاسی در نظر گرفته نشده‌اند.</li>
     </ul>
-  </footer>
-</div>
+  </div>
+</footer>
 <div class="tip" id="tip"></div>
 
 <script src="data.js"></script>
@@ -166,7 +214,6 @@
   "use strict";
   const D = window.DASHBOARD, TRANSFER = "1402-1403", TEST = "1403";
   const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
-  const SEQ = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
   const WHERE = [["all", "همه شهر"], ["traffic", "مناطق پرترافیک"], ["polluted", "مناطق آلوده"]];
   const WHEN = [["daily", "هر روز"], ["winter", "فقط زمستان (آبان تا بهمن)"], ["calm", "فقط روزهای کم‌باد"], ["smart", "هوشمند: روزهای آلوده بیشتر"]];
   const FAM = { "all|daily": "uniform", "all|winter": "winter", "all|calm": "calm", "traffic|daily": "hotkm", "traffic|smart": "rl", "polluted|daily": "hotspot" };
@@ -189,17 +236,21 @@
   const list = a => a.length === 1 ? nf(a[0]) : a.slice(0, -1).map(x => nf(x)).join("، ") + " و " + nf(a[a.length - 1]);
   // restriction inside the restricted districts on each day (share of entering private cars kept out)
   const daily = p => { const n = districts(p).length || 1; return p.budget_day.map(v => v * D.rmax * 22 / n); };
-  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-  function ramp(stops, t) {
-    t = Math.max(0, Math.min(1, t));
-    const x = t * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2), f = x - i, a = hex(stops[i]), b = hex(stops[i + 1]);
-    return "rgb(" + [0, 1, 2].map(j => Math.round(a[j] + (b[j] - a[j]) * f)).join(",") + ")";
+  const probe = document.createElement("i");
+  probe.hidden = true; document.body.appendChild(probe);
+  function css(name) { probe.style.color = "var(" + name + ")"; return getComputedStyle(probe).color; }   // resolves light-dark()
+  function rgb(c) {   // resolved CSS colour -> [r, g, b]
+    const x = document.createElement("canvas").getContext("2d");
+    x.fillStyle = c; const h = x.fillStyle;
+    if (h[0] === "#") return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    return h.match(/\d+/g).slice(0, 3).map(Number);
   }
+  function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); return "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * t)).join(",") + ")"; }
   function showTip(e, text) { tip.textContent = text; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
   function hideTip() { tip.style.display = "none"; }
 
   // ------------------------------------------------------------------ state
-  let state = { where: "traffic", when: "smart", r: null, k: null, below: null };
+  const state = { where: "traffic", when: "smart", r: null, k: null, below: null };
   const famOf = () => FAM[state.where + "|" + state.when];
   function defaults() {
     const t = tuned(famOf()).params;
@@ -217,6 +268,56 @@
     state.r = p.params.r; state.k = p.params.k; state.below = p.params.below;
     render();
   }
+
+  // ------------------------------------------------------------------ map drawing (shared by hero and main map)
+  function drawDistricts(cv, values, opt) {
+    const g = D.districts, cell = Math.max(4, Math.floor(cv.parentNode.clientWidth / g.W));
+    cv.width = g.W * cell; cv.height = g.H * cell;
+    const ctx = cv.getContext("2d"), sx = {}, sy = {}, n = {};
+    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
+      const o = g.owner[i * g.W + j];
+      if (o < 0) continue;
+      ctx.fillStyle = opt.fill(values[o]);
+      ctx.fillRect(j * cell, i * cell, cell, cell);
+      sx[o] = (sx[o] || 0) + j; sy[o] = (sy[o] || 0) + i; n[o] = (n[o] || 0) + 1;
+    }
+    ctx.strokeStyle = opt.line; ctx.lineWidth = Math.max(1, cell / 6); ctx.beginPath();
+    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
+      const o = g.owner[i * g.W + j];
+      const right = j + 1 < g.W ? g.owner[i * g.W + j + 1] : -1, down = i + 1 < g.H ? g.owner[(i + 1) * g.W + j] : -1;
+      if (o !== right && (o >= 0 || right >= 0)) { ctx.moveTo((j + 1) * cell, i * cell); ctx.lineTo((j + 1) * cell, (i + 1) * cell); }
+      if (o !== down && (o >= 0 || down >= 0)) { ctx.moveTo(j * cell, (i + 1) * cell); ctx.lineTo((j + 1) * cell, (i + 1) * cell); }
+    }
+    ctx.stroke();
+    ctx.font = "700 " + Math.max(11, cell * 1.4) + "px Vazirmatn, Tahoma"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const o in n) {
+      ctx.fillStyle = opt.text(values[o]);
+      ctx.fillText(nf(+o + 1), (sx[o] / n[o] + 0.5) * cell, (sy[o] / n[o] + 0.5) * cell);
+    }
+    return cell;
+  }
+
+  // ------------------------------------------------------------------ hero
+  function hero() {
+    const ds = districts(BEST), avg = BEST.district[ds[0] - 1];
+    document.getElementById("rec").textContent = "فقط در منطقه‌های " + list(ds) + " ورود خودروی شخصی را به‌طور میانگین " +
+      pct(Math.round(avg * 20) / 20) + " کم کنید؛ در روزهای آلوده بیشتر، در روزهای پاک کمتر.";
+    const figs = [
+      [nf(Math.round(BEST.co2_kt / 10) * 10), "هزار تن CO₂ کمتر در سال؛ حدود ۵٪ انتشار حمل‌ونقل جاده‌ای"],
+      [nf(Math.abs(BEST.hours_m)), "میلیون ساعت صرفه‌جویی در زمان سفر مردم در سال"],
+      [pct(Math.abs(BEST.exposure_pct) / 100), "تنفس کمتر هوای آلوده، میانگین روزانه"]];
+    document.getElementById("figs").innerHTML = figs.map(f => "<div><b>" + f[0] + "</b><span>" + f[1] + "</span></div>").join("");
+    document.getElementById("herocap").textContent = "منطقه‌های " + list(ds) + "، پرترددترین مناطق شهر طبق آمار ۱۴۰۳ شهرداری؛ بقیه شهر آزاد می‌ماند.";
+    const on = rgb("#e6f5c8");
+    drawDistricts(document.getElementById("heromap"), BEST.district, {
+      fill: v => v > 0.0005 ? "rgb(" + on.join(",") + ")" : "rgba(255,255,255,0.08)",
+      line: "rgba(230,245,200,0.45)",
+      text: v => v > 0.0005 ? "#00463c" : "rgba(230,245,200,0.75)" });
+  }
+  document.getElementById("rec-go").addEventListener("click", () => {
+    selectPolicy(BEST);
+    document.getElementById("b-title").scrollIntoView();
+  });
 
   // ------------------------------------------------------------------ builder
   function seg(id, items, cur, onPick, star, disabled) {
@@ -264,22 +365,8 @@
     return how + "، هر روز تا وقتی سقف سالانه پر نشده است.";
   }
 
-  // ------------------------------------------------------------------ recommendation
-  function recommendation() {
-    const ds = districts(BEST), avg = BEST.district[ds[0] - 1];
-    document.getElementById("rec-what").textContent = "فقط در منطقه‌های " + list(ds) + " (پرترددترین مناطق) ورود خودروی شخصی را به‌طور میانگین حدود " +
-      pct(Math.round(avg * 20) / 20) + " کم کنید؛ در روزهای پاک کمتر و در روزهای آلوده بیشتر.";
-    document.getElementById("rec-res").textContent = "نتیجه: حدود " + nf(Math.round(BEST.co2_kt / 10) * 10) +
-      " هزار تن CO₂ کمتر در سال (حدود ۵٪ انتشار حمل‌ونقل جاده‌ای)، " + nf(Math.abs(BEST.hours_m)) +
-      " میلیون ساعت صرفه‌جویی در زمان سفر مردم، و " + pct(Math.abs(BEST.exposure_pct) / 100) + " تنفس کمتر هوای آلوده.";
-  }
-  document.getElementById("rec-go").addEventListener("click", () => {
-    selectPolicy(BEST);
-    document.getElementById("b-title").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  });
-
-  // ------------------------------------------------------------------ effect tiles
-  function tiles(p) {
+  // ------------------------------------------------------------------ effects
+  function effects(p) {
     const same = p === BEST;
     const t = [
       ["کربن", nf(p.co2_kt), "good", "هزار تن CO₂ کمتر در سال", p.co2_kt, BEST.co2_kt, v => nf(v)],
@@ -289,45 +376,26 @@
       ["سلامت", pct(Math.abs(p.exposure_pct) / 100), p.exposure_pct <= 0 ? "good" : "bad",
         p.exposure_pct <= 0 ? "تنفس کمتر هوای آلوده (میانگین روزانه)" : "تنفس بیشتر هوای آلوده", -p.exposure_pct, -BEST.exposure_pct,
         v => pct(Math.abs(v) / 100)]];
-    document.getElementById("tiles").innerHTML = t.map(([k, v, cls, u, a, b, fmt]) => {
+    document.getElementById("effects").innerHTML = t.map(([k, v, cls, u, a, b, fmt]) => {
       const m = Math.max(Math.abs(a), Math.abs(b), 1e-9);
-      const bars = same ? '<div class="cmpbar">این همان سناریوی پیشنهادی است.</div>'
-        : '<div class="cmpbar"><div><b>سناریوی شما</b><i style="width:' + Math.max(0, 55 * a / m) + '%"></i>' + fmt(a) +
-          '</div><div><b>پیشنهاد</b><i class="ref" style="width:' + Math.max(0, 55 * b / m) + '%"></i>' + fmt(b) + "</div></div>";
-      return '<div class="tile"><div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div><div class="u">' + u + "</div>" + bars + "</div>";
+      const bars = same ? '<div class="cmp">همان سناریوی پیشنهادی است.</div>'
+        : '<div class="cmp"><div><em>سناریوی شما</em><i style="width:' + Math.max(0, 50 * a / m) + '%"></i>' + fmt(a) +
+          '</div><div><em>پیشنهاد</em><i class="ref" style="width:' + Math.max(0, 50 * b / m) + '%"></i>' + fmt(b) + "</div></div>";
+      return '<div class="eff"><div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div><div class="u">' + u + "</div>" + bars + "</div>";
     }).join("");
   }
 
-  // ------------------------------------------------------------------ map
+  // ------------------------------------------------------------------ main map
   let mapGeom = null;
   function drawMap(p) {
-    const g = D.districts, cv = document.getElementById("map");
-    const cell = Math.max(4, Math.floor((cv.parentNode.clientWidth - 32) / g.W));
-    cv.width = g.W * cell; cv.height = g.H * cell;
-    const ctx = cv.getContext("2d"), vmax = D.rmax, sx = {}, sy = {}, n = {};
-    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
-      const o = g.owner[i * g.W + j];
-      if (o < 0) continue;
-      const v = p.district[o];
-      ctx.fillStyle = v > 0.001 ? ramp(SEQ, 0.12 + 0.88 * v / vmax) : SEQ[0];
-      ctx.fillRect(j * cell, i * cell, cell, cell);
-      sx[o] = (sx[o] || 0) + j; sy[o] = (sy[o] || 0) + i; n[o] = (n[o] || 0) + 1;
-    }
-    ctx.strokeStyle = "#7d7c77"; ctx.lineWidth = 1; ctx.beginPath();
-    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
-      const o = g.owner[i * g.W + j];
-      const right = j + 1 < g.W ? g.owner[i * g.W + j + 1] : -1, down = i + 1 < g.H ? g.owner[(i + 1) * g.W + j] : -1;
-      if (o !== right && (o >= 0 || right >= 0)) { ctx.moveTo((j + 1) * cell + 0.5, i * cell); ctx.lineTo((j + 1) * cell + 0.5, (i + 1) * cell); }
-      if (o !== down && (o >= 0 || down >= 0)) { ctx.moveTo(j * cell, (i + 1) * cell + 0.5); ctx.lineTo((j + 1) * cell, (i + 1) * cell + 0.5); }
-    }
-    ctx.stroke();
-    ctx.font = Math.max(10, cell * 1.3) + "px Vazirmatn, Tahoma"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    for (const o in n) {
-      ctx.fillStyle = p.district[o] / vmax > 0.45 ? "#ffffff" : "#3d3c39";
-      ctx.fillText(nf(+o + 1), (sx[o] / n[o] + 0.5) * cell, (sy[o] / n[o] + 0.5) * cell);
-    }
+    const cv = document.getElementById("map"), vmax = D.rmax, a = rgb(css("--m0")), b = rgb(css("--m1"));
+    const ink = css("--mtext");
+    const cell = drawDistricts(cv, p.district, {
+      fill: v => v > 0.0005 ? mix(a, b, 0.25 + 0.75 * v / vmax) : mix(a, a, 0),
+      line: css("--mline"),
+      text: v => v / vmax > 0.4 ? css("--bg") : ink });
     mapGeom = { cell, p };
-    document.getElementById("ramp").style.background = "linear-gradient(to left, " + SEQ.join(",") + ")";
+    document.getElementById("ramp").style.background = "linear-gradient(to left, " + mix(a, a, 0) + ", " + mix(a, b, 1) + ")";
     document.getElementById("ramp-max").textContent = pct(vmax) + " خودروی کمتر (میانگین سال)";
     const ds = districts(p);
     document.getElementById("m-map").textContent = !ds.length ? "هیچ منطقه‌ای محدود نمی‌شود."
@@ -356,12 +424,12 @@
       rows.push({ m, risky, avg: sum / n, acted });
     }
     const rmax = Math.max(...rows.map(r => r.risky), 1);
-    let h = '<div class="mrow h"><span>ماه</span><span><span class="sw" style="background:var(--red)"></span>روزهای آلوده</span>' +
-            '<span><span class="sw" style="background:var(--blue)"></span>محدودیت (میانگین ماه)</span></div>';
+    let h = '<div class="mrow h"><span>ماه</span><span><span class="sw" style="background:var(--coral)"></span>روزهای آلوده</span>' +
+            '<span><span class="sw" style="background:var(--bar)"></span>محدودیت، میانگین ماه</span></div>';
     rows.forEach(r => {
-      h += '<div class="mrow"><span>' + MONTHS[r.m - 1] + '</span><span class="b"><i style="background:var(--red);width:' +
-        (65 * r.risky / rmax) + '%"></i>' + nf(r.risky) + ' روز</span><span class="b"><i style="background:var(--blue);width:' +
-        (65 * Math.min(r.avg, 0.3) / 0.3) + '%"></i>' + (r.avg > 0.0005 ? pct(Math.round(r.avg * 1000) / 1000) : "—") + "</span></div>";
+      h += '<div class="mrow"><span>' + MONTHS[r.m - 1] + '</span><span class="b"><i style="background:var(--coral);width:' +
+        (62 * r.risky / rmax) + '%"></i>' + nf(r.risky) + ' روز</span><span class="b"><i style="background:var(--bar);width:' +
+        (62 * Math.min(r.avg, 0.3) / 0.3) + '%"></i>' + (r.avg > 0.0005 ? pct(Math.round(r.avg * 1000) / 1000) : "—") + "</span></div>";
     });
     document.getElementById("months").innerHTML = h;
     const nRisky = sev.filter(v => v > 1).length;
@@ -390,14 +458,14 @@
       const tag = q === BEST ? '<span class="tag">★ پیشنهاد</span>' : !q.tuned ? '<span class="tag">سناریوی شما</span>' : "";
       const params = fam(q) === "rl" ? "" : " · " + pct(q.params.r) + (q.params.k ? "، " + nf(q.params.k) + " منطقه" : "");
       h += '<tr tabindex="0" data-i="' + D.policies.indexOf(q) + '"' + (q === p ? ' class="sel"' : "") + "><td>" + NAME[fam(q)] + params + tag +
-        '</td><td class="num"><span class="bar" style="width:' + Math.round(90 * q.co2_kt / cmax) + 'px"></span>' + nf(q.co2_kt) +
-        '</td><td class="num">' + (q.hours_m <= 0 ? nf(-q.hours_m, 1) + " صرفه‌جویی" : nf(q.hours_m, 1) + " بیشتر") +
-        '</td><td class="num">' + pct(Math.abs(q.exposure_pct) / 100) + (q.exposure_pct <= 0 ? " کمتر" : " بیشتر") + "</td></tr>";
+        '</td><td><span class="bar" style="width:' + Math.round(100 * q.co2_kt / cmax) + 'px"></span>' + nf(q.co2_kt) +
+        "</td><td" + (q.hours_m > 0 ? ' class="worse"' : "") + ">" + (q.hours_m <= 0 ? nf(-q.hours_m, 1) + " صرفه‌جویی" : nf(q.hours_m, 1) + " بیشتر") +
+        "</td><td" + (q.exposure_pct > 0 ? ' class="worse"' : "") + ">" + pct(Math.abs(q.exposure_pct) / 100) + (q.exposure_pct <= 0 ? " کمتر" : " بیشتر") + "</td></tr>";
     });
     const t = document.getElementById("cmp");
     t.innerHTML = h + "</tbody>";
     t.querySelectorAll("tbody tr").forEach(tr => {
-      const go = () => selectPolicy(D.policies[+tr.getAttribute("data-i")]);
+      const go = () => { selectPolicy(D.policies[+tr.getAttribute("data-i")]); document.getElementById("b-title").scrollIntoView(); };
       tr.addEventListener("click", go);
       tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
@@ -409,18 +477,22 @@
     if (!p) return;
     builder();
     document.getElementById("yours").textContent = "سناریوی شما: " + sentence(p);
-    tiles(p); drawMap(p); months(p); table(p);
+    effects(p); drawMap(p); months(p); table(p);
   }
   window.claude?.hot?.snapshot?.(() => state);
   function start(saved) {
     if (saved && saved.where && FAM[saved.where + "|" + saved.when]) Object.assign(state, saved);
     else defaults();
-    recommendation();
+    hero();
     render();
   }
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-  const ro = new ResizeObserver(() => { const p = current(); if (p) drawMap(p); });
-  ro.observe(document.querySelector(".grid2"));
+  const redraw = () => { hero(); const p = current(); if (p) drawMap(p); };
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; redraw(); } });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  document.fonts?.ready.then(redraw);
 }
 </script>
 </body>
