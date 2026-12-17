@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Texts of request د۱۷۷ (sections 1-2 and 1-3 rewritten around one main problem and two gaps), used by
-apply_requests_d177.py.
+"""Texts of request د۱۷۸ (sections 1-2 and 1-3 rewritten around one main problem and two gaps), used by
+apply_requests_d178.py.
 
 NEW: for each changed body item of chapter 1 (numbered as apply_requests_d167.chapter1() numbers them, headings not
 counted), the paragraphs that take its place; [] deletes the item. More than one paragraph keeps the paragraph

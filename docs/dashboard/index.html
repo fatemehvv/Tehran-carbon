@@ -4,572 +4,509 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سناریوهای کاهش کربن تهران</title>
+<meta name="claude:search" content="داشبورد تصمیم‌یار فارسی برای مدیران شهری تهران با تصویر افق شهر در غروب، برج میلاد، برج آزادی و کوه البرز، و پیشنهاد اصلی با سه عدد کلیدی. کاربر با چند سؤال ساده (کجا، کی، چقدر) سناریوی محدودیت ورود خودرو می‌سازد و اثر آن بر کربن، زمان سفر و سلامت را با پیشنهاد مقایسه می‌کند؛ نقشه مناطق و تقویم ماهانه روزهای آلوده و محدودیت را نشان می‌دهد. Scenario builder and decision-support dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Lalezar&display=swap">
 <style>
   :root {
-    --ink: #1d1d1b; --ink2: #52514e; --muted: #8a8984; --line: #d9d8d2; --line2: #ebeae5;
-    --bg: #f4f3ef; --panel: #ffffff; --head: #26333f; --sel: #fbf3df;
-    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #f0efec; --hot: #e34948;
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #1b1519);
+    --soft: light-dark(#fbf4ee, #241c21);
+    --ink: light-dark(#2b2129, #f4e9e1);
+    --ink2: light-dark(#6a5b63, #c2b1ab);
+    --line: light-dark(#eaded5, #3a2f35);
+    --plum: #3b2f3a;
+    --gold: #f6cf98;
+    --copper: light-dark(#c2653a, #f0a070);
+    --smog: light-dark(#9a8378, #b79f94);
+    --hot: light-dark(#c8442f, #ff8a6e);
+    --sel: light-dark(#3b2f3a, #f6cf98);
+    --selInk: light-dark(#ffffff, #2b2129);
+    --good: light-dark(#3b2f3a, #f6cf98);
+    --bad: light-dark(#c8442f, #ff8a6e);
+    --bar: light-dark(#c2653a, #f0a070);
+    --bar2: light-dark(#d9c9bf, #55474d);
+    --m0: light-dark(#f4ebe4, #2e252b);
+    --m1: light-dark(#a8482a, #f6b27e);
+    --mline: light-dark(#c0aea4, #5e4f55);
+    --mtext: light-dark(#4a3c44, #e9dcd4);
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.7 Vazirmatn, Tahoma, "Segoe UI", sans-serif; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-  header { background: var(--head); color: #f2f1ec; padding: 14px 0 12px; }
-  header .t1 { font-size: 17px; font-weight: bold; }
-  header .t2 { font-size: 12.5px; color: #c4c8cc; }
-  nav { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-top: 14px; flex-wrap: wrap; }
-  nav button { font: inherit; background: none; border: 1px solid transparent; border-bottom: none; padding: 6px 14px;
-               color: var(--ink2); cursor: pointer; margin-bottom: -1px; }
-  nav button.on { background: var(--panel); border-color: var(--line); color: var(--ink); font-weight: bold; }
-  main { padding-top: 14px; padding-bottom: 30px; }
-  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 12px; }
-  h3 { font-size: 14px; margin: 0 0 8px; }
-  .note { font-size: 12.5px; color: var(--ink2); margin: 4px 0 0; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
-  .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink2); }
-  select { font: inherit; font-size: 13.5px; padding: 3px 6px; border: 1px solid #b9b8b2; background: #fff; color: var(--ink);
-           min-width: 150px; }
-  #pdesc { margin: 10px 0 0; font-size: 13.5px; }
-  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--line); background: var(--panel);
-           margin-bottom: 12px; }
-  .tile { padding: 10px 14px; border-left: 1px solid var(--line2); }
-  .tile:last-child { border-left: none; }
-  .tile .k { font-size: 12px; color: var(--ink2); }
-  .tile .v { font-size: 22px; font-weight: bold; line-height: 1.5; }
-  .tile .u { font-size: 12px; color: var(--ink2); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .grid2 > *, .maps3 > *, .tiles > * { min-width: 0; }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 Vazirmatn, Tahoma, "Segoe UI", sans-serif; overflow-x: clip; }
+  .in { max-width: 1240px; margin: 0 auto; }
+  .band { padding-block: clamp(26px, 4vw, 56px); padding-inline: max(5vw, 16px); }
+  h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; margin: 0 0 6px; font-weight: 800; }
+  h3 { font-size: 19px; line-height: 1.4; margin: 0 0 6px; font-weight: 800; }
+  .sub { color: var(--ink2); font-size: 15px; margin: 0 0 16px; }
+  .mean { font-size: 15px; margin: 12px 0 0; padding: 10px 14px; background: var(--soft); border-right: 3px solid var(--copper); border-radius: 0 10px 10px 0; }
+
+  /* ---------- hero: Tehran skyline at sunset, from smog to clear */
+  .hero { position: relative; overflow: hidden; color: #fff; padding-bottom: 0;
+          background: linear-gradient(to left, #8d7d73 0%, #d99a6c 32%, #f0c08a 58%, #6fa3c7 100%); }
+  .hero .in { display: grid; justify-items: center; text-align: center; position: relative; z-index: 1; }
+  .kicker { font-size: 15px; margin: 0 0 6px; color: #fff; opacity: .95; }
+  .hero h1 { margin: 0; font-family: Lalezar, Vazirmatn, sans-serif; font-weight: 400; font-size: clamp(34px, 5.2vw, 64px); line-height: 1.25;
+             max-width: 18ch; text-shadow: 0 2px 18px rgba(60, 30, 20, .4); }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; width: min(880px, 100%); }
+  .figs div { background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+              padding: 12px 16px; border-radius: 16px; }
+  .figs b { display: block; line-height: 1.15; font-size: clamp(32px, 4vw, 48px); font-weight: 900; color: #fff4e3; }
+  .figs span { font-size: 14px; }
+  .hero button { margin-top: 20px; background: var(--plum); color: var(--gold); border: 0; font: inherit; font-weight: 700; font-size: 16px;
+                 padding: 8px 28px; min-height: 48px; border-radius: 99px; cursor: pointer; }
+  .city { position: relative; display: block; width: calc(100% + 2 * max(5vw, 16px)); margin: 10px calc(-1 * max(5vw, 16px)) 0; height: auto; }
+  .city .far { fill: #b98466; opacity: .55; }
+  .city .snow { fill: #ffe9cf; opacity: .85; }
+  .city .near { fill: var(--plum); }
+
+  /* ---------- builder */
+  .q { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q > span { font-weight: 800; font-size: 17px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { font: inherit; font-size: 16px; min-height: 46px; padding: 6px 18px; background: var(--bg); color: var(--ink);
+                border: 1.5px solid var(--line); border-radius: 99px; cursor: pointer; }
+  .seg button:hover:not(:disabled) { border-color: var(--copper); }
+  .seg button.on { background: var(--sel); border-color: var(--sel); color: var(--selInk); font-weight: 700; }
+  .seg button:disabled { color: var(--bar2); border-style: dashed; cursor: not-allowed; }
+  .star { color: #e08a2e; margin-right: 5px; }
+  .seg button.on .star { color: light-dark(#f6cf98, #c2653a); }
+  .q .hint { grid-column: 2; font-size: 14px; color: var(--ink2); }
+  .legendline { font-size: 14px; color: var(--ink2); margin: 12px 0 0; }
+  #yours { font-size: 17px; margin: 16px 0 0; padding: 14px 18px; background: var(--soft); border-radius: 14px; }
+  button:focus-visible, tbody tr:focus-visible { outline: 3px solid #e08a2e; outline-offset: 2px; }
+
+  /* ---------- effects */
+  .effects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .eff { padding: 16px 18px; background: var(--soft); border-radius: 16px; }
+  .eff .k { font-size: 15px; color: var(--ink2); font-weight: 700; }
+  .eff .v { font-size: clamp(34px, 4vw, 48px); font-weight: 900; line-height: 1.2; }
+  .eff .v.good { color: var(--good); } .eff .v.bad { color: var(--bad); }
+  .eff .u { font-size: 14px; color: var(--ink2); }
+  .cmp { margin-top: 10px; font-size: 14px; color: var(--ink2); }
+  .cmp div { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .cmp i { display: inline-block; height: 10px; background: var(--bar); flex: none; border-radius: 5px; }
+  .cmp i.ref { background: var(--bar2); }
+  .cmp em { font-style: normal; width: 90px; flex: none; }
+
+  /* ---------- map + months */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .soft { background: var(--soft); }
+  #map { width: 100%; height: auto; display: block; }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2); margin-top: 8px; flex-wrap: wrap; }
+  .ramp { width: 130px; height: 10px; border-radius: 5px; }
+  .sw { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-left: 5px; border-radius: 3px; }
+  .mrow { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; padding: 3px 0; }
+  .mrow.h { color: var(--ink2); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 3px; }
+  .mrow .b { display: flex; align-items: center; gap: 6px; }
+  .mrow .b i { display: inline-block; height: 13px; flex: none; border-radius: 0 4px 4px 0; }
+  .soft .mean { background: var(--bg); }
+
+  /* ---------- table */
   .scroll { overflow-x: auto; }
-  canvas { display: block; max-width: 100%; }
-  svg { display: block; width: 100%; height: auto; overflow: visible; direction: ltr; }
-  .inv-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line2); }
-  .inv-row:last-child { border-bottom: none; }
-  .inv-bars div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); margin: 2px 0; }
-  .inv-bars span.b { height: 13px; display: inline-block; }
-  .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink2); margin-top: 6px; flex-wrap: wrap; }
-  .ramp { width: 140px; height: 10px; border: 1px solid var(--line); }
-  .sw { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-left: 4px; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th { text-align: right; font-weight: normal; color: var(--ink2); border-bottom: 1px solid var(--line); padding: 4px 6px; white-space: nowrap; }
-  td { border-bottom: 1px solid var(--line2); padding: 5px 6px; white-space: nowrap; }
-  td.num, th.num { text-align: left; font-variant-numeric: tabular-nums; }
-  td.num { direction: ltr; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th { text-align: right; font-weight: 500; color: var(--ink2); border-bottom: 2px solid var(--ink); padding: 8px 8px; white-space: nowrap; }
+  td { border-bottom: 1px solid var(--line); padding: 10px 8px; white-space: nowrap; }
   tbody tr { cursor: pointer; }
-  tbody tr:hover { background: #f7f6f2; }
-  tbody tr.sel { background: var(--sel); }
-  .bar { height: 8px; background: var(--s1); display: inline-block; vertical-align: middle; }
-  .bar.alt { background: var(--muted); }
-  .tip { position: fixed; pointer-events: none; background: #26333f; color: #f2f1ec; font-size: 12.5px; padding: 4px 8px;
+  tbody tr:hover { background: var(--soft); }
+  tbody tr.sel { background: light-dark(#fbe6cf, #3a2c2a); }
+  .bar { height: 10px; background: var(--bar2); display: inline-block; vertical-align: middle; margin-left: 8px; border-radius: 5px; }
+  tr.sel .bar { background: var(--bar); }
+  .tag { font-size: 13px; color: var(--copper); margin-right: 8px; font-weight: 700; }
+  .worse { color: var(--bad); }
+
+  /* ---------- footer */
+  footer { background: var(--plum); color: #eadbd2; }
+  footer h2 { color: var(--gold); }
+  footer ul { margin: 6px 0 0; padding-right: 20px; max-width: 900px; }
+  footer li { margin: 6px 0; font-size: 15px; }
+  footer a { color: var(--gold); }
+
+  .tip { position: fixed; pointer-events: none; background: #3b2f3a; color: #fff4e3; font-size: 14px; padding: 4px 10px; border-radius: 6px;
          display: none; z-index: 10; white-space: nowrap; }
-  .maps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .about p, .about li { font-size: 13.5px; }
-  .about h3 { margin-top: 14px; }
-  footer { font-size: 12px; color: var(--muted); padding: 10px 0 24px; border-top: 1px solid var(--line); }
-  @media (max-width: 900px) {
-    .tiles { grid-template-columns: repeat(2, 1fr); }
-    .tile { border-left: none; border-bottom: 1px solid var(--line2); }
-    .grid2, .maps3 { grid-template-columns: 1fr; }
-    nav button { padding: 6px 9px; }
-    select { min-width: 120px; }
+  @media (max-width: 900px) { .two, .effects { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) {
+    .figs { grid-template-columns: minmax(0, 1fr); }
+    .q { grid-template-columns: minmax(0, 1fr); }
+    .q .hint { grid-column: 1; }
+    td:first-child { white-space: normal; min-width: 140px; }
+    .mrow { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; font-size: 13px; }
   }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="t1">سامانه سناریوی کاهش کربن حمل‌ونقل تهران</div>
-    <div class="t2">نمونه اولیه تصمیم‌یار · پایان‌نامه کارشناسی ارشد · شبیه‌ساز ۲۲ منطقه، داده‌های ۱۴۰۲ تا ۱۴۰۴</div>
+<section class="band hero" aria-labelledby="rec">
+  <div class="in">
+    <p class="kicker">پیشنهاد برای کاهش کربن حمل‌ونقل تهران · شبیه‌سازی بر مبنای سال ۱۴۰۳</p>
+    <h1 id="rec"></h1>
+    <div class="figs" id="figs"></div>
+    <button type="button" id="rec-go">این سناریو را باز کن</button>
   </div>
-</header>
+  <svg class="city" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-label="افق تهران در غروب با کوه البرز، برج میلاد و برج آزادی">
+    <path class="far" d="M0 120 L90 80 L170 105 L260 45 L330 90 L420 30 L500 85 L580 50 L660 95 L760 40 L850 88 L940 55 L1030 95 L1110 70 L1200 92 V220 H0Z"/>
+    <path class="snow" d="M400 38 L420 30 L440 40 L428 44Z M745 46 L760 40 L776 48 L760 50Z M250 50 L260 45 L272 52Z"/>
+    <g class="near">
+      <rect x="0" y="190" width="1200" height="30"/>
+      <rect x="40" y="168" width="46" height="30"/><rect x="92" y="150" width="34" height="50"/><rect x="132" y="176" width="58" height="24"/>
+      <rect x="200" y="158" width="28" height="40"/><rect x="236" y="140" width="40" height="60"/><rect x="282" y="172" width="70" height="30"/>
+      <rect x="560" y="162" width="44" height="38"/><rect x="610" y="146" width="30" height="54"/><rect x="646" y="170" width="60" height="30"/>
+      <rect x="900" y="150" width="36" height="50"/><rect x="942" y="168" width="64" height="32"/><rect x="1012" y="136" width="32" height="64"/>
+      <rect x="1050" y="164" width="54" height="36"/><rect x="1110" y="152" width="40" height="48"/><rect x="1156" y="172" width="44" height="28"/>
+      <rect x="796" y="74" width="10" height="126"/>
+      <path d="M778 92 Q801 70 824 92 L818 104 Q801 112 784 104Z"/>
+      <rect x="799" y="20" width="4" height="56"/>
+      <path d="M786 200 L801 150 L816 200Z"/>
+      <path d="M410 200 L432 120 Q446 100 460 100 Q474 100 488 120 L510 200 L486 200 Q474 150 460 146 Q446 150 434 200Z"/>
+      <rect x="440" y="94" width="40" height="10"/>
+    </g>
+  </svg>
+</section>
 
-<div class="wrap">
-  <nav id="tabs">
-    <button data-tab="policy" class="on">سناریوی سیاست</button>
-    <button data-tab="hot">کانون‌های NO₂ در ۱۴۰۴</button>
-    <button data-tab="inv">سیاهه انتشار</button>
-    <button data-tab="about">فرض‌ها و محدودیت‌ها</button>
-  </nav>
-</div>
+<section class="band" aria-labelledby="b-title">
+  <div class="in">
+    <h2 id="b-title">سناریوی خودتان را بسازید</h2>
+    <p class="sub">به چهار سؤال جواب دهید؛ نتیجه پایین همین بخش کنار پیشنهاد می‌آید.</p>
+    <div class="q"><span>کجا؟</span><div class="seg" id="q-where"></div></div>
+    <div class="q"><span>کِی؟</span><div class="seg" id="q-when"></div><div class="hint" id="h-when"></div></div>
+    <div class="q" id="row-r"><span>چقدر سخت؟</span><div class="seg" id="q-r"></div><div class="hint">درصد خودروهای شخصی که در روزهای محدودیت نباید وارد شوند</div></div>
+    <div class="q" id="row-k"><span>چند منطقه؟</span><div class="seg" id="q-k"></div></div>
+    <div class="q" id="row-below"><span>کدام روزها کم‌باد حساب شوند؟</span><div class="seg" id="q-below"></div></div>
+    <p class="legendline"><span class="star">★</span>گزینه‌ای که شبیه‌سازی بهترین تشخیص داد · گزینه‌های خط‌چین آزموده نشده‌اند</p>
+    <p id="yours"></p>
+    <div class="effects" id="effects"></div>
+  </div>
+</section>
 
-<main class="wrap">
-  <!-- ============================== policy scenarios -->
-  <section id="tab-policy">
-    <div class="panel">
-      <div class="controls">
-        <label>سال آموزش ← سال آزمون
-          <select id="c-transfer">
-            <option value="1402-1403">۱۴۰۲ ← ۱۴۰۳</option>
-            <option value="1403-1402">۱۴۰۳ ← ۱۴۰۲</option>
-          </select>
-        </label>
-        <label>نوع سیاست <select id="c-family"></select></label>
-        <label id="w-r">شدت محدودیت ورود <select id="c-r"></select></label>
-        <label id="w-k">تعداد مناطق <select id="c-k"></select></label>
-        <label id="w-below">آستانه باد <select id="c-below"></select></label>
-        <label id="w-seed">نسخه عامل <select id="c-seed"></select></label>
-      </div>
-      <p id="pdesc"></p>
+<section class="band soft">
+  <div class="in two">
+    <div>
+      <h3>کجای شهر محدود می‌شود؟</h3>
+      <canvas id="map" aria-label="نقشه ۲۲ منطقه تهران با شدت محدودیت هر منطقه"></canvas>
+      <div class="legend"><span>بدون محدودیت</span><span class="ramp" id="ramp"></span><span id="ramp-max"></span></div>
+      <p class="mean" id="m-map"></p>
     </div>
-
-    <div class="tiles" id="tiles"></div>
-
-    <div class="grid2">
-      <div class="panel">
-        <h3>میانگین شدت محدودیت در هر منطقه</h3>
-        <canvas id="map"></canvas>
-        <div class="legend"><span>۰</span><span class="ramp" id="ramp"></span><span id="ramp-max"></span>
-          <span>(سهم سفرهای خودرویی ورودی که حذف می‌شود، میانگین سال)</span></div>
-      </div>
-      <div class="panel">
-        <h3>مصرف بودجه محدودیت در طول سال آزمون</h3>
-        <svg id="sev" viewBox="0 0 560 70"></svg>
-        <svg id="budget" viewBox="0 0 560 200"></svg>
-        <p class="note">بالا: شدت آلودگی NO₂ هر روز نسبت به میانگین سال (قرمز = بالاتر از میانگین).
-          پایین: بودجه مصرف‌شده، بر حسب «روز محدودیت کامل در همه مناطق»؛ سقف سالانه ۳۰ روز.</p>
-      </div>
+    <div>
+      <h3>کِی محدود می‌شود؟</h3>
+      <div id="months"></div>
+      <p class="mean" id="m-months"></p>
     </div>
+  </div>
+</section>
 
-    <div class="panel">
-      <h3>مقایسه با سیاست‌های تنظیم‌شده (روی سال آموزش) — برای انتخاب، روی ردیف کلیک کنید</h3>
-      <div class="scroll"><table id="cmp"></table></div>
-      <p class="note">بازده: مجموع سالانه پاداش شبیه‌ساز (کاهش CO₂ منهای هزینه زمان سفر، انرژی و مواجهه)، میانگین ۳۰ اپیزود
-        با فرض‌های رفتاری تصادفی. بدترین ۱۰٪: میانگین ۳ اپیزود بدتر (معیار ریسک).</p>
-    </div>
-  </section>
+<section class="band">
+  <div class="in">
+    <h2>مقایسه با سناریوهای دیگر</h2>
+    <p class="sub">روی هر ردیف بزنید تا بالا نمایش داده شود.</p>
+    <div class="scroll"><table id="cmp"></table></div>
+  </div>
+</section>
 
-  <!-- ============================== hotspots 1404 -->
-  <section id="tab-hot" hidden>
-    <div class="panel">
-      <p class="note" style="margin-top:0">سال ۱۴۰۴ را هیچ مدلی پیش از آزمون ندیده بود. مدل شبکه عصبی گراف (۵ لایه، سه حوزه ترافیک، انرژی و
-        آلودگی) هر بلوک ۲۲ کیلومتری را بدون دیدن داده همان بلوک پیش‌بینی کرده است. مقدار z: لگاریتم NO₂ ماهواره، استانداردشده در هر ماه
-        و میانگین‌گیری‌شده روی سال.</p>
-    </div>
-    <div class="maps3">
-      <div class="panel"><h3>NO₂ مشاهده‌شده (z)</h3><canvas id="h-obs"></canvas></div>
-      <div class="panel"><h3>پیش‌بینی مدل (z)</h3><canvas id="h-pred"></canvas></div>
-      <div class="panel"><h3>کانون‌ها (۱۰٪ داغ‌ترین سلول‌ها)</h3><canvas id="h-agree"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="legend"><span>پاک‌تر</span><span class="ramp" id="ramp-div"></span><span>آلوده‌تر</span>
-        <span style="margin-right:18px"><span class="sw" style="background:var(--s3)"></span>کانون در هر دو</span>
-        <span><span class="sw" style="background:var(--s1)"></span>فقط مشاهده</span>
-        <span><span class="sw" style="background:var(--s2)"></span>فقط پیش‌بینی</span></div>
-      <p class="note" id="h-share"></p>
-    </div>
-  </section>
-
-  <!-- ============================== inventory -->
-  <section id="tab-inv" hidden>
-    <div class="panel">
-      <h3>انتشار CO₂ محدوده مرکزی تهران به تفکیک بخش (میلیون تن در سال)</h3>
-      <div id="inv"></div>
-      <p class="note">میانه و بازه ۵ تا ۹۵ درصد شبیه‌سازی مونت‌کارلو؛ لایه L1 سیاهه (Scope 1). ساختمان‌ها بزرگ‌ترین منبع‌اند؛
-        اهرم‌های این سامانه فقط بخش حمل‌ونقل جاده‌ای را هدف می‌گیرند.</p>
-    </div>
-  </section>
-
-  <!-- ============================== assumptions -->
-  <section id="tab-about" hidden>
-    <div class="panel about">
-      <h3 style="margin-top:0">این سامانه چه می‌کند</h3>
-      <p>نتایج یک شبیه‌ساز ماکروسکوپیک ۲۲ منطقه‌ای را برای سیاست‌های محدودیت ورود خودروی شخصی نشان می‌دهد. همه اعداد از اجراهای ثبت‌شده
-        پایان‌نامه می‌آیند و در این صفحه چیزی محاسبه تازه نمی‌شود. هر سیاست روی یک سال تنظیم یا آموزش داده شده و روی سال دیگر سنجیده شده است.</p>
-      <h3>فرض‌های اصلی</h3>
-      <ul>
-        <li>بودجه محدودیت: در کل سال حداکثر معادل ۳۰ روز محدودیت کامل (۳۰٪ سفرهای ورودی) در همه مناطق؛ محدودیتِ بیش از بودجه باقی‌مانده کوچک می‌شود.</li>
-        <li>رفتار سفر (سهم جابه‌جایی به حمل‌ونقل عمومی، کشش‌ها، حساسیت تأخیر) در هر اپیزود از بازه‌های ادبیات به‌طور تصادفی کشیده می‌شود.</li>
-        <li>مواجهه جمعیت با یک تقریب خطی از مدل GNN فریزشده محاسبه می‌شود (خطای نسبی حدود ۱۶ تا ۱۸٪ اندازه تغییر).</li>
-        <li>کمیت‌های ماهانه (ترافیک، انتشار) به‌طور یکنواخت روی روزهای ماه پخش شده‌اند.</li>
-      </ul>
-      <h3>محدودیت‌ها</h3>
-      <ul>
-        <li>شبیه‌ساز در سطح منطقه است، نه خیابان؛ جابه‌جایی ترافیک به معابر دیگر دیده نمی‌شود.</li>
-        <li>هزینه اجرا، مقبولیت اجتماعی و هزینه سیاسی مدل نشده‌اند.</li>
-        <li>سیاهه و ترافیک ۱۴۰۴ هنوز منتشر نشده و مقادیر ۱۴۰۳ جای آن‌ها نشسته است.</li>
-        <li>عامل یادگیری تقویتی هوای مشاهده‌شده همان روز (باد و دما) را به‌جای پیش‌بینی هوا می‌بیند؛ پیش‌بینی واقعی خطا دارد،
-          پس برتری عامل حد بالای چیزی است که با پیش‌بینی هوا به دست می‌آید.</li>
-        <li>برتری عامل از کاهش مواجهه در روزهای آلوده می‌آید، نه از کربن بیشتر؛ پس اندازه آن به تقریب مواجهه و وزن مواجهه در
-          پاداش وابسته است.</li>
-        <li>طرح نهایی عامل پس از دو نسخه پیشین (پیوست ب پایان‌نامه) و تنها با سال آموزش انتخاب شد.</li>
-      </ul>
-      <h3>یافته اصلی</h3>
-      <p id="finding"></p>
-    </div>
-  </section>
-</main>
-
-<div class="wrap"><footer id="foot"></footer></div>
+<footer class="band">
+  <div class="in">
+    <h2>پیش از تصمیم بدانید</h2>
+    <ul>
+      <li>عددها از شبیه‌سازی سال ۱۴۰۳ می‌آیند، نه از اجرای واقعی.</li>
+      <li>همه سناریوها سقف سالانه یکسانی دارند: معادل ۳۰ روز محدودیت ۳۰ درصدی در کل شهر. محدودیت سخت‌تر زودتر به سقف می‌رسد و بعد متوقف می‌شود.</li>
+      <li>«مناطق پرترافیک» مناطقی‌اند که طبق جدول تولید و جذب سفر ۱۴۰۳ سازمان حمل‌ونقل و ترافیک شهرداری بیشترین کیلومتر سفر خودرویی ورودی را دارند. منابع دیگر، مثل <a href="https://atlas.tehran.ir/Default.aspx?tabid=121">اطلس کلان‌شهر تهران</a>، منطقه ۱۲ را هم جزو پرجذب‌ترین مناطق می‌دانند.</li>
+      <li>محدودیت برنامه هوشمند را می‌شود عصر روز قبل اعلام کرد. در آزمون پایان‌نامه، با اعلام روز قبل برتری آن بر محدودیت ثابت تغییری نکرد؛ حتی اگر پیش‌بینی هوا در دست نباشد و فردا مثل امروز فرض شود، ۸۶ تا ۹۴ درصد این برتری می‌ماند.</li>
+      <li>«روز آلوده» روزی است که آلودگی NO₂ آن بالاتر از میانگین سال باشد.</li>
+      <li>شبیه‌ساز در سطح منطقه است، نه خیابان؛ نمی‌بیند که بخشی از ترافیک به مناطق اطراف برود.</li>
+      <li>هزینه اجرا، مقبولیت اجتماعی و هزینه سیاسی در نظر گرفته نشده‌اند.</li>
+    </ul>
+  </div>
+</footer>
 <div class="tip" id="tip"></div>
 
 <script src="data.js"></script>
 <script>
-(function () {
+{
   "use strict";
-  var D = window.DASHBOARD;
-  var MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
-  var FAMILY = [
-    ["hotkm", "مناطق پرترافیک (کیلومتر سفر)"], ["hotspot", "کانون‌های آلودگی (NO₂)"], ["uniform", "یکنواخت در همه مناطق"],
-    ["winter", "فقط فصل سرد"], ["calm", "روزهای آرام (باد کم)"], ["rl", "عامل یادگیری تقویتی"], ["none", "بدون اقدام"]];
-  var FAMILY_NAME = {}; FAMILY.forEach(function (f) { FAMILY_NAME[f[0]] = f[1]; });
-  var SEQ = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
-  var DIV = ["#104281", "#2a78d6", "#f0efec", "#e34948", "#a32b2a"];
-  var state = { transfer: "1402-1403", family: "rl", r: null, k: null, below: null, seed: -1 };
-  var tip = document.getElementById("tip");
+  const D = window.DASHBOARD, TRANSFER = "1402-1403", TEST = "1403";
+  const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  const WHERE = [["all", "همه شهر"], ["traffic", "مناطق پرترافیک"], ["polluted", "مناطق آلوده"]];
+  const WHEN = [["daily", "هر روز"], ["winter", "فقط زمستان (آبان تا بهمن)"], ["calm", "فقط روزهای کم‌باد"], ["smart", "هوشمند: روزهای آلوده بیشتر"]];
+  const FAM = { "all|daily": "uniform", "all|winter": "winter", "all|calm": "calm", "traffic|daily": "hotkm", "traffic|smart": "rl", "polluted|daily": "hotspot" };
+  const BELOW = { "-1": "فقط آرام‌ترین روزها", "-0.5": "روزهای آرام", "0": "هر روز که باد کمتر از میانگین است" };
+  const NAME = { uniform: "همه شهر، هر روز", winter: "همه شهر، فقط زمستان", calm: "همه شهر، فقط روزهای کم‌باد",
+                 hotkm: "مناطق پرترافیک، هر روز", rl: "مناطق پرترافیک، هوشمند", hotspot: "مناطق آلوده، هر روز", none: "بدون محدودیت" };
+  const tip = document.getElementById("tip");
 
-  // ------------------------------------------------------------------ helpers
-  function nf(v, d) { return Number(v).toLocaleString("fa-IR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function pct(r) { return nf(r * 100, r * 100 % 1 ? 1 : 0) + "٪"; }
-  function fam(p) { return p.family.indexOf("rl") === 0 ? "rl" : p.family; }
-  function pool() { return D.policies.filter(function (p) { return p.transfer === state.transfer; }); }
-  function uniq(a) { return a.filter(function (v, i) { return v !== undefined && a.indexOf(v) === i; }).sort(function (x, y) { return x - y; }); }
-  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
-  function ramp(stops, t) {
-    t = Math.max(0, Math.min(1, t));
-    var x = t * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2), f = x - i;
-    var a = hex(stops[i]), b = hex(stops[i + 1]);
-    return "rgb(" + [0, 1, 2].map(function (j) { return Math.round(a[j] + (b[j] - a[j]) * f); }).join(",") + ")";
+  const fam = p => p.family.indexOf("rl") === 0 ? "rl" : p.family;
+  const pool = D.policies.filter(p => p.transfer === TRANSFER && (fam(p) !== "rl" || p.seed === -1));
+  const byFam = f => pool.filter(p => fam(p) === f);
+  const tuned = f => byFam(f).filter(p => p.tuned)[0];
+  const BEST = tuned("rl"), NONE = tuned("none");
+  const sev = D.severity[TEST], mon = D.months[TEST];
+
+  const nf = (v, d) => Number(v).toLocaleString("fa-IR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const pct = r => nf(r * 100, Math.round(r * 1000) % 10 ? 1 : 0) + "٪";
+  const uniq = a => a.filter((v, i) => v !== undefined && a.indexOf(v) === i).sort((x, y) => x - y);
+  const districts = p => p.district.map((v, i) => [i + 1, v]).filter(x => x[1] > 0.0005).map(x => x[0]);
+  const list = a => a.length === 1 ? nf(a[0]) : a.slice(0, -1).map(x => nf(x)).join("، ") + " و " + nf(a[a.length - 1]);
+  // restriction inside the restricted districts on each day (share of entering private cars kept out)
+  const daily = p => { const n = districts(p).length || 1; return p.budget_day.map(v => v * D.rmax * 22 / n); };
+  const probe = document.createElement("i");
+  probe.hidden = true; document.body.appendChild(probe);
+  function css(name) { probe.style.color = "var(" + name + ")"; return getComputedStyle(probe).color; }   // resolves light-dark()
+  function rgb(c) {   // resolved CSS colour -> [r, g, b]
+    const x = document.createElement("canvas").getContext("2d");
+    x.fillStyle = c; const h = x.fillStyle;
+    if (h[0] === "#") return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    return h.match(/\d+/g).slice(0, 3).map(Number);
   }
-  function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+  function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); return "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * t)).join(",") + ")"; }
+  function showTip(e, text) { tip.textContent = text; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
   function hideTip() { tip.style.display = "none"; }
-  function svgEl(tag, attrs, parent) {
-    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-  function label(p) {
-    var f = fam(p), q = p.params;
-    if (f === "rl") return "عامل یادگیری تقویتی" + (p.seed === -1 ? " (میانگین ۳ بذر)" : "، " + seedName(p.seed));
-    if (f === "none") return "بدون اقدام";
-    var s = FAMILY_NAME[f] + "، " + pct(q.r);
-    if (q.k) s += "، " + nf(q.k, 0) + " منطقه";
-    if (q.below !== undefined) s += "، باد کمتر از " + nf(q.below, 1);
-    return s;
-  }
-  function describe(p) {
-    var f = fam(p), q = p.params;
-    var tail = " اگر بودجه سالانه تمام شود، محدودیت متوقف می‌شود.";
-    if (f === "none") return "هیچ محدودیتی اعمال نمی‌شود؛ مبنای مقایسه.";
-    if (f === "uniform") return "محدودیت ورود " + pct(q.r) + " خودروهای شخصی، هر روز سال، در همه ۲۲ منطقه." + tail;
-    if (f === "winter") return "محدودیت " + pct(q.r) + " در همه مناطق، فقط در روزهای آبان تا بهمن." + tail;
-    if (f === "hotspot") return "محدودیت " + pct(q.r) + " هر روز، در " + nf(q.k, 0) + " منطقه‌ای که بیشترین آلودگی NO₂ پیش‌بینی‌شده را دارند." + tail;
-    if (f === "hotkm") return "محدودیت " + pct(q.r) + " هر روز، در " + nf(q.k, 0) + " منطقه‌ای که بیشترین کیلومتر سفر خودرویی ورودی را دارند." + tail;
-    if (f === "calm") return "محدودیت " + pct(q.r) + " در همه مناطق، فقط در روزهایی که سرعت باد کمتر از " + nf(q.below, 1) + " انحراف معیار زیر میانگین سال است." + tail;
-    var b = base();
-    return "عامل PPO از بهترین سیاست ایستای سال آموزش آغاز می‌کند" + (b ? "، یعنی «" + label(b) + "»" : "") +
-      "، و هر روز با دیدن هوای همان روز (باد و دما)، فصل و بودجه باقی‌مانده، فقط شدت آن را کم یا زیاد می‌کند؛ مناطق همان مناطق " +
-      "قاعده پایه‌اند. روی سال آموزش یاد گرفته و روی سال آزمون سنجیده شده است. " +
-      (p.seed === -1 ? "عددها میانگین سه بار آموزش با بذرهای متفاوت‌اند." : "این یکی از سه بار آموزش با بذرهای متفاوت است.");
-  }
 
-  // ------------------------------------------------------------------ selection
-  function seedName(v) { return v === -1 ? "میانگین سه بذر" : "بذر " + nf(v + 1, 0); }
-  function base() {
-    var name = D.base[state.transfer.slice(0, 4)];
-    return pool().filter(function (q) { return q.name === name; })[0];
+  // ------------------------------------------------------------------ state
+  const state = { where: "traffic", when: "smart", r: null, k: null, below: null };
+  const famOf = () => FAM[state.where + "|" + state.when];
+  function defaults() {
+    const t = tuned(famOf()).params;
+    state.r = t.r; state.k = t.k; state.below = t.below;
   }
-  function familyPolicies(f) { return pool().filter(function (p) { return fam(p) === f; }); }
   function current() {
-    return familyPolicies(state.family).filter(function (p) {
-      if (state.family === "rl") return p.seed === state.seed;
-      var q = p.params;
-      return (q.r === undefined || q.r === state.r) && (q.k === undefined || q.k === state.k) &&
-             (q.below === undefined || q.below === state.below);
+    return byFam(famOf()).filter(p => {
+      const q = p.params;
+      return (q.r === undefined || q.r === state.r) && (q.k === undefined || q.k === state.k) && (q.below === undefined || q.below === state.below);
     })[0];
   }
-  function setDefaults() {
-    var ps = familyPolicies(state.family);
-    var t = ps.filter(function (p) { return p.tuned; })[0] || ps[0];
-    if (state.family === "rl") { state.seed = -1; return; }
-    state.r = t.params.r; state.k = t.params.k; state.below = t.params.below;
-  }
-  function fill(id, values, cur, fmt, tunedValue) {
-    var s = document.getElementById(id);
-    s.innerHTML = "";
-    values.forEach(function (v) {
-      var o = document.createElement("option");
-      o.value = v; o.textContent = fmt(v) + (v === tunedValue ? " (تنظیم‌شده)" : "");
-      if (v === cur) o.selected = true;
-      s.appendChild(o);
-    });
-    document.getElementById("w-" + id.slice(2)).style.display = values.length ? "" : "none";
-  }
-  function controls() {
-    var ps = familyPolicies(state.family);
-    var t = ps.filter(function (p) { return p.tuned; })[0] || {};
-    var tp = t.params || {};
-    var isRL = state.family === "rl";
-    fill("c-r", isRL ? [] : uniq(ps.map(function (p) { return p.params.r; })), state.r, pct, tp.r);
-    fill("c-k", isRL ? [] : uniq(ps.map(function (p) { return p.params.k; })), state.k, function (v) { return nf(v, 0) + " منطقه"; }, tp.k);
-    fill("c-below", isRL ? [] : uniq(ps.map(function (p) { return p.params.below; })), state.below,
-         function (v) { return nf(v, 1) + " انحراف معیار"; }, tp.below);
-    fill("c-seed", isRL ? uniq(ps.map(function (p) { return p.seed; })) : [], state.seed, seedName, undefined);
-  }
-  function select(p) {
-    state.family = fam(p);
-    if (state.family === "rl") state.seed = p.seed;
-    else { state.r = p.params.r; state.k = p.params.k; state.below = p.params.below; }
-    document.getElementById("c-family").value = state.family;
-    controls(); render();
+  function selectPolicy(p) {
+    const f = fam(p);
+    for (const k in FAM) if (FAM[k] === f) { const s = k.split("|"); state.where = s[0]; state.when = s[1]; }
+    state.r = p.params.r; state.k = p.params.k; state.below = p.params.below;
+    render();
   }
 
-  // ------------------------------------------------------------------ policy views
-  function tiles(p) {
-    var used = p.budget_day.reduce(function (a, b) { return a + b; }, 0);
-    var mon = D.months[state.transfer.slice(5)], byKho = 0;
-    p.budget_day.forEach(function (b, i) { if (mon[i] <= 3) byKho += b; });
-    var time = p.hours_m, exp = p.exposure_pct;
-    var items = [
-      ["کاهش CO₂", nf(p.co2_kt, 0), "هزار تن در سال"],
-      ["زمان سفر", nf(Math.abs(time), 1), "میلیون نفر-ساعت " + (time <= 0 ? "صرفه‌جویی" : "افزایش")],
-      ["مواجهه جمعیت با کانون‌ها", nf(Math.abs(exp), 1) + "٪", exp <= 0 ? "کاهش (میانگین روزانه)" : "افزایش (میانگین روزانه)"],
-      ["بازده شبیه‌ساز", nf(p.ret, 1), "بدترین ۱۰٪ اپیزودها: " + nf(p.cvar, 1)],
-      ["بودجه مصرف‌شده", nf(used, 1), "از " + nf(D.budget_days, 0) + " روز؛ تا پایان خرداد " + nf(byKho, 1)]];
-    document.getElementById("tiles").innerHTML = items.map(function (t) {
-      return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="u">' + t[2] + "</div></div>";
-    }).join("");
-  }
-
-  var mapGeom = null;
-  function drawMap(p) {
-    var g = D.districts, cv = document.getElementById("map");
-    var width = cv.parentNode.clientWidth - 28, cell = Math.max(4, Math.floor(width / g.W));
+  // ------------------------------------------------------------------ map drawing (shared by hero and main map)
+  function drawDistricts(cv, values, opt) {
+    const g = D.districts, cell = Math.max(4, Math.floor(cv.parentNode.clientWidth / g.W));
     cv.width = g.W * cell; cv.height = g.H * cell;
-    var ctx = cv.getContext("2d"), vmax = D.rmax;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    var sx = {}, sy = {}, n = {};
-    for (var i = 0; i < g.H; i++) for (var j = 0; j < g.W; j++) {
-      var o = g.owner[i * g.W + j];
+    const ctx = cv.getContext("2d"), sx = {}, sy = {}, n = {};
+    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
+      const o = g.owner[i * g.W + j];
       if (o < 0) continue;
-      var v = p.district[o];
-      ctx.fillStyle = v > 0.001 ? ramp(SEQ, 0.12 + 0.88 * v / vmax) : SEQ[0];
+      ctx.fillStyle = opt.fill(values[o]);
       ctx.fillRect(j * cell, i * cell, cell, cell);
       sx[o] = (sx[o] || 0) + j; sy[o] = (sy[o] || 0) + i; n[o] = (n[o] || 0) + 1;
     }
-    ctx.strokeStyle = "#7d7c77"; ctx.lineWidth = 1; ctx.beginPath();
-    for (i = 0; i < g.H; i++) for (j = 0; j < g.W; j++) {
-      o = g.owner[i * g.W + j];
-      var right = j + 1 < g.W ? g.owner[i * g.W + j + 1] : -1, down = i + 1 < g.H ? g.owner[(i + 1) * g.W + j] : -1;
-      if (o !== right && (o >= 0 || right >= 0)) { ctx.moveTo((j + 1) * cell + 0.5, i * cell); ctx.lineTo((j + 1) * cell + 0.5, (i + 1) * cell); }
-      if (o !== down && (o >= 0 || down >= 0)) { ctx.moveTo(j * cell, (i + 1) * cell + 0.5); ctx.lineTo((j + 1) * cell, (i + 1) * cell + 0.5); }
+    ctx.strokeStyle = opt.line; ctx.lineWidth = Math.max(1, cell / 6); ctx.beginPath();
+    for (let i = 0; i < g.H; i++) for (let j = 0; j < g.W; j++) {
+      const o = g.owner[i * g.W + j];
+      const right = j + 1 < g.W ? g.owner[i * g.W + j + 1] : -1, down = i + 1 < g.H ? g.owner[(i + 1) * g.W + j] : -1;
+      if (o !== right && (o >= 0 || right >= 0)) { ctx.moveTo((j + 1) * cell, i * cell); ctx.lineTo((j + 1) * cell, (i + 1) * cell); }
+      if (o !== down && (o >= 0 || down >= 0)) { ctx.moveTo(j * cell, (i + 1) * cell); ctx.lineTo((j + 1) * cell, (i + 1) * cell); }
     }
     ctx.stroke();
-    ctx.font = Math.max(9, cell * 1.3) + "px Tahoma"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    for (o in n) {
-      var val = p.district[o];
-      ctx.fillStyle = val / vmax > 0.45 ? "#ffffff" : "#3d3c39";
-      ctx.fillText(nf(+o + 1, 0), (sx[o] / n[o] + 0.5) * cell, (sy[o] / n[o] + 0.5) * cell);
+    ctx.font = "700 " + Math.max(11, cell * 1.4) + "px Vazirmatn, Tahoma"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const o in n) {
+      ctx.fillStyle = opt.text(values[o]);
+      ctx.fillText(nf(+o + 1), (sx[o] / n[o] + 0.5) * cell, (sy[o] / n[o] + 0.5) * cell);
     }
-    mapGeom = { cell: cell, p: p };
-    document.getElementById("ramp").style.background = "linear-gradient(to left, " + SEQ.join(",") + ")";
-    document.getElementById("ramp-max").textContent = pct(vmax);
+    return cell;
   }
-  document.getElementById("map").addEventListener("mousemove", function (e) {
+
+  // ------------------------------------------------------------------ hero
+  function hero() {
+    const ds = districts(BEST), avg = BEST.district[ds[0] - 1];
+    document.getElementById("rec").textContent = "فقط در منطقه‌های " + list(ds) + " ورود خودروی شخصی را به‌طور میانگین " +
+      pct(Math.round(avg * 20) / 20) + " کم کنید.";
+    const figs = [
+      [Math.round(BEST.co2_kt / 10) * 10, 0, "", "هزار تن CO₂ کمتر در سال؛ حدود ۵٪ انتشار حمل‌ونقل جاده‌ای"],
+      [Math.abs(BEST.hours_m), 0, "", "میلیون ساعت صرفه‌جویی در زمان سفر مردم در سال"],
+      [Math.round(Math.abs(BEST.exposure_pct) * 10) / 10, 1, "٪", "تنفس کمتر هوای آلوده، میانگین روزانه"]];
+    document.getElementById("figs").innerHTML = figs.map(f => '<div><b data-to="' + f[0] + '" data-d="' + f[1] + '" data-s="' + f[2] + '">' +
+      nf(f[0], f[1]) + f[2] + "</b><span>" + f[3] + "</span></div>").join("");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("#figs b").forEach(el => {
+      const to = +el.dataset.to, d = +el.dataset.d, sfx = el.dataset.s, t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1300), e = 1 - (1 - k) ** 3; el.textContent = nf(to * e, d) + sfx; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  document.getElementById("rec-go").addEventListener("click", () => {
+    selectPolicy(BEST);
+    document.getElementById("b-title").scrollIntoView();
+  });
+
+  // ------------------------------------------------------------------ builder
+  function seg(id, items, cur, onPick, star, disabled) {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+    items.forEach(([v, text]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      if (v === star) { const s = document.createElement("span"); s.className = "star"; s.textContent = "★"; b.appendChild(s); }
+      b.className = v === cur ? "on" : "";
+      b.setAttribute("aria-pressed", String(v === cur));
+      if (disabled && disabled(v)) b.disabled = true;
+      b.addEventListener("click", () => onPick(v));
+      el.appendChild(b);
+    });
+  }
+  function builder() {
+    const f = famOf(), t = tuned(f).params, ps = byFam(f);
+    seg("q-where", WHERE, state.where, v => {
+      state.where = v;
+      if (!FAM[v + "|" + state.when]) state.when = v === "traffic" ? "smart" : "daily";
+      defaults(); render();
+    }, "traffic");
+    seg("q-when", WHEN, state.when, v => { state.when = v; defaults(); render(); },
+        state.where === "traffic" ? "smart" : null, v => !FAM[state.where + "|" + v]);
+    document.getElementById("h-when").textContent = state.when === "smart"
+      ? "برنامه هوشمند با پیش‌بینی باد و دمای روز و فصل، شدت محدودیت هر روز را خودش کم یا زیاد می‌کند؛ محدودیت فردا را می‌شود عصر امروز اعلام کرد."
+      : state.where === "traffic" ? "برای مناطق پرترافیک گزینه «هوشمند» هم هست." : "زمان‌بندی‌های خط‌چین برای این مکان آزموده نشده‌اند.";
+    const rs = uniq(ps.map(p => p.params.r)), ks = uniq(ps.map(p => p.params.k)), bs = uniq(ps.map(p => p.params.below));
+    document.getElementById("row-r").hidden = !rs.length;
+    document.getElementById("row-k").hidden = !ks.length;
+    document.getElementById("row-below").hidden = !bs.length;
+    seg("q-r", rs.map(v => [v, pct(v)]), state.r, v => { state.r = v; render(); }, t.r);
+    seg("q-k", ks.map(v => [v, nf(v) + " منطقه"]), state.k, v => { state.k = v; render(); }, t.k);
+    seg("q-below", bs.map(v => [v, BELOW[String(v)] || nf(v, 1)]), state.below, v => { state.below = v; render(); }, t.below);
+  }
+  function sentence(p) {
+    const f = fam(p), q = p.params, ds = districts(p);
+    const where = ds.length === 22 ? "در همه ۲۲ منطقه" : "در منطقه‌های " + list(ds);
+    if (f === "rl") return "ورود خودروی شخصی " + where + " محدود می‌شود؛ شدت آن هر روز فرق می‌کند: روزهای پاک کمتر، روزهای آلوده بیشتر.";
+    const how = "ورود " + pct(q.r) + " خودروهای شخصی " + where + " ممنوع می‌شود";
+    if (f === "winter") return how + "، فقط از آبان تا بهمن.";
+    if (f === "calm") return how + "، فقط در روزهایی که باد ضعیف است (" + BELOW[String(q.below)] + ").";
+    return how + "، هر روز تا وقتی سقف سالانه پر نشده است.";
+  }
+
+  // ------------------------------------------------------------------ effects
+  function effects(p) {
+    const same = p === BEST;
+    const t = [
+      ["کربن", nf(p.co2_kt), "good", "هزار تن CO₂ کمتر در سال", p.co2_kt, BEST.co2_kt, v => nf(v)],
+      ["زمان سفر", nf(Math.abs(p.hours_m), 1), p.hours_m <= 0 ? "good" : "bad",
+        "میلیون ساعت در سال " + (p.hours_m <= 0 ? "صرفه‌جویی در وقت مردم" : "وقت بیشتر مردم در ترافیک"), -p.hours_m, -BEST.hours_m,
+        v => nf(Math.abs(v), 1) + (v >= 0 ? " کمتر" : " بیشتر")],
+      ["سلامت", pct(Math.abs(p.exposure_pct) / 100), p.exposure_pct <= 0 ? "good" : "bad",
+        p.exposure_pct <= 0 ? "تنفس کمتر هوای آلوده (میانگین روزانه)" : "تنفس بیشتر هوای آلوده", -p.exposure_pct, -BEST.exposure_pct,
+        v => pct(Math.abs(v) / 100)]];
+    document.getElementById("effects").innerHTML = t.map(([k, v, cls, u, a, b, fmt]) => {
+      const m = Math.max(Math.abs(a), Math.abs(b), 1e-9);
+      const bars = same ? '<div class="cmp">همان سناریوی پیشنهادی است.</div>'
+        : '<div class="cmp"><div><em>سناریوی شما</em><i style="width:' + Math.max(0, 50 * a / m) + '%"></i>' + fmt(a) +
+          '</div><div><em>پیشنهاد</em><i class="ref" style="width:' + Math.max(0, 50 * b / m) + '%"></i>' + fmt(b) + "</div></div>";
+      return '<div class="eff"><div class="k">' + k + '</div><div class="v ' + cls + '">' + v + '</div><div class="u">' + u + "</div>" + bars + "</div>";
+    }).join("");
+  }
+
+  // ------------------------------------------------------------------ main map
+  let mapGeom = null;
+  function drawMap(p) {
+    const cv = document.getElementById("map"), vmax = D.rmax, a = rgb(css("--m0")), b = rgb(css("--m1"));
+    const ink = css("--mtext");
+    const cell = drawDistricts(cv, p.district, {
+      fill: v => v > 0.0005 ? mix(a, b, 0.25 + 0.75 * v / vmax) : mix(a, a, 0),
+      line: css("--mline"),
+      text: v => v / vmax > 0.4 ? css("--bg") : ink });
+    mapGeom = { cell, p };
+    document.getElementById("ramp").style.background = "linear-gradient(to left, " + mix(a, a, 0) + ", " + mix(a, b, 1) + ")";
+    document.getElementById("ramp-max").textContent = pct(vmax) + " خودروی کمتر (میانگین سال)";
+    const ds = districts(p);
+    document.getElementById("m-map").textContent = !ds.length ? "هیچ منطقه‌ای محدود نمی‌شود."
+      : ds.length === 22 ? "یعنی: محدودیت در همه ۲۲ منطقه یکسان است؛ به‌طور میانگین سال " + pct(p.district[ds[0] - 1]) + " خودروی شخصی کمتر وارد هر منطقه می‌شود."
+      : "یعنی: محدودیت فقط در منطقه‌های " + list(ds) + " است و بقیه شهر آزاد است. به‌طور میانگین سال " + pct(p.district[ds[0] - 1]) +
+        " خودروی شخصی کمتر وارد این منطقه‌ها می‌شود.";
+  }
+  const mapEl = document.getElementById("map");
+  mapEl.addEventListener("mousemove", function (e) {
     if (!mapGeom) return;
-    var r = this.getBoundingClientRect(), g = D.districts;
-    var j = Math.floor((e.clientX - r.left) * (this.width / r.width) / mapGeom.cell);
-    var i = Math.floor((e.clientY - r.top) * (this.height / r.height) / mapGeom.cell);
-    var o = (i >= 0 && j >= 0 && i < g.H && j < g.W) ? g.owner[i * g.W + j] : -1;
+    const r = this.getBoundingClientRect(), g = D.districts;
+    const j = Math.floor((e.clientX - r.left) * (this.width / r.width) / mapGeom.cell), i = Math.floor((e.clientY - r.top) * (this.height / r.height) / mapGeom.cell);
+    const o = (i >= 0 && j >= 0 && i < g.H && j < g.W) ? g.owner[i * g.W + j] : -1;
     if (o < 0) return hideTip();
-    showTip(e, "منطقه " + nf(o + 1, 0) + " — میانگین محدودیت: " + pct(mapGeom.p.district[o]));
+    const v = mapGeom.p.district[o];
+    showTip(e, "منطقه " + nf(o + 1) + " — " + (v > 0.0005 ? pct(v) + " خودروی کمتر (میانگین سال)" : "بدون محدودیت"));
   });
-  document.getElementById("map").addEventListener("mouseleave", hideTip);
+  mapEl.addEventListener("mouseleave", hideTip);
 
-  var budgetGeom = null;
-  function drawBudget(p) {
-    var test = state.transfer.slice(5), sev = D.severity[test], mon = D.months[test], T = sev.length;
-    var L = 34, R = 552, W = R - L;
-    function x(i) { return L + W * i / (T - 1); }
-    // severity strip
-    var s = document.getElementById("sev"); s.innerHTML = "";
-    var smax = Math.max.apply(null, sev), y0 = 60, yh = 52;
-    function ys(v) { return y0 - yh * v / smax; }
-    var path = "M" + x(0) + "," + ys(1);
-    sev.forEach(function (v, i) { path += "L" + x(i) + "," + ys(Math.max(v, 1)); });
-    path += "L" + x(T - 1) + "," + ys(1) + "Z";
-    svgEl("path", { d: path, fill: "#e34948", "fill-opacity": 0.3 }, s);
-    svgEl("polyline", { points: sev.map(function (v, i) { return x(i) + "," + ys(v); }).join(" "), fill: "none", stroke: "#52514e", "stroke-width": 0.8 }, s);
-    svgEl("line", { x1: L, x2: R, y1: ys(1), y2: ys(1), stroke: "#8a8984", "stroke-width": 0.8 }, s);
-    var t = svgEl("text", { x: L - 4, y: ys(1) + 4, "text-anchor": "end", "font-size": 10, fill: "#52514e" }, s); t.textContent = nf(1, 0);
-    // cumulative budget
-    var b = document.getElementById("budget"); b.innerHTML = "";
-    var top = 8, bot = 170, H = bot - top, ymax = D.budget_days;
-    function yb(v) { return bot - H * v / ymax; }
-    [0, 10, 20, 30].forEach(function (v) {
-      svgEl("line", { x1: L, x2: R, y1: yb(v), y2: yb(v), stroke: "#ebeae5" }, b);
-      var tt = svgEl("text", { x: L - 6, y: yb(v) + 4, "text-anchor": "end", "font-size": 10, fill: "#52514e" }, b); tt.textContent = nf(v, 0);
+  // ------------------------------------------------------------------ months
+  function months(p) {
+    const d = daily(p), rows = [];
+    for (let m = 1; m <= 12; m++) {
+      let risky = 0, n = 0, sum = 0, acted = 0;
+      mon.forEach((mm, i) => { if (mm !== m) return; n++; sum += d[i]; if (sev[i] > 1) risky++; if (d[i] > 0.001) acted++; });
+      rows.push({ m, risky, avg: sum / n, acted });
+    }
+    const rmax = Math.max(...rows.map(r => r.risky), 1);
+    let h = '<div class="mrow h"><span>ماه</span><span><span class="sw" style="background:var(--smog)"></span>روزهای آلوده</span>' +
+            '<span><span class="sw" style="background:var(--bar)"></span>محدودیت، میانگین ماه</span></div>';
+    rows.forEach(r => {
+      h += '<div class="mrow"><span>' + MONTHS[r.m - 1] + '</span><span class="b"><i style="background:var(--smog);width:' +
+        (62 * r.risky / rmax) + '%"></i>' + nf(r.risky) + ' روز</span><span class="b"><i style="background:var(--bar);width:' +
+        (62 * Math.min(r.avg, 0.3) / 0.3) + '%"></i>' + (r.avg > 0.0005 ? pct(Math.round(r.avg * 1000) / 1000) : "—") + "</span></div>";
     });
-    for (var m = 1; m <= 12; m++) {
-      var i0 = mon.indexOf(m);
-      svgEl("line", { x1: x(i0), x2: x(i0), y1: bot, y2: bot + 4, stroke: "#8a8984" }, b);
-      var mt = svgEl("text", { x: x(i0) + W / 24, y: bot + 16, "text-anchor": "middle", "font-size": 9.5, fill: "#52514e" }, b);
-      mt.textContent = MONTHS[m - 1];
+    document.getElementById("months").innerHTML = h;
+    const nRisky = sev.filter(v => v > 1).length;
+    const actedRisky = sev.filter((v, i) => v > 1 && d[i] > 0.001).length;
+    const top = rows.slice().sort((a, b) => b.avg - a.avg)[0];
+    const topRisk = rows.slice().sort((a, b) => b.risky - a.risky)[0];
+    let s;
+    if (!d.some(v => v > 0.001)) s = "هیچ روزی محدودیت ندارد.";
+    else {
+      s = "یعنی: سال ۱۴۰۳ " + nf(nRisky) + " روز آلوده داشت که بیشترشان در " + MONTHS[topRisk.m - 1] + " بود. این سناریو در " +
+        nf(actedRisky) + " روز از آن‌ها محدودیت دارد و بیشترین محدودیتش در " + MONTHS[top.m - 1] + " است.";
+      const empty = rows.filter(r => r.acted === 0 && r.risky > 0).map(r => MONTHS[r.m - 1]);
+      if (empty.length) s += " در " + empty.join("، ") + " با وجود روزهای آلوده محدودیتی نیست، چون سقف سالانه پر شده یا سناریو آن ماه‌ها را شامل نمی‌شود.";
     }
-    svgEl("line", { x1: L, x2: R, y1: bot, y2: bot, stroke: "#8a8984" }, b);
-    var ref = pool().filter(function (q) { return q.family === "hotkm" && q.tuned; })[0];
-    function cum(q) { var c = 0; return q.budget_day.map(function (v) { c += v; return c; }); }
-    if (ref && ref !== p) {
-      svgEl("polyline", { points: cum(ref).map(function (v, i) { return x(i) + "," + yb(v); }).join(" "), fill: "none",
-        stroke: "#8a8984", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, b);
-      // legend in the empty upper-left corner (both lines end near the top right)
-      svgEl("line", { x1: L + 8, x2: L + 30, y1: top + 10, y2: top + 10, stroke: "#8a8984", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, b);
-      var rl = svgEl("text", { x: L + 36, y: top + 14, "text-anchor": "start", "font-size": 10, fill: "#8a8984" }, b);
-      rl.textContent = "مرجع: مناطق پرترافیک (تنظیم‌شده؛ قاعده پایه عامل)";
-    }
-    var c = cum(p);
-    svgEl("polyline", { points: c.map(function (v, i) { return x(i) + "," + yb(v); }).join(" "), fill: "none", stroke: "#2a78d6", "stroke-width": 2 }, b);
-    var cross = svgEl("line", { x1: 0, x2: 0, y1: top, y2: bot, stroke: "#52514e", "stroke-width": 0.8, visibility: "hidden" }, b);
-    budgetGeom = { L: L, W: W, T: T, c: c, sev: sev, mon: mon, cross: cross };
+    document.getElementById("m-months").textContent = s;
   }
-  function budgetHover(e) {
-    if (!budgetGeom) return;
-    var svg = document.getElementById("budget"), r = svg.getBoundingClientRect(), G = budgetGeom;
-    var vx = (e.clientX - r.left) * 560 / r.width, i = Math.round((vx - G.L) / G.W * (G.T - 1));
-    if (i < 0 || i >= G.T) { G.cross.setAttribute("visibility", "hidden"); return hideTip(); }
-    var px = G.L + G.W * i / (G.T - 1);
-    G.cross.setAttribute("x1", px); G.cross.setAttribute("x2", px); G.cross.setAttribute("visibility", "visible");
-    var day = i - G.mon.indexOf(G.mon[i]) + 1;
-    showTip(e, nf(day, 0) + " " + MONTHS[G.mon[i] - 1] + " — بودجه مصرف‌شده: " + nf(G.c[i], 1) + " روز · شدت آلودگی: " + nf(G.sev[i], 2));
-  }
-  ["budget", "sev"].forEach(function (id) {
-    var el = document.getElementById(id);
-    el.addEventListener("mousemove", budgetHover);
-    el.addEventListener("mouseleave", function () { if (budgetGeom) budgetGeom.cross.setAttribute("visibility", "hidden"); hideTip(); });
-  });
 
+  // ------------------------------------------------------------------ comparison
   function table(p) {
-    var rows = pool().filter(function (q) { return q.tuned && q.family !== "none"; }).sort(function (a, b) { return b.ret - a.ret; });
-    if (rows.indexOf(p) < 0 && p.family !== "none") rows.push(p);
-    var cmax = Math.max.apply(null, rows.map(function (q) { return q.co2_kt; }));
-    var h = '<thead><tr><th>سیاست</th><th class="num">بازده</th><th class="num">بدترین ۱۰٪</th><th>کاهش CO₂ (هزار تن)</th>' +
-            '<th class="num">زمان سفر (میلیون نفر-ساعت)</th><th class="num">مواجهه</th></tr></thead><tbody>';
-    rows.forEach(function (q, i) {
-      h += '<tr data-i="' + D.policies.indexOf(q) + '"' + (q === p ? ' class="sel"' : "") + "><td>" + label(q) +
-        (q.tuned ? "" : " <span style='color:#8a8984'>(انتخاب شما)</span>") + '</td><td class="num">' + nf(q.ret, 1) +
-        '</td><td class="num">' + nf(q.cvar, 1) + '</td><td><span class="bar' + (q === p ? "" : " alt") + '" style="width:' +
-        Math.round(110 * q.co2_kt / cmax) + 'px"></span> ' + nf(q.co2_kt, 0) + '</td><td class="num">' +
-        (q.hours_m <= 0 ? "−" : "+") + nf(Math.abs(q.hours_m), 1) + '</td><td class="num">' + (q.exposure_pct <= 0 ? "−" : "+") +
-        nf(Math.abs(q.exposure_pct), 1) + "٪</td></tr>";
+    const rows = ["rl", "hotkm", "hotspot", "uniform", "winter", "calm"].map(tuned);
+    if (rows.indexOf(p) < 0 && p !== NONE) rows.push(p);
+    rows.sort((a, b) => b.co2_kt - a.co2_kt);
+    const cmax = Math.max(...rows.map(q => q.co2_kt));
+    let h = "<thead><tr><th>سناریو</th><th>کربن (هزار تن کمتر)</th><th>زمان سفر (میلیون ساعت)</th><th>تنفس هوای آلوده</th></tr></thead><tbody>";
+    rows.forEach(q => {
+      const tag = q === BEST ? '<span class="tag">★ پیشنهاد</span>' : !q.tuned ? '<span class="tag">سناریوی شما</span>' : "";
+      const params = fam(q) === "rl" ? "" : " · " + pct(q.params.r) + (q.params.k ? "، " + nf(q.params.k) + " منطقه" : "");
+      h += '<tr tabindex="0" data-i="' + D.policies.indexOf(q) + '"' + (q === p ? ' class="sel"' : "") + "><td>" + NAME[fam(q)] + params + tag +
+        '</td><td><span class="bar" style="width:' + Math.round(100 * q.co2_kt / cmax) + 'px"></span>' + nf(q.co2_kt) +
+        "</td><td" + (q.hours_m > 0 ? ' class="worse"' : "") + ">" + (q.hours_m <= 0 ? nf(-q.hours_m, 1) + " صرفه‌جویی" : nf(q.hours_m, 1) + " بیشتر") +
+        "</td><td" + (q.exposure_pct > 0 ? ' class="worse"' : "") + ">" + pct(Math.abs(q.exposure_pct) / 100) + (q.exposure_pct <= 0 ? " کمتر" : " بیشتر") + "</td></tr>";
     });
-    var t = document.getElementById("cmp");
+    const t = document.getElementById("cmp");
     t.innerHTML = h + "</tbody>";
-    Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) {
-      tr.addEventListener("click", function () { select(D.policies[+tr.getAttribute("data-i")]); });
+    t.querySelectorAll("tbody tr").forEach(tr => {
+      const go = () => { selectPolicy(D.policies[+tr.getAttribute("data-i")]); document.getElementById("b-title").scrollIntoView(); };
+      tr.addEventListener("click", go);
+      tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
   }
 
+  // ------------------------------------------------------------------ render
   function render() {
-    var p = current();
+    const p = current();
     if (!p) return;
-    document.getElementById("pdesc").textContent = describe(p);
-    tiles(p); drawMap(p); drawBudget(p); table(p);
+    builder();
+    document.getElementById("yours").textContent = "سناریوی شما: " + sentence(p);
+    effects(p); drawMap(p); months(p); table(p);
   }
-
-  // ------------------------------------------------------------------ hotspots 1404
-  function drawHot() {
-    var h = D.hotspots, vals = h.obs.filter(function (v) { return v !== null; }).map(Math.abs).sort(function (a, b) { return a - b; });
-    var lim = vals[Math.floor(0.98 * (vals.length - 1))];
-    function q90(a) { var s = a.filter(function (v) { return v !== null; }).sort(function (x, y) { return x - y; }); return s[Math.floor(0.9 * (s.length - 1))]; }
-    var to = q90(h.obs), tp = q90(h.pred), both = 0, nobs = 0;
-    ["h-obs", "h-pred", "h-agree"].forEach(function (id) {
-      var cv = document.getElementById(id), cell = Math.max(2, Math.floor((cv.parentNode.clientWidth - 28) / h.W));
-      cv.width = h.W * cell; cv.height = h.H * cell;
-      var ctx = cv.getContext("2d");
-      for (var k = 0; k < h.obs.length; k++) {
-        var o = h.obs[k], pr = h.pred[k];
-        if (o === null || pr === null) continue;
-        var col;
-        if (id === "h-obs") col = ramp(DIV, (o + lim) / (2 * lim));
-        else if (id === "h-pred") col = ramp(DIV, (pr + lim) / (2 * lim));
-        else {
-          var a = o >= to, b = pr >= tp;
-          col = a && b ? "#1baf7a" : a ? "#2a78d6" : b ? "#eb6834" : "#f0efec";
-          if (a) { nobs++; if (b) both++; }
-        }
-        ctx.fillStyle = col;
-        ctx.fillRect((k % h.W) * cell, Math.floor(k / h.W) * cell, cell, cell);
-      }
-      cv._cell = cell;
-      cv.onmousemove = function (e) {
-        var r = cv.getBoundingClientRect(), j = Math.floor((e.clientX - r.left) * (cv.width / r.width) / cell),
-            i = Math.floor((e.clientY - r.top) * (cv.height / r.height) / cell), k2 = i * h.W + j;
-        if (j < 0 || j >= h.W || i < 0 || h.obs[k2] === null || h.obs[k2] === undefined) return hideTip();
-        showTip(e, "مشاهده: " + nf(h.obs[k2], 2) + " · پیش‌بینی: " + nf(h.pred[k2], 2));
-      };
-      cv.onmouseleave = hideTip;
-    });
-    document.getElementById("ramp-div").style.background = "linear-gradient(to left, " + DIV.join(",") + ")";
-    document.getElementById("h-share").textContent = "مدل " + nf(100 * both / Math.max(nobs, 1), 0) +
-      "٪ سلول‌های کانونِ مشاهده‌شده را درست پیدا کرده است (" + nf(both, 0) + " از " + nf(nobs, 0) + " سلول یک‌کیلومتری).";
+  window.claude?.hot?.snapshot?.(() => state);
+  function start(saved) {
+    if (saved && saved.where && FAM[saved.where + "|" + saved.when]) Object.assign(state, saved);
+    else defaults();
+    hero();
+    render();
   }
-
-  // ------------------------------------------------------------------ inventory
-  function drawInv() {
-    var sectors = [["buildings", "ساختمان‌ها"], ["road", "حمل‌ونقل جاده‌ای"], ["industry", "صنعت"], ["power", "نیروگاه‌های داخل شهر"]];
-    var years = [["1402", "۱۴۰۲", "#2a78d6"], ["1403", "۱۴۰۳", "#eb6834"]];
-    var xmax = Math.max.apply(null, D.inventory.map(function (r) { return r.p95; }));
-    var h = "";
-    sectors.forEach(function (sec) {
-      h += '<div class="inv-row"><div>' + sec[1] + '</div><div class="inv-bars">';
-      years.forEach(function (yr) {
-        var d = D.inventory.filter(function (r) { return r.year === yr[0] && r.sector === sec[0]; })[0];
-        h += '<div><span class="b" style="background:' + yr[2] + ";width:" + (70 * d.mt / xmax) + '%"></span>' +
-             '<span><b style="color:var(--ink)">' + nf(d.mt, 1) + "</b> (" + nf(d.p05, 1) + " تا " + nf(d.p95, 1) + ") · " + yr[1] + "</span></div>";
-      });
-      h += "</div></div>";
-    });
-    document.getElementById("inv").innerHTML = h;
-  }
-
-  // ------------------------------------------------------------------ main finding (numbers from the data)
-  function finding() {
-    var parts = [], allSeeds = true;
-    [["1402-1403", "۱۴۰۲ ← ۱۴۰۳"], ["1403-1402", "۱۴۰۳ ← ۱۴۰۲"]].forEach(function (t) {
-      var ps = D.policies.filter(function (q) { return q.transfer === t[0]; });
-      var ref = ps.filter(function (q) { return q.name === D.base[t[0].slice(0, 4)]; })[0];
-      var rl = ps.filter(function (q) { return q.family === "rl"; });
-      var mean = rl.filter(function (q) { return q.seed === -1; })[0];
-      rl.forEach(function (q) { if (q.ret <= ref.ret) allSeeds = false; });
-      parts.push(nf(100 * (mean.ret / ref.ret - 1), 1) + "٪ (" + t[1] + ")");
-    });
-    document.getElementById("finding").textContent =
-      "با همان بودجه، محدودیت ملایم و پیوسته در مناطق پرترافیک ۲، ۳ و ۶ از همه سیاست‌های ایستای دیگر بهتر است و بیشترین کاهش CO₂ " +
-      "را می‌دهد. عامل یادگیری تقویتی از همین قاعده آغاز می‌کند و فقط شدت روزانه آن را تنظیم می‌کند: بودجه را از بهار و تابستان به " +
-      "روزهای آلوده‌تر پاییز و زمستان می‌برد و بازده‌اش " + parts.join(" و ") + " بیشتر است. کاهش CO₂ آن تقریباً همان است، " +
-      "ولی مواجهه جمعیت را در روزهای آلوده بیشتر کم می‌کند" + (allSeeds ? "؛ هر سه بذر آموزش همین برتری را نشان دادند." : ".") +
-      " این برتری کوچک است و بیشتر سلامت را بهتر می‌کند تا کربن را.";
-  }
-
-  // ------------------------------------------------------------------ wiring
-  var fsel = document.getElementById("c-family");
-  FAMILY.forEach(function (f) { var o = document.createElement("option"); o.value = f[0]; o.textContent = f[1]; fsel.appendChild(o); });
-  fsel.value = state.family;
-  fsel.addEventListener("change", function () { state.family = fsel.value; setDefaults(); controls(); render(); });
-  document.getElementById("c-transfer").addEventListener("change", function () { state.transfer = this.value; setDefaults(); controls(); render(); });
-  [["c-r", "r"], ["c-k", "k"], ["c-below", "below"], ["c-seed", "seed"]].forEach(function (c) {
-    document.getElementById(c[0]).addEventListener("change", function () { state[c[1]] = parseFloat(this.value); render(); });
-  });
-  var drawn = {};
-  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
-    b.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (x) { x.classList.toggle("on", x === b); });
-      ["policy", "hot", "inv", "about"].forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== b.getAttribute("data-tab"); });
-      var tab = b.getAttribute("data-tab");
-      if (tab === "hot" && !drawn.hot) { drawHot(); drawn.hot = 1; }
-      if (tab === "inv" && !drawn.inv) { drawInv(); drawn.inv = 1; }
-      if (tab === "policy") render();
-    });
-  });
-  window.addEventListener("resize", function () {
-    if (!document.getElementById("tab-policy").hidden) render();
-    if (!document.getElementById("tab-hot").hidden) drawHot();
-  });
-  document.getElementById("foot").textContent = "داده‌ها از اجراهای ثبت‌شده پایان‌نامه (python main.py dashboard)، تاریخ ساخت " +
-    new Date(D.generated).toLocaleDateString("fa-IR") + " · نسخه آزمایشی؛ برای استفاده عملیاتی، فرض‌ها را در زبانه آخر ببینید.";
-  finding();
-  setDefaults(); controls(); render();
-  var start = document.querySelector('#tabs button[data-tab="' + location.hash.slice(1) + '"]');
-  if (start) start.click();
-})();
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+  const redraw = () => { const p = current(); if (p) drawMap(p); };
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; redraw(); } });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  document.fonts?.ready.then(redraw);
+}
 </script>
 </body>
 </html>
