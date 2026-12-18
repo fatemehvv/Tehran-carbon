@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه بخش ۳-۴-۱۴: شبیه‌ساز سیاست (پرسش سوم)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1d2433; --ink2:#4a5568; --line:#dfe3ea;
+    --main:#1f5f8b; --main-soft:#e6f0f7; --accent:#c2410c; --accent-soft:#fdf0e8;
+    --ok:#2f7d4f; --ok-soft:#e8f4ec; --no:#9b2c2c; --no-soft:#fbeaea; --gold:#a16207; --gold-soft:#fdf6e3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
+       font-size:16.5px;line-height:1.95}
+  .wrap{display:grid;grid-template-columns:270px 1fr;gap:28px;max-width:1260px;margin:0 auto;padding:24px}
+  nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);
+      border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.8}
+  nav b{display:block;color:var(--main);margin-bottom:6px}
+  nav a{display:block;color:var(--ink2);text-decoration:none;padding:2px 6px;border-radius:6px}
+  nav a:hover{background:var(--main-soft);color:var(--main)}
+  nav .sub{padding-right:16px;font-size:13px}
+  main{min-width:0}
+  header.hero{background:linear-gradient(135deg,#1f5f8b,#173f5c);color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:22px}
+  header.hero h1{margin:0 0 6px;font-size:26px;font-weight:800}
+  header.hero p{margin:4px 0;opacity:.93}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:22px}
+  h2{margin:0 0 12px;font-size:22px;color:var(--main);font-weight:800;border-bottom:2px solid var(--main-soft);padding-bottom:6px}
+  h3{font-size:18px;margin:22px 0 8px;color:#173f5c}
+  h4{font-size:16px;margin:16px 0 6px}
+  p{margin:8px 0}
+  .quote{background:#f3f5f9;border-right:4px solid var(--main);padding:12px 16px;border-radius:8px;margin:10px 0;color:#26303f}
+  .quote .lbl{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px;font-weight:600}
+  .gold{background:var(--gold-soft);border:1px solid #f0dca8;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .gold::before{content:"⭐ نکته طلایی";display:block;font-weight:800;color:var(--gold);margin-bottom:4px}
+  .warn{background:var(--no-soft);border:1px solid #f1c6c6;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .warn::before{content:"⚠️ صادقانه بگو";display:block;font-weight:800;color:var(--no);margin-bottom:4px}
+  .simple{background:var(--ok-soft);border:1px solid #c6e3d0;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .simple::before{content:"🙂 به زبان خیلی ساده";display:block;font-weight:800;color:var(--ok);margin-bottom:4px}
+  .code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;direction:rtl}
+  .code::before{content:"🔎 برای جستجو در کد";display:block;font-weight:700;color:#93c5fd;margin-bottom:4px}
+  .code code{background:#1e293b;color:#fde68a;padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:embed;font-family:Consolas,Menlo,monospace;font-size:13.5px}
+  code{direction:ltr;unicode-bidi:embed;font-family:Consolas,Menlo,monospace;font-size:14px;background:#eef1f6;padding:1px 5px;border-radius:4px}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:middle;text-align:right}
+  th{background:#d3e6ee;font-weight:700}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.ok{color:var(--ok);font-weight:700} td.no{color:var(--no);font-weight:700}
+  .en{direction:ltr;unicode-bidi:embed;color:#475569;font-family:"Segoe UI",Arial,sans-serif;font-size:14.5px}
+  details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fcfdff}
+  details summary{cursor:pointer;padding:10px 14px;font-weight:700;color:#173f5c;list-style:none}
+  details summary::before{content:"❓ ";}
+  details[open] summary{border-bottom:1px solid var(--line);background:var(--main-soft);border-radius:10px 10px 0 0}
+  details .ans{padding:10px 16px}
+  .pill{display:inline-block;background:var(--main-soft);color:var(--main);border-radius:999px;padding:0 10px;font-size:13.5px;font-weight:700;margin-left:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .num{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+  .num div{background:var(--main-soft);border-radius:10px;padding:10px 12px}
+  .num b{display:block;font-size:22px;color:var(--main)}
+  .num span{font-size:13.5px;color:var(--ink2)}
+  svg{max-width:100%;height:auto;display:block;margin:10px auto}
+  svg text{font-family:Vazirmatn,Tahoma,sans-serif}
+  .plan td:first-child{white-space:nowrap;font-weight:700;color:var(--main)}
+  .check{list-style:none;padding:0}
+  .check li::before{content:"☐ ";color:var(--main)}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}.grid2{grid-template-columns:1fr}}
+  @media print{nav{display:none}.wrap{display:block}section{break-inside:avoid}details{display:block}details .ans{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <b>فهرست</b>
+  <a href="#plan">۰. برنامه ۲ ساعته</a>
+  <a href="#big">۱. تصویر کلی در یک نگاه</a>
+  <a href="#rl">۲. پایه‌های یادگیری تقویتی</a>
+  <a href="#p1">۳. پاراگراف ۱: مقیاس و گام روزانه</a>
+  <a href="#p2">۴. پاراگراف ۲: کالیبراسیون</a>
+  <a href="#p3">۵. پاراگراف ۳: اهرم‌ها و بودجه</a>
+  <a href="#p4">۶. پاراگراف ۴: رفتار</a>
+  <a href="#t36">۷. جدول (۳-۶)</a>
+  <a href="#p5">۸. پاراگراف ۵: زمان سفر</a>
+  <a href="#p6">۹. پاراگراف ۶: مواجهه</a>
+  <a href="#p7">۱۰. پاراگراف ۷: پاداش و جدول (۳-۷)</a>
+  <a href="#res">۱۱. از شبیه‌ساز تا نتیجه</a>
+  <a href="#nums">۱۲. عددهایی که باید حفظ باشی</a>
+  <a href="#gloss">۱۳. واژه‌نامه</a>
+  <a href="#code">۱۴. نام‌های کد برای جستجو</a>
+  <a href="#quiz">۱۵. خودآزمایی</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>بخش ۳-۴-۱۴، شبیه‌ساز سیاست (پرسش سوم)</h1>
+  <p>راهنمای یک‌جای مطالعه برای جلسه دفاع: هر پاراگراف، معنای ساده، عددها، پرسش‌های احتمالی داوران و پاسخ آماده.</p>
+  <p>متن پاراگراف‌ها همان متن نهایی پایان‌نامه است، پس از اعمال درخواست‌های د۱۷۹ تا د۱۹۰ (۲۷ آذر ۱۴۰۵).</p>
+</header>
+
+<!-- ============================================================ 0 -->
+<section id="plan">
+<h2>۰. برنامه ۲ ساعته</h2>
+<p>به همین ترتیب بخوان. هر جا علامت ❓ دیدی، اول خودت جواب بده، بعد باز کن.</p>
+<table class="plan">
+<tr><th>زمان</th><th>چه بخوانی</th><th>هدف</th></tr>
+<tr><td>۰:۰۰ تا ۰:۱۵</td><td>بخش ۱ و ۲ (تصویر کلی و پایه‌های یادگیری تقویتی)</td><td>بتوانی حلقه یک روز شبیه‌ساز را بی‌نگاه روی کاغذ بکشی.</td></tr>
+<tr><td>۰:۱۵ تا ۰:۳۰</td><td>بخش ۳ و ۴ (گام روزانه، کالیبراسیون)</td><td>بدانی ۳۲۳ گرم از کجا آمد و چرا از یک خودرو بیشتر است.</td></tr>
+<tr><td>۰:۳۰ تا ۰:۵۰</td><td>بخش ۵ و ۶ (اهرم، بودجه، رفتار)</td><td>بدانی «یک روز بودجه» یعنی چه و قاعده پایه کی بودجه را تمام می‌کند.</td></tr>
+<tr><td>۰:۵۰ تا ۱:۰۵</td><td>بخش ۷ (جدول ۳-۶)</td><td>بدانی کدام سطرها در آزمایش اصلی کار می‌کنند و منبع هر عدد چیست.</td></tr>
+<tr><td>۱:۰۵ تا ۱:۲۰</td><td>بخش ۸ (زمان سفر)</td><td>بتوانی «ضریب ۲ سفر انجام‌نشده» و کشش تاخیر را توضیح بدهی.</td></tr>
+<tr><td>۱:۲۰ تا ۱:۳۵</td><td>بخش ۹ (مواجهه)</td><td>بدانی مدل پرسش دوم چطور وارد شبیه‌ساز شد و تقریب‌گر چه خطایی دارد.</td></tr>
+<tr><td>۱:۳۵ تا ۱:۵۰</td><td>بخش ۱۰ و ۱۱ (پاداش، نتیجه)</td><td>بتوانی بگویی برتری عامل دقیقا از کجا آمد.</td></tr>
+<tr><td>۱:۵۰ تا ۲:۰۰</td><td>بخش ۱۲ و ۱۵ (عددها و خودآزمایی)</td><td>عددهای طلایی را بلند بگویی و خودآزمایی را بی‌نگاه جواب بدهی.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ 1 -->
+<section id="big">
+<h2>۱. تصویر کلی در یک نگاه</h2>
+<div class="simple">شبیه‌ساز یک «تهران مجازی» با ۲۲ منطقه است. هر روز یک تصمیم گرفته می‌شود: ورود خودرو به کدام مناطق و چقدر محدود شود. شبیه‌ساز حساب می‌کند این تصمیم CO₂، زمان سفر مردم و مواجهه مردم با آلودگی را چطور تغییر می‌دهد، و یک نمره (پاداش) می‌دهد. یک سال کامل یک «دوره» است. سیاستی برنده است که جمع نمره‌های سال (بازده) بیشتری بگیرد.</div>
+
+<h3>حلقه یک روز در شبیه‌ساز</h3>
+<svg viewBox="0 0 870 760" role="img" aria-label="حلقه یک روز شبیه‌ساز">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
+  </defs>
+  <!-- 1 observe -->
+  <rect x="210" y="10" width="400" height="74" rx="12" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="410" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#173f5c">۱. صبح: عامل می‌بیند (۵۸ عدد)</text>
+  <text x="410" y="66" text-anchor="middle" font-size="13.5" fill="#334155">هوا و فصل، آلودگی پیش‌بینی‌شده مناطق، بودجه باقی‌مانده، پیامد دیروز</text>
+  <line x1="410" y1="84" x2="410" y2="110" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- 2 action -->
+  <rect x="210" y="112" width="400" height="74" rx="12" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="410" y="142" text-anchor="middle" font-size="17" font-weight="800" fill="#173f5c">۲. کنش: یک عدد c میان ‎-۱ و ‎+۱</text>
+  <text x="410" y="168" text-anchor="middle" font-size="13.5" fill="#334155">محدودیت مناطق ۲، ۳ و ۶ = ۲۰٪ × (۱ + ۰٫۵c)، یعنی ۱۰ تا ۳۰ درصد</text>
+  <line x1="410" y1="186" x2="410" y2="212" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- 3 budget -->
+  <rect x="210" y="214" width="400" height="66" rx="12" fill="#fdf6e3" stroke="#a16207"/>
+  <text x="410" y="242" text-anchor="middle" font-size="17" font-weight="800" fill="#7c4a03">۳. بودجه کم می‌شود</text>
+  <text x="410" y="266" text-anchor="middle" font-size="13.5" fill="#334155">مصرف امروز = میانگین r در ۲۲ منطقه ÷ ۰٫۳ (روز)؛ کل سال ۳۰ روز</text>
+  <line x1="410" y1="280" x2="410" y2="306" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- 4 trips -->
+  <rect x="210" y="308" width="400" height="56" rx="12" fill="#f3f5f9" stroke="#64748b"/>
+  <text x="410" y="342" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2433">۴. سفرهای خودرویی ورودی حذف‌شده</text>
+  <line x1="330" y1="364" x2="210" y2="400" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="490" y1="364" x2="610" y2="400" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="480" y="402" width="290" height="58" rx="10" fill="#e8f4ec" stroke="#2f7d4f"/>
+  <text x="625" y="427" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f5c39">سهم φ (حدود نیم): به حمل‌ونقل همگانی</text>
+  <text x="625" y="449" text-anchor="middle" font-size="13" fill="#334155">با سرعت درب‌به‌درب ۱۵ کیلومتر بر ساعت</text>
+  <rect x="50" y="402" width="290" height="58" rx="10" fill="#fbeaea" stroke="#9b2c2c"/>
+  <text x="195" y="427" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7f1d1d">سهم ۱ − φ: سفر انجام نمی‌شود</text>
+  <text x="195" y="449" text-anchor="middle" font-size="13" fill="#334155">CO₂ ندارد، ولی زمانش زیان است</text>
+  <line x1="410" y1="364" x2="410" y2="492" stroke="#4a5568" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <rect x="335" y="470" width="150" height="20" fill="#ffffff"/><text x="410" y="485" text-anchor="middle" font-size="12.5" fill="#4a5568">خودروهای باقی‌مانده: خیابان خلوت‌تر</text>
+  <!-- 5 outcomes -->
+  <rect x="20" y="494" width="240" height="80" rx="12" fill="#ffffff" stroke="#1f5f8b"/>
+  <text x="140" y="522" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173f5c">CO₂</text>
+  <text x="140" y="546" text-anchor="middle" font-size="13" fill="#334155">کیلومتر حذف‌شده × ۳۲۳ گرم</text>
+  <text x="140" y="565" text-anchor="middle" font-size="12.5" fill="#64748b">(پاراگراف ۲)</text>
+  <rect x="290" y="494" width="240" height="80" rx="12" fill="#ffffff" stroke="#1f5f8b"/>
+  <text x="410" y="522" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173f5c">زمان سفر (نفر–ساعت)</text>
+  <text x="410" y="546" text-anchor="middle" font-size="13" fill="#334155">کشش تاخیر η، ۱۵ کیلومتر بر ساعت، زیان</text>
+  <text x="410" y="565" text-anchor="middle" font-size="12.5" fill="#64748b">(پاراگراف ۵)</text>
+  <rect x="560" y="494" width="240" height="80" rx="12" fill="#ffffff" stroke="#1f5f8b"/>
+  <text x="680" y="522" text-anchor="middle" font-size="15.5" font-weight="800" fill="#173f5c">مواجهه جمعیت (PEX)</text>
+  <text x="680" y="546" text-anchor="middle" font-size="13" fill="#334155">مدل گراف پرسش دوم، با تقریب‌گر</text>
+  <text x="680" y="565" text-anchor="middle" font-size="12.5" fill="#64748b">(پاراگراف ۶)</text>
+  <line x1="140" y1="574" x2="330" y2="612" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="410" y1="574" x2="410" y2="610" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="680" y1="574" x2="490" y2="612" stroke="#4a5568" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- 6 reward -->
+  <rect x="170" y="614" width="480" height="74" rx="12" fill="#fdf0e8" stroke="#c2410c"/>
+  <text x="410" y="644" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">۵. پاداش روز</text>
+  <text x="410" y="670" text-anchor="middle" font-size="14.5" fill="#334155" direction="ltr">r = ΔC/R − λ·ΔT/T₀ − μ·ΔE/E − κ·s·ΔPEX/PEX₀</text>
+  <!-- loop back -->
+  <path d="M650,651 C850,651 850,47 612,47" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <text x="858" y="330" text-anchor="middle" font-size="13.5" fill="#1f5f8b" font-weight="700" transform="rotate(90 858 330)">فردا: همین حلقه، ۳۶۵ یا ۳۶۶ بار در سال</text>
+  <text x="410" y="725" text-anchor="middle" font-size="14.5" fill="#1d2433" font-weight="700">جمع پاداش‌های یک سال = بازده (Return). مقایسه سیاست‌ها با بازده است.</text>
+</svg>
+
+<h3>هفت پاراگراف، هفت جمله</h3>
+<table>
+<tr><th>#</th><th>پاراگراف</th><th>یک جمله</th></tr>
+<tr><td>۱</td><td>مقیاس و گام</td><td>۲۲ منطقه، هر سال یک دوره، هر روز یک گام؛ برای ۱۴۰۲ و ۱۴۰۳ جدا.</td></tr>
+<tr><td>۲</td><td>کالیبراسیون</td><td>ضریب ۳۲۳ و ۳۲۸ گرم بر کیلومتر طوری است که شبیه‌ساز همان CO₂ خودروی سیاهه را بدهد.</td></tr>
+<tr><td>۳</td><td>اهرم‌ها</td><td>محدودیت ورود r تا سقف ۳۰ درصد، با بودجه سالانه ۳۰ روز؛ اتوبوس فقط در نسخه ماهانه.</td></tr>
+<tr><td>۴</td><td>رفتار</td><td>نیمی از سفرهای حذف‌شده به حمل‌ونقل همگانی می‌روند، نیمی انجام نمی‌شوند؛ پارامترها در هر دوره تصادفی‌اند.</td></tr>
+<tr><td>۵</td><td>زمان سفر</td><td>خیابان خلوت‌تر یعنی تاخیر کمتر، ولی سفر منتقل‌شده کندتر است و سفر انجام‌نشده زیان است.</td></tr>
+<tr><td>۶</td><td>مواجهه</td><td>مدل گراف پرسش دوم الگوی NO₂ هر سناریو را می‌دهد؛ برای سرعت، تقریب‌گر خطی به کار رفت.</td></tr>
+<tr><td>۷</td><td>پاداش</td><td>چهار جزء نسبی؛ تنها مواجهه در شدت آلودگی روز ضرب می‌شود و راز برتری عامل همین است.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="rl">
+<h2>۲. پایه‌های یادگیری تقویتی (برای کسی که پیش‌زمینه ندارد)</h2>
+<div class="simple">یادگیری تقویتی یعنی یادگیری با آزمون و خطا. عامل کاری می‌کند، نمره می‌گیرد و کم‌کم یاد می‌گیرد چه کاری در چه حالی نمره بیشتری می‌آورد. مثل کسی که با تمرین زیاد یاد می‌گیرد کی ترمز بگیرد.</div>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th><th>در این پژوهش</th></tr>
+<tr><td>عامل</td><td class="en">Agent</td><td>یک شبکه عصبی کوچک (دو لایه ۶۴ نورونی، حدود ۸۰۰۰ وزن) که هر روز یک عدد c می‌دهد.</td></tr>
+<tr><td>محیط</td><td class="en">Environment</td><td>همین شبیه‌ساز ۲۲ منطقه‌ای.</td></tr>
+<tr><td>مشاهده</td><td class="en">Observation</td><td>۵۸ عددی که عامل هر صبح می‌بیند.</td></tr>
+<tr><td>کنش</td><td class="en">Action</td><td>عدد c میان ‎-۱ و ‎+۱. کنش، اهرم را تنظیم می‌کند.</td></tr>
+<tr><td>گام</td><td class="en">Step</td><td>یک روز.</td></tr>
+<tr><td>دوره</td><td class="en">Episode</td><td>یک سال کامل (۳۶۵ یا ۳۶۶ روز).</td></tr>
+<tr><td>پاداش</td><td class="en">Reward</td><td>نمره هر روز (رابطه ۳-۷).</td></tr>
+<tr><td>بازده</td><td class="en">Return</td><td>جمع پاداش‌های یک سال. ضریب تنزیل γ = ۱، یعنی روز آخر سال هم‌ارزش روز اول است.</td></tr>
+<tr><td>سیاست</td><td class="en">Policy</td><td>قاعده تصمیم. سیاست ایستا همیشه یک کار را می‌کند؛ عامل روزبه‌روز تصمیم می‌گیرد.</td></tr>
+<tr><td>یادگیری سیاست باقی‌مانده</td><td class="en">Residual policy learning</td><td>عامل از صفر شروع نمی‌کند: از بهترین قاعده ایستا شروع می‌کند و تنها آن را بالا و پایین می‌برد.</td></tr>
+<tr><td>بهینه‌سازی سیاست مجاور</td><td class="en">PPO</td><td>الگوریتم آموزش. حدود ۸۰۰ هزار گام، یعنی حدود ۲۲۰۰ سال شبیه‌سازی‌شده.</td></tr>
+<tr><td>بذر</td><td class="en">Random seed</td><td>سه عامل با سه بذر برای هر سال آموزش (۶ عامل در کل).</td></tr>
+<tr><td>اعداد تصادفی مشترک</td><td class="en">Common random numbers</td><td>دوره k برای همه سیاست‌ها رفتار و نویز یکسان دارد، پس مقایسه جفت‌شده و منصفانه است.</td></tr>
+</table>
+
+<h3>قاعده پایه و عامل</h3>
+<table>
+<tr><th>عدد عامل c</th><th>ضریب</th><th>محدودیت امروز در مناطق ۲، ۳ و ۶</th></tr>
+<tr><td>‎-۱</td><td>۰٫۵</td><td>۱۰٪</td></tr>
+<tr><td>۰</td><td>۱</td><td>۲۰٪ (همان قاعده پایه)</td></tr>
+<tr><td>‎+۱</td><td>۱٫۵</td><td>۳۰٪ (سقف)</td></tr>
+</table>
+<p>قاعده پایه بهترین سیاست ایستا روی دوره‌های تنظیم ۱۴۰۲ است: <b>محدودیت ۲۰ درصدی در مناطق ۲، ۳ و ۶</b>، سه منطقه‌ای که بیشترین کیلومتر سفر خودرویی ورودی را دارند. عامل منطقه‌ها را عوض نمی‌کند؛ تنها شدت را روزبه‌روز تغییر می‌دهد.</p>
+<details><summary>«این کار، یعنی عاملی که تنها قاعده را بالا و پایین می‌برد، در مقاله‌ها رایج است؟»</summary><div class="ans">
+«بله. سیلور و همکاران (۲۰۱۸) یادگیری سیاست باقی‌مانده را پیشنهاد کردند: عامل از کنترل‌گری خوب اما ناکامل آغاز می‌کند و تنها اصلاح آن را می‌آموزد. در حمل‌ونقل، شنگ و همکاران (۲۰۲۴) عامل کنترل مسیر خودروی خودران را بر یک مدل سنتی رانندگی بنا کردند. دلیل همه آن‌ها همان دلیل ماست: عامل از صفر نمی‌آموزد، با نمونه کمتر یاد می‌گیرد و از قاعده‌ای که خوب است بدتر شروع نمی‌کند.»
+<p class="en">Silver et al. 2018 «Residual policy learning»؛ Sheng et al. 2024, Communications in Transportation Research (منبع [۶۰] تازه)</p>
+</div></details>
+</section>
+
+<!-- ============================================================ p1 -->
+<section id="p1">
+<h2>۳. پاراگراف ۱: مقیاس و گام روزانه</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span>شبیه‌ساز در مقیاس ۲۲ منطقه شهرداری و برای ۱۴۰۲ و ۱۴۰۳ جداگانه ساخته شد. هر دوره یک سال و هر گام یک روز است، زیرا ابزارهای شهر روزانه به کار می‌روند و آلودگی تهران در روزهای آرام و سرد پاییز و زمستان اوج می‌گیرد. در این روزها جو پایدار است، باد کم است و وارونگی دما آلاینده‌ها را نزدیک زمین نگه می‌دارد.</div>
+<div class="simple">دو تهران مجازی ساختیم، یکی با هوا و ترافیک ۱۴۰۲ و یکی با ۱۴۰۳. در هر کدام، هر روز یک تصمیم گرفته می‌شود. چرا روزانه؟ چون آلودگی در چند روز آرام و سرد اوج می‌گیرد؛ تصمیمی که نتواند این روزها را از بقیه جدا کند، فرصت را از دست می‌دهد.</div>
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th></tr>
+<tr><td>انتقال زمانی</td><td class="en">Temporal transfer (cross-year validation)</td></tr>
+<tr><td>وارونگی دما</td><td class="en">Temperature inversion</td></tr>
+<tr><td>پایداری جو</td><td class="en">Atmospheric stability</td></tr>
+</table>
+<details><summary>«چرا منطقه و نه سلول یک‌کیلومتری؟»</summary><div class="ans">«چون تصمیم‌ها در عمل در سطح منطقه گرفته می‌شوند. ماتریس سفر و داده ترافیک هم در سطح ۲۲ منطقه است. مدل گراف در سطح سلول کار می‌کند و پاسخ آن به منطقه‌ها جمع زده می‌شود.»</div></details>
+<details><summary>«چرا روزانه و نه ساعتی؟»</summary><div class="ans">«ابزارهای واقعی شهر، طرح ترافیک و تعطیلی روزهای آلوده، روزانه تصمیم گرفته می‌شوند. NO₂ ماهواره‌ای هم روزی یک بار، حدود ساعت ۱۳:۳۰، اندازه‌گیری می‌شود؛ هدف ساعتی نداریم.»</div></details>
+<details><summary>«چرا دو سال جدا؟ راه دیگری برای آزمودن عامل نبود؟»</summary><div class="ans">
+«تا ببینیم سیاستی که روی یک سال یاد گرفته شده، روی سالی که ندیده هم کار می‌کند یا نه. راه‌های دیگر مشکل داشتند:
+<ol>
+<li><b>همان سال با دوره‌های تازه:</b> اجرا شد (۴٫۲ و ۳٫۹ درصد برتری) و در ۴-۲-۹ آمده است، ولی هوای آموزش و آزمون یکی است، پس خوش‌بینانه است.</li>
+<li><b>تقسیم یک سال به چند ماه:</b> بودجه سالانه است و فصل‌ها فرق دارند؛ عامل آموزش‌دیده روی بهار، زمستان آلوده را نمی‌بیند.</li>
+<li><b>سال ۱۴۰۴:</b> آمار انرژی آن منتشر نشده بود و سیاهه‌اش ساخته نشد (۱-۷). در پیشنهادها (۵-۵) آمده است.</li>
+<li><b>سال مصنوعی:</b> ترتیب واقعی روزهای آلوده را ندارد و فرض تازه می‌آورد.</li>
+</ol>
+پس انتقال زمانی سخت‌گیرانه‌ترین آزمون ممکن با دو سال داده بود.»</div></details>
+</section>
+
+<!-- ============================================================ p2 -->
+<section id="p2">
+<h2>۴. پاراگراف ۲: کالیبراسیون</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span><b>کالیبراسیون.</b> ضریب انتشار مؤثر CO₂ به ازای هر کیلومتر–وسیله خودرو از سیاهه انتشار (بخش‌های ۳-۴-۳ و ۳-۴-۵) به دست آمد تا حالت پایه شبیه‌ساز با سیاهه همخوان باشد. ابتدا CO₂ خودروهای سبک، یعنی وسایل نقلیه‌ای که بنزین یا گاز طبیعی فشرده می‌سوزانند، در ۲۲ منطقه محاسبه شد. سپس کل پیمایش سالانه خودروهای شخصی و تاکسی‌ها در این مناطق، بر حسب کیلومتر–وسیله، از ماتریس سفر (بخش ۳-۴-۴) به دست آمد. این ضریب حاصل تقسیم انتشار بر کل پیمایش است: ۳۲۳ گرم بر کیلومتر در ۱۴۰۲ و ۳۲۸ گرم در ۱۴۰۳.</div>
+
+<svg viewBox="0 0 760 180" role="img" aria-label="کسر کالیبراسیون">
+  <rect x="200" y="10" width="360" height="56" rx="10" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="380" y="35" text-anchor="middle" font-size="15" font-weight="800" fill="#173f5c">CO₂ خودروهای سبک در ۲۲ منطقه</text>
+  <text x="380" y="56" text-anchor="middle" font-size="12.5" fill="#334155">بنزین و گاز طبیعی فشرده، از سیاهه (۳-۴-۳ و ۳-۴-۵)</text>
+  <line x1="190" y1="80" x2="570" y2="80" stroke="#1d2433" stroke-width="3"/>
+  <rect x="200" y="94" width="360" height="56" rx="10" fill="#e8f4ec" stroke="#2f7d4f"/>
+  <text x="380" y="119" text-anchor="middle" font-size="15" font-weight="800" fill="#1f5c39">کیلومتر–وسیله سالانه سواری و تاکسی</text>
+  <text x="380" y="140" text-anchor="middle" font-size="12.5" fill="#334155">از ماتریس سفر (۳-۴-۴)</text>
+  <text x="120" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#c2410c">=</text>
+  <text x="60" y="80" text-anchor="middle" font-size="20" font-weight="800" fill="#c2410c">۳۲۳ گرم</text>
+  <text x="60" y="104" text-anchor="middle" font-size="12.5" fill="#64748b">(۳۲۸ در ۱۴۰۳)</text>
+</svg>
+
+<div class="simple">کالیبراسیون یعنی یک عدد مدل را طوری تنظیم کنیم که خروجی مدل با یک مرجع بخواند. اینجا مرجع، سیاهه انتشار است: اگر هیچ سیاستی نباشد، شبیه‌ساز باید دقیقا همان CO₂ خودروی سیاهه را بدهد. هر کیلومتری که سیاستی حذف کند، ۳۲۳ گرم CO₂ کم می‌کند.</div>
+
+<div class="gold">۳۲۳ گرم CO₂ یک خودرو نیست. یک خودرو با ۹٫۵ لیتر در ۱۰۰ کیلومتر حدود ۲۱۶ گرم دارد. ضریب بزرگ‌تر است، چون ماتریس سفر تنها حدود ۵۸ درصد سوخت سبک را در بر دارد (نسبت بستار α، بخش ۳-۴-۵). پس CO₂ ترافیکی که در ماتریس نیست (موتورسیکلت، سفرهای کوتاه، مسیرهای غیرمستقیم) هم روی کیلومترهای ماتریس پخش شده است. فرض پنهان: آن ترافیک هم به همان نسبت به محدودیت پاسخ می‌دهد.</div>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th><th>معنی</th></tr>
+<tr><td>کالیبراسیون (واسنجی)</td><td class="en">Calibration</td><td>تنظیم یک عدد مدل تا خروجی با مرجع بخواند</td></tr>
+<tr><td>ضریب انتشار مؤثر</td><td class="en">Effective emission factor</td><td>CO₂ هر کیلومتر که همه کمبودهای ماتریس را هم در خود دارد</td></tr>
+<tr><td>کیلومتر–وسیله</td><td class="en">Vehicle-kilometres travelled (VKT)</td><td>جمع کیلومترهایی که همه خودروها رانده‌اند</td></tr>
+<tr><td>حالت پایه</td><td class="en">Baseline</td><td>همان روز، بدون هیچ سیاستی</td></tr>
+</table>
+<details><summary>«چرا ضریب را از سیاهه گرفتید و نه از یک منبع ضریب انتشار؟»</summary><div class="ans">«چون مرجع CO₂ این پژوهش سیاهه‌ای است که از فروش سوخت ساخته شد. اگر ضریب از جای دیگر می‌آمد، CO₂ حالت پایه شبیه‌ساز با سیاهه نمی‌خواند و کاهش‌ها با عددهای فصل ۴ مقایسه‌پذیر نبودند.»</div></details>
+<details><summary>«۳۲۳ گرم از یک خودرو خیلی بیشتر نیست؟»</summary><div class="ans">«بله، چون ضریب کالیبراسیون است، نه اندازه‌گیری روی یک خودرو. ماتریس سفر تنها حدود ۵۸ درصد سوخت سبک را توضیح می‌دهد، پس ضریب CO₂ ترافیک بیرون از ماتریس را هم در بر دارد. پاداش عامل با درصد کاهش ساخته می‌شود، پس اندازه مطلق این ضریب در رتبه سیاست‌ها اثر کمی دارد.»</div></details>
+<details><summary>«کالیبراسیون را با داده مستقل سنجیدید؟»</summary><div class="ans">«نه. کالیبراسیون تنها یک قید است: حالت پایه با سیاهه بخواند. داده مشاهده‌شده رفتار سفر تهران در برابر محدودیت در دسترس نبود؛ این در محدودیت‌ها (۵-۴) و کالیبراسیون با داده مشاهده‌شده در پیشنهادها (۵-۵) آمده است.»</div></details>
+<details><summary>«چرا دو عدد برای دو سال؟»</summary><div class="ans">«هر سال سیاهه و ماتریس سفر خودش را دارد. دو عدد نزدیک هم‌اند (۳۲۳ و ۳۲۸)، که نشان می‌دهد کالیبراسیون پایدار است.»</div></details>
+<div class="code">نام‌ها: <code>CityTransport.from_config</code> در <code>src/tehran_carbon/rl/city.py</code>، و در <code>configs/config.yaml</code> بخش <code>rl.l1_lines</code> و ستون‌های <code>veh_trips_private_car</code> و <code>veh_trips_taxi_app</code>.</div>
+</section>
+
+<!-- ============================================================ p3 -->
+<section id="p3">
+<h2>۵. پاراگراف ۳: اهرم‌ها و بودجه</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span><b>اهرم‌ها.</b> اهرم اصلی، مشابه طرح ترافیک تهران، محدودیت ورود خودرو به هر منطقه است. این اهرم با r نشان داده می‌شود، یعنی سهمی از سفرهای خودرویی ورودی به منطقه که حذف می‌شود، و سقف آن ۳۰ درصد فرض شد. بودجه سالانه محدودیت ۳۰ روز است. یک روز محدودیت ۳۰ درصدی در همه ۲۲ منطقه، یک روز از این بودجه را مصرف می‌کند. محدودیت ملایم‌تر یا محدودیت در مناطق کمتر، تنها کسری از یک روز را مصرف می‌کند. با پایان بودجه، تا آخر سال محدودیتی اعمال نمی‌شود. اهرم دوم، افزایش خدمات اتوبوس، تنها در نسخه ماهانه شبیه‌ساز به کار رفت، زیرا خدمات اتوبوس روزبه‌روز تغییر نمی‌کند (پیوست ب).</div>
+<div class="simple">r = ۰٫۲ یعنی از هر ۱۰۰ سفر خودرویی که قرار بود وارد منطقه شود، ۲۰ تا حذف می‌شود. «یک روز بودجه» یعنی ۳۰ درصد در هر ۲۲ منطقه، نه ممنوعیت کامل. هر محدودیت کمتر، به نسبت، کسری از یک روز است.</div>
+
+<h3>بودجه: قاعده پایه کی تمام می‌کند؟</h3>
+<p>قاعده پایه (۲۰٪ در ۳ منطقه از ۲۲) هر روز این مقدار مصرف می‌کند:</p>
+<p style="text-align:center;font-size:18px"><b>(۳ × ۰٫۲ ÷ ۲۲) ÷ ۰٫۳ ≈ ۰٫۰۹۱ روز</b> &nbsp;→&nbsp; ۳۰ ÷ ۰٫۰۹۱ ≈ <b>۳۳۰ روز</b></p>
+<svg viewBox="0 0 800 210" role="img" aria-label="مصرف بودجه قاعده پایه و عامل در یک سال">
+  <text x="790" y="22" text-anchor="start" font-size="13" fill="#64748b">فروردین</text>
+  <text x="12" y="22" text-anchor="end" font-size="13" fill="#64748b">اسفند</text>
+  <!-- base rule: RTL timeline, day 1 at right x=790, day 366 at x=10 ; px per day = 780/366 -->
+  <text x="790" y="54" text-anchor="start" font-size="14.5" font-weight="800" fill="#1d2433">قاعده پایه: هر روز ۲۰٪ تا پایان بودجه</text>
+  <rect x="87" y="64" width="703" height="34" fill="#1f5f8b" rx="4"/>
+  <rect x="10" y="64" width="77" height="34" fill="#fbeaea" stroke="#9b2c2c" stroke-dasharray="4 3" rx="4"/>
+  <text x="438" y="86" text-anchor="middle" font-size="13.5" fill="#fff">روز ۱ تا ۳۳۰: محدودیت ثابت</text>
+  <text x="48" y="86" text-anchor="middle" font-size="11.5" fill="#9b2c2c">بی‌محدودیت</text>
+  <line x1="87" y1="58" x2="87" y2="104" stroke="#9b2c2c" stroke-width="2"/>
+  <text x="87" y="118" text-anchor="middle" font-size="12" fill="#9b2c2c">روز ۳۳۰، حدود ۲۴ بهمن</text>
+  <text x="790" y="148" text-anchor="start" font-size="14.5" font-weight="800" fill="#1d2433">عامل: کم در روزهای پاک، زیاد در روزهای آلوده، تا روز آخر</text>
+  <g>
+    <rect x="560" y="158" width="230" height="34" fill="#9cc3dd" rx="4"/>
+    <rect x="330" y="158" width="230" height="34" fill="#7fb0d1" rx="4"/>
+    <rect x="130" y="158" width="200" height="34" fill="#1f5f8b" rx="4"/>
+    <rect x="10" y="158" width="120" height="34" fill="#5d97c0" rx="4"/>
+  </g>
+  <text x="675" y="180" text-anchor="middle" font-size="12.5" fill="#173f5c">بهار و تابستان: کمتر (نزدیک ۱۰٪)</text>
+  <text x="230" y="180" text-anchor="middle" font-size="12.5" fill="#fff">آذر تا بهمن: بیشتر (تا ۳۰٪)</text>
+  <text x="70" y="180" text-anchor="middle" font-size="12" fill="#fff">اسفند: هنوز دارد</text>
+</svg>
+<p style="font-size:13.5px;color:#64748b">نمودار طرح‌واره است، نه داده دقیق روزانه. در اجرای نهایی (انتقال ۱۴۰۲ به ۱۴۰۳) قاعده پایه آخرین بار در روز ۳۳۰ محدود کرد و عامل تا روز ۳۶۶.</p>
+<div class="gold">در این انتقال، حدود نیمی از برتری عامل از <b>پخش بودجه تا پایان سال</b> آمد و نیم دیگر از <b>زمان‌بندی روزبه‌روز</b>: در روزهای آلوده بیشتر، در روزهای پاک کمتر.</div>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th><th>معنی</th></tr>
+<tr><td>اهرم (اهرم سیاستی)</td><td class="en">Policy lever</td><td>ابزاری که سیاست‌گذار تنظیم می‌کند. در زبان یادگیری تقویتی، کنش عامل اهرم را تنظیم می‌کند.</td></tr>
+<tr><td>محدودیت ورود</td><td class="en">Access (entry) restriction</td><td>سهم سفرهای خودرویی ورودی که حذف می‌شود</td></tr>
+<tr><td>بودجه محدودیت</td><td class="en">Restriction budget</td><td>سقف سالانه کل محدودیت: ۳۰ روز</td></tr>
+<tr><td>فضای کنش</td><td class="en">Action space</td><td>همه کنش‌های ممکن؛ اینجا بازه ‎-۱ تا ‎+۱</td></tr>
+</table>
+<details><summary>«چرا سقف ۳۰ درصد؟»</summary><div class="ans">«فرض پژوهش است و جدول (۳-۶) هم همین را می‌گوید. لندن ترافیک ورودی را حدود ۱۸ درصد و استکهلم حدود ۲۰ درصد کم کرد؛ سقف ۳۰ درصد اجازه می‌دهد سیاستی کمی سخت‌تر از این طرح‌ها هم آزموده شود. «مشابه طرح ترافیک تهران» به نوع اهرم اشاره دارد، یعنی محدود کردن ورود خودرو به یک محدوده، نه به عدد ۳۰.»</div></details>
+<details><summary>«چرا بودجه ۳۰ روز؟ بدون بودجه چه می‌شد؟»</summary><div class="ans">«فرض پژوهش، هم‌اندازه برنامه‌های اضطراری آلودگی. بودجه سیاست‌ها را مجبور می‌کند انتخاب کنند کی محدود کنند. بدون بودجه، بهترین سیاست همیشه «بیشترین محدودیت هر روز» بود و مسئله زمان‌بندی، که پرسش سوم درباره آن است، معنا نداشت.»</div></details>
+<details><summary>«چرا اتوبوس در آزمایش اصلی خاموش است؟»</summary><div class="ans">«خدمات اتوبوس را نمی‌شود هر روز کم و زیاد کرد؛ خرید اتوبوس و به‌کارگیری راننده ماه‌ها طول می‌کشد. این اهرم در نسخه ماهانه (پیوست ب) روشن بود.»</div></details>
+<details><summary>«محدودیت ورود با چه ابزاری اجرا می‌شود؟»</summary><div class="ans">«شبیه‌ساز ابزار را مدل نمی‌کند، تنها اثرش را: درصد سفرهای حذف‌شده. در عمل می‌شود آن را با سهمیه ورود یا قیمت‌گذاری پیمایش‌مبنا اجرا کرد (۴-۳-۵ و ۵-۲).»</div></details>
+<div class="code">نام‌ها: <code>CarbonPolicyEnv.levers</code> و <code>CarbonPolicyEnv._restriction_used</code> در <code>src/tehran_carbon/rl/env.py</code>؛ <code>restriction_budget_days</code> در <code>configs/config.yaml</code>؛ <code>ResidualEnv</code> و <code>BudgetShaping</code> (قیمت بودجه در آموزش) در همان فایل؛ <code>ResidualPolicy</code> و <code>residual_action</code> در <code>src/tehran_carbon/rl/policies.py</code>.</div>
+</section>
+
+<!-- ============================================================ p4 -->
+<section id="p4">
+<h2>۶. پاراگراف ۴: رفتار</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span><b>رفتار.</b> بخشی از سفرهای حذف‌شده به حمل‌ونقل همگانی منتقل می‌شوند و بقیه انجام نمی‌شوند. تقاضای خودرو هر روز به‌تصادف کمی بیشتر یا کمتر از روز معمول است و این نوسان با نویز لگ‌نرمال ساخته می‌شود. پارامترهای رفتاری برای تهران برآورد نشده‌اند. از این رو در آغاز هر دوره، مقدار هر پارامتر به‌تصادف از یک توزیع مثلثی برداشته می‌شود. عامل این مقدارها را مستقیم نمی‌بیند، ولی هر صبح می‌بیند که روز قبل چه سهمی از سفرهای حذف‌شده به حمل‌ونقل همگانی رفت (بخش ۳-۴-۱۶). سیاست‌ها باید در برابر این عدم قطعیت مقاوم باشند. مقادیر در جدول (۳-۶) آمده است.</div>
+
+<div class="grid2">
+<div>
+<h4>توزیع مثلثی (سهم انتقال φ)</h4>
+<svg viewBox="0 0 360 200" role="img" aria-label="توزیع مثلثی ۰٫۳ تا ۰٫۷ با قله ۰٫۵">
+  <line x1="30" y1="160" x2="340" y2="160" stroke="#64748b"/>
+  <polygon points="300,160 185,30 70,160" fill="#e6f0f7" stroke="#1f5f8b" stroke-width="2"/>
+  <line x1="185" y1="30" x2="185" y2="160" stroke="#1f5f8b" stroke-dasharray="4 3"/>
+  <text x="300" y="182" text-anchor="middle" font-size="14" fill="#1d2433">۰٫۳</text>
+  <text x="185" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#1f5f8b">۰٫۵</text>
+  <text x="70" y="182" text-anchor="middle" font-size="14" fill="#1d2433">۰٫۷</text>
+  <text x="185" y="20" text-anchor="middle" font-size="13" fill="#173f5c">محتمل‌ترین مقدار</text>
+</svg>
+<p>تنها سه عدد می‌خواهد: کمینه، محتمل‌ترین و بیشینه. هرگز بیرون از بازه نمی‌رود. یک بار <b>در آغاز هر دوره</b> قرعه کشیده می‌شود.</p>
+</div>
+<div>
+<h4>نویز لگ‌نرمال (هر روز)</h4>
+<table>
+<tr><th>ε (نرمال، انحراف معیار ۰٫۰۵)</th><th>ضریب e^ε</th><th>امروز</th></tr>
+<tr><td>۰</td><td>۱٫۰۰</td><td>روز معمول</td></tr>
+<tr><td>‎+۰٫۰۵</td><td>حدود ۱٫۰۵</td><td>حدود ۵٪ سفر بیشتر</td></tr>
+<tr><td>‎-۰٫۰۵</td><td>حدود ۰٫۹۵</td><td>حدود ۵٪ کمتر</td></tr>
+</table>
+<p>در ۹۵٪ روزها ضریب بین حدود ۰٫۹۰ و ۱٫۱۱ است. «لگ‌نرمال» چون <b>لگاریتمِ</b> ضریب نرمال است. هرگز منفی نمی‌شود و درصدی است.</p>
+</div>
+</div>
+
+<div class="gold">در آزمایش اصلی، تنها دو پارامتر رفتاری واقعا اثر دارند: <b>سهم انتقال φ</b> و <b>کشش تاخیر η</b>. پارامترهای اتوبوس تنها در نسخه ماهانه کار کردند.</div>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th></tr>
+<tr><td>تغییر وسیله / انتقال</td><td class="en">Mode shift</td></tr>
+<tr><td>سفر انجام‌نشده</td><td class="en">Suppressed trip</td></tr>
+<tr><td>نویز لگ‌نرمال</td><td class="en">Log-normal noise</td></tr>
+<tr><td>توزیع مثلثی</td><td class="en">Triangular distribution</td></tr>
+<tr><td>عدم قطعیت / مقاوم</td><td class="en">Uncertainty / Robust</td></tr>
+</table>
+<details><summary>«چرا ۵۰ درصد به حمل‌ونقل همگانی؟ منبع دارید؟»</summary><div class="ans">«برای تهران برآوردی نبود و فرض پژوهش است. برای همین یک عدد ثابت نگذاشتم: در هر دوره عددی میان ۳۰ و ۷۰ درصد قرعه کشیده می‌شود و سیاست‌ها باید در همه این حالت‌ها خوب باشند.»</div></details>
+<details><summary>«چرا مثلثی و نه نرمال؟»</summary><div class="ans">«تنها کمینه، بیشینه و محتمل‌ترین مقدار را می‌توانستم حدس بزنم. توزیع مثلثی با همین سه عدد ساخته می‌شود و مقدار بیرون از بازه نمی‌دهد. نرمال انحراف معیار می‌خواهد که اطلاعی از آن نداشتم.»</div></details>
+<details><summary>«عامل پارامترها را نمی‌بیند؟ واقعا؟»</summary><div class="ans">«مستقیم نمی‌بیند. ولی هر صبح پیامد دیروز را می‌بیند، از جمله این‌که دیروز چه سهمی از سفرهای حذف‌شده به حمل‌ونقل همگانی رفت. پس از روز دوم می‌تواند رفتار آن دوره را حدس بزند، همان‌طور که مدیر شهری از آمار دیروز یاد می‌گیرد. سیاست‌های ایستا این اطلاعات را به کار نمی‌برند.»</div></details>
+<details><summary>«مقاوم بودن را چطور سنجیدید؟»</summary><div class="ans">«همه سیاست‌ها روی همان ۳۰ دوره، با ۳۰ رفتار متفاوت، سنجیده شدند. معیار پرسش سوم میانگین بازده این ۳۰ دوره است و معیار پرسش چهارم میانگین ده درصد بدترین دوره‌ها (CVaR). رتبه عامل در برابر عدم قطعیت رفتاری پایدار ماند (۴-۳-۶).»</div></details>
+<div class="code">نام‌ها: <code>CarbonPolicyEnv.reset</code> (قرعه پارامترها در آغاز دوره)، <code>self.noise</code> و <code>self.last</code> (پیامد دیروز) در <code>src/tehran_carbon/rl/env.py</code>؛ <code>shift</code>، <code>delay_elasticity</code> و <code>demand_noise_sd</code> در <code>configs/config.yaml</code>.</div>
+</section>
+
+<!-- ============================================================ t36 -->
+<section id="t36">
+<h2>۷. جدول (۳-۶): پارامترهای رفتاری و فرض‌های شبیه‌ساز</h2>
+<p>همان ترتیب جدول پایان‌نامه. سطرهای نسخه ماهانه کنار هم و پایین جدول‌اند. «مقدار مرکزی» یعنی <b>محتمل‌ترین مقدار</b> (نوک مثلث)، نه میانگین.</p>
+<table>
+<tr><th>#</th><th>پارامتر</th><th>مقدار مرکزی (کمینه تا بیشینه)</th><th>منبع</th><th>در آزمایش اصلی؟</th></tr>
+<tr><td>۱</td><td>سهم انتقال به حمل‌ونقل همگانی</td><td>۰٫۵ (۰٫۳ تا ۰٫۷)</td><td>فرض پژوهش</td><td class="ok">بله</td></tr>
+<tr><td>۲</td><td>کشش تاخیر نسبت به حجم خودرو (η)</td><td>۱٫۷ (۱٫۲ تا ۲٫۵)</td><td>[۴۴] لندن، [۴۵] استکهلم</td><td class="ok">بله</td></tr>
+<tr><td>۳</td><td>نویز روزانه تقاضا (انحراف معیار)</td><td>۰٫۰۵</td><td>فرض پژوهش</td><td class="ok">بله</td></tr>
+<tr><td>۴</td><td>ضریب سرنشین خودرو</td><td>۱٫۴ نفر</td><td>فرض پژوهش</td><td class="ok">بله، ولی اثرش در نسبت حذف می‌شود</td></tr>
+<tr><td>۵</td><td>سرعت درب‌به‌درب حمل‌ونقل همگانی</td><td>۱۵ کیلومتر بر ساعت</td><td>فرض پژوهش</td><td class="ok">بله</td></tr>
+<tr><td>۶</td><td>سقف محدودیت ورود</td><td>۳۰ درصد</td><td>فرض پژوهش</td><td class="ok">بله</td></tr>
+<tr><td>۷</td><td>بودجه سالانه محدودیت ورود</td><td>۳۰ روز محدودیت ۳۰ درصدی در همه مناطق</td><td>فرض پژوهش</td><td class="ok">بله</td></tr>
+<tr><td>۸</td><td>افزایش سهم انتقال با دو برابر شدن خدمات اتوبوس (نسخه ماهانه)</td><td>۰٫۲ (۰٫۱ تا ۰٫۳)</td><td>فرض پژوهش</td><td class="no">نه</td></tr>
+<tr><td>۹</td><td>کشش تقاضای اتوبوس نسبت به خدمات (نسخه ماهانه)</td><td>۰٫۴ (۰٫۲ تا ۰٫۶)</td><td>[۷۸] لیتمن</td><td class="no">نه</td></tr>
+<tr><td>۱۰</td><td>سهم مسافران تازه اتوبوس که پیش‌تر با خودرو سفر می‌کردند (نسخه ماهانه)</td><td>۰٫۳ (۰٫۱۵ تا ۰٫۴۵)</td><td>[۷۸] لیتمن</td><td class="no">نه</td></tr>
+<tr><td>۱۱</td><td>سقف افزایش خدمات اتوبوس (نسخه ماهانه)</td><td>دو برابر</td><td>فرض پژوهش</td><td class="no">نه</td></tr>
+<tr><td>۱۲</td><td>بودجه سالانه خدمات افزوده اتوبوس (نسخه ماهانه)</td><td>۲۵ درصد خدمات پایه</td><td>فرض پژوهش</td><td class="no">نه</td></tr>
+</table>
+<p style="font-size:13.5px;color:#64748b">شماره منابع مال نسخه اصلی پایان‌نامه است. در فایل کامل فصل ۳ و ۴ همین منابع [۲۰]، [۲۱] و [۲۲] هستند.</p>
+
+<h3>هر سطر در یک خط</h3>
+<ol>
+<li><b>φ:</b> از هر ۱۰ سفر حذف‌شده، حدود ۵ سفر با اتوبوس یا مترو انجام می‌شود و ۵ سفر انجام نمی‌شود. هم بر CO₂ اثر دارد و هم بر زمان.</li>
+<li><b>η:</b> با ۱٪ کاهش خودرو، تاخیر حدود ۱٫۷٪ کم می‌شود. لندن: خودرو ۱۸٪ کمتر، تاخیر ۳۰٪ کمتر، یعنی کشش حدود ۱٫۸. استکهلم: خودرو ۲۰٪ کمتر، تاخیر ۳۰ تا ۵۰٪ کمتر.</li>
+<li><b>نویز:</b> تقاضای هر روز در ضریبی نزدیک ۱ ضرب می‌شود.</li>
+<li><b>سرنشین ۱٫۴:</b> تنها سفر خودرو را به نفر–ساعت تبدیل می‌کند. چون ΔT/T₀ نسبت است و ۱٫۴ در صورت و مخرج هر دو هست، اثرش حذف می‌شود.</li>
+<li><b>۱۵ کیلومتر بر ساعت:</b> سرعت کل سفر با حمل‌ونقل همگانی، با پیاده‌روی و انتظار.</li>
+<li><b>سقف ۳۰٪:</b> بیشترین محدودیت هر منطقه.</li>
+<li><b>بودجه ۳۰ روز:</b> بخش ۵ همین راهنما.</li>
+<li>تا ۱۲. <b>اتوبوس:</b> تنها در نسخه ماهانه (پیوست ب) به کار رفتند.</li>
+</ol>
+<div class="gold">در آزمایش اصلی تنها هفت عدد کار می‌کنند: φ، η، نویز، سرنشین، سرعت ۱۵، سقف ۳۰٪ و بودجه ۳۰ روز. از این‌ها تنها φ و η (و نویز) در هر دوره تصادفی‌اند. η و ۱۵ کیلومتر و سرنشین تنها بر زمان سفر اثر دارند، نه بر CO₂؛ φ بر هر دو اثر دارد.</div>
+
+<details><summary>«تقریبا همه منبع‌ها "فرض پژوهش" است. نتیجه‌ها چقدر قابل اعتمادند؟» ⭐</summary><div class="ans">«برای تهران برآوردی از این پارامترها نبود. سه کار کردم. اول، به‌جای یک عدد قطعی بازه گذاشتم و هر دوره یک مقدار تصادفی گرفتم؛ پس سیاست‌ها روی سال‌هایی با رفتار متفاوت آزمون شدند. دوم، هر جا منبع بود، عدد را از آن گرفتم: کشش تاخیر از لندن و استکهلم و پارامترهای اتوبوس از لیتمن. سوم، همه سیاست‌ها با همین فرض‌ها سنجیده شدند، پس مقایسه آن‌ها منصفانه است، حتی اگر عدد مطلق کاهش CO₂ دقیق نباشد. ادعای پژوهش مقایسه است، نه پیش‌بینی عدد دقیق.»</div></details>
+<details><summary>«چرا پارامترهای اتوبوس در جدول‌اند، وقتی اتوبوس خاموش بود؟»</summary><div class="ans">«جدول هر دو نسخه شبیه‌ساز را پوشش می‌دهد و این سطرها برچسب "نسخه ماهانه" دارند. در آزمایش اصلی اثری ندارند.»</div></details>
+<details><summary>«چرا در جدول تنها η نماد دارد؟»</summary><div class="ans">«نماد تنها جایی آمده که متن از آن استفاده می‌کند. η در پاراگراف زمان سفر آمده است. بقیه پارامترها در متن با نام فارسی آمده‌اند و رابطه‌ای ندارند.»</div></details>
+<details><summary>«مقدار مرکزی یعنی میانگین؟»</summary><div class="ans">«نه، محتمل‌ترین مقدار، یعنی نوک مثلث. میانگین توزیع مثلثی (کمینه + مرکزی + بیشینه) ÷ ۳ است: برای φ همان ۰٫۵ و برای η حدود ۱٫۸.»</div></details>
+<details><summary>«سرعت ۱۵ کیلومتر بر ساعت تحلیل حساسیت دارد؟»</summary><div class="ans">«نه. فرض پژوهش است و تحلیل حساسیت جدا ندارد. این عدد تنها بر زمان سفر اثر دارد و برای همه سیاست‌ها یکسان است.» <i>(ادعا نکن تحلیل حساسیت دارد.)</i></div></details>
+<div class="code">نام‌ها در <code>configs/config.yaml</code>: <code>shift</code>، <code>shift_boost</code>، <code>delay_elasticity</code>، <code>demand_noise_sd</code>، <code>occupancy</code>، <code>transit_speed_kmh</code>، <code>restriction_budget_days</code>.</div>
+</section>
+
+<!-- ============================================================ p5 -->
+<section id="p5">
+<h2>۸. پاراگراف ۵: زمان سفر</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span><b>زمان سفر.</b> زمان هر کیلومتر سفر خودرو در هر منطقه دو بخش دارد: زمان جریان آزاد، یعنی زمان سفر در خیابان خلوت، و تاخیر. با کم شدن کیلومتر–وسیله خودرو در یک منطقه، تاخیر آن منطقه بیش از آن کم می‌شود. اندازه این اثر را کشش تاخیر (η) تعیین می‌کند. سپس نفر–ساعت کل سفرهای روز محاسبه می‌شود. سفرهای خودرویی باقی‌مانده با زمان تازه خود حساب می‌شوند. سفرهای منتقل‌شده با سرعت درب‌به‌درب حمل‌ونقل همگانی حساب می‌شوند. زمان سفرهای انجام‌نشده صرفه‌جویی شمرده نمی‌شود و به‌عنوان زیان به نفر–ساعت افزوده می‌شود، زیرا این سفرها برای مردم ارزش داشتند.</div>
+
+<svg viewBox="0 0 760 130" role="img" aria-label="زمان هر کیلومتر: جریان آزاد به‌علاوه تاخیر">
+  <text x="740" y="22" text-anchor="start" font-size="14.5" font-weight="800" fill="#1d2433">زمان هر کیلومتر در روز معمول</text>
+  <rect x="380" y="32" width="360" height="34" fill="#cbd5e1" rx="4"/>
+  <text x="560" y="54" text-anchor="middle" font-size="13.5" fill="#1d2433">زمان جریان آزاد (ثابت)</text>
+  <rect x="120" y="32" width="260" height="34" fill="#c2410c" rx="4"/>
+  <text x="250" y="54" text-anchor="middle" font-size="13.5" fill="#fff">تاخیر</text>
+  <text x="740" y="92" text-anchor="start" font-size="14.5" font-weight="800" fill="#1d2433">با ۲۰٪ خودروی کمتر (η = ۱٫۷)</text>
+  <rect x="380" y="100" width="360" height="26" fill="#cbd5e1" rx="4"/>
+  <rect x="203" y="100" width="177" height="26" fill="#c2410c" rx="4"/>
+  <text x="195" y="118" text-anchor="start" font-size="13" fill="#9a3412">تاخیر حدود ۳۲٪ کمتر</text>
+</svg>
+
+<table>
+<tr><th>کاهش خودرو</th><th>η = ۱٫۲</th><th>η = ۱٫۷ (مرکزی)</th><th>η = ۲٫۵</th></tr>
+<tr><td>۱۰٪</td><td>تاخیر ۱۲٪ کمتر</td><td>۱۶٪ کمتر</td><td>۲۳٪ کمتر</td></tr>
+<tr><td>۲۰٪</td><td>۲۴٪ کمتر</td><td>۳۲٪ کمتر</td><td>۴۳٪ کمتر</td></tr>
+</table>
+
+<h3>سه دسته سفر در نفر–ساعت (هر سفر خودرو × ۱٫۴ نفر)</h3>
+<table>
+<tr><th>دسته</th><th>زمانش چطور حساب می‌شود</th><th>اثر</th></tr>
+<tr><td>خودرویی باقی‌مانده</td><td>با زمان تازه، که کوتاه‌تر شده</td><td class="ok">سود</td></tr>
+<tr><td>منتقل‌شده به حمل‌ونقل همگانی</td><td>طول سفر ÷ ۱۵ کیلومتر بر ساعت</td><td class="no">معمولا زیان (کندتر)</td></tr>
+<tr><td>انجام‌نشده</td><td>زمان روز معمولش، به‌عنوان زیان</td><td class="no">زیان</td></tr>
+</table>
+
+<div class="gold"><b>ضریب ۲ سفر انجام‌نشده.</b> اگر زمان سفر انجام‌نشده صفر گرفته می‌شد، حذف سفر «صرفه‌جویی زمان» به نظر می‌رسید و بدترین سیاست، یعنی منع کامل خودرو، بهترین زمان سفر را می‌داشت. در کد، زمان پایه این سفرها در T₁ دو بار می‌آید و در T₀ یک بار. پس در ΔT = T₁ − T₀ هر سفر انجام‌نشده دقیقا به اندازه زمان پایه‌اش زیان می‌آورد.</div>
+
+<h4>رابطه‌ها برای تخته (در متن پایان‌نامه نیستند)</h4>
+<div class="quote" style="direction:ltr;text-align:left;font-family:Consolas,Menlo,monospace;font-size:15px">
+h_i = h_free,i + (h_0,i − h_free,i) · x_i^η<br>
+T₀ = baseline time of all trips (× 1.4)<br>
+T₁ = new time of remaining car trips + shifted km ÷ 15 + 2 × baseline time of suppressed trips
+</div>
+<p>h زمان هر کیلومتر، h_free زمان جریان آزاد، h_0 زمان روز معمول (از سرعت ساعت اوج گزارش‌شده)، x نسبت کیلومتر–وسیله امروز به روز معمول. سفری که میان دو منطقه است، میانگین دو منطقه را می‌گیرد.</p>
+
+<div class="gold"><b>محدودیت ملایم زمان سفر را کم کرد، نه زیاد.</b> قاعده پایه حدود ۹٫۹ میلیون نفر–ساعت و عامل حدود ۱۰٫۴ میلیون نفر–ساعت در سال کمتر داشتند، چون خلوت شدن خیابان برای ۸۰٪ خودروهای باقی‌مانده از زیان سفرهای منتقل‌شده و انجام‌نشده بیشتر بود. محدودیت سخت (۳۰٪ در ۸ منطقه) زمان سفر را حدود ۷٫۶ میلیون ساعت <b>بیشتر</b> کرد.</div>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th></tr>
+<tr><td>زمان جریان آزاد</td><td class="en">Free-flow time</td></tr>
+<tr><td>تاخیر</td><td class="en">Delay</td></tr>
+<tr><td>کشش تاخیر (η، اِتا)</td><td class="en">Delay elasticity</td></tr>
+<tr><td>نفر–ساعت</td><td class="en">Person-hours</td></tr>
+<tr><td>سرعت درب‌به‌درب</td><td class="en">Door-to-door speed</td></tr>
+<tr><td>ضریب سرنشین</td><td class="en">Vehicle occupancy</td></tr>
+</table>
+<details><summary>«کشش تاخیر ۱٫۷ از کجا آمد؟»</summary><div class="ans">«از دو تجربه واقعی. در لندن خودروها ۱۸ درصد کم شدند و تاخیر ۳۰ درصد [۴۴]، یعنی کشش حدود ۱٫۸. در استکهلم خودروها ۲۰ درصد کم شدند و تاخیر ۳۰ تا ۵۰ درصد [۴۵]. محتمل‌ترین مقدار را ۱٫۷ و بازه را ۱٫۲ تا ۲٫۵ گرفتم و هر دوره یک مقدار تصادفی برداشته می‌شود.» <i>(اگر پرسیدند چرا سقف از ۳٫۱ استکهلم کمتر است: «محافظه‌کارانه، تا اثر کاهش ترافیک بزرگ‌نمایی نشود.»)</i></div></details>
+<details><summary>«چرا زمان را حساب نکردی و سرعت گذاشتی؟ سرعت مگر چه داشت؟»</summary><div class="ans">«طول هر سفر میان دو منطقه را از ماتریس سفر داریم. با یک سرعت ثابت، زمان هر سفر برابر طول ÷ سرعت است. اگر به‌جای سرعت یک زمان ثابت می‌گذاشتم، سفر کوتاه و بلند یک زمان می‌گرفتند. سرعت درب‌به‌درب ساده‌ترین راه بود که زمان سفر منتقل‌شده با طولش بخواند.»</div></details>
+<details><summary>«چرا رابطه توانی؟ چرا تابع BPR نه؟»</summary><div class="ans">«تابع BPR هم توانی است، ولی حجم را به ظرفیت هر خیابان نیاز دارد. شبیه‌ساز روزانه در سطح ۲۲ منطقه کار می‌کند، نه خیابان. رابطه توانی ساده همان شکل را دارد و پارامترش را از تجربه لندن و استکهلم می‌شد گرفت.»</div></details>
+<details><summary>«شلوغی اتوبوس و مترو را مدل کردید؟»</summary><div class="ans">«نه. فرض شد حمل‌ونقل همگانی ظرفیت مسافران تازه را دارد و سرعتش ثابت می‌ماند. با محدودیت حداکثر ۳۰ درصد و تنها در چند منطقه، فرض قابل قبولی است، ولی جزو محدودیت‌های مدل است.»</div></details>
+<details><summary>«ترافیک عبوری چه می‌شود؟»</summary><div class="ans">«کیلومتر هر سفر نصف به مبدا و نصف به مقصد داده می‌شود. مسیرهای عبوری از مناطق میانی جدا مدل نشده‌اند؛ ساده‌سازی شبیه‌ساز روزانه است.»</div></details>
+<details><summary>«زمان سفر را به پول تبدیل کردید؟»</summary><div class="ans">«نه. تنها تغییر نسبی نفر–ساعت در پاداش آمد. ارزش پولی زمان برای تهران برآورد معتبری نداشت.»</div></details>
+<div class="code">نام‌ها: <code>CityTransport.time_ratio</code> و <code>CityTransport.vkt_by_district</code> در <code>src/tehran_carbon/rl/city.py</code>؛ <code>CarbonPolicyEnv.outcome</code> (متغیرهای <code>T0</code>، <code>T1</code> و <code>suppressed</code>) در <code>src/tehran_carbon/rl/env.py</code>.</div>
+</section>
+
+<!-- ============================================================ p6 -->
+<section id="p6">
+<h2>۹. پاراگراف ۶: مواجهه</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه</span><b>مواجهه.</b> ویژگی‌های جاده‌ای هر منطقه، یعنی انتشار جاده‌ای، کیلومتر–وسیله و نسبت حجم به ظرفیت، به اندازه تغییر شبیه‌سازی‌شده آن منطقه کاهش می‌یابند. سپس مدل گراف آموزش‌دیده طرح روزانه (بخش ۳-۴-۱۲)، با وزن‌های ثابت، الگوی مکانی NO₂ همان روز را پیش‌بینی می‌کند. مواجهه جمعیت، یعنی سهم جمعیت ساکن در کانون‌های آلودگی، از این الگو با تعریف بخش ۳-۴-۱۱ به دست می‌آید. اجرای مدل کامل برای هر روز از هر دوره زمان‌بر است. از این رو تقریب‌گری خطی از آن به کار رفت. پیش از آموزش عامل، پاسخ مدل به کاهش ۳۰ درصدی ویژگی‌های جاده‌ای هر منطقه، برای هر روز سال جداگانه، یک بار محاسبه شد. الگوی هر سناریو از جمع پاسخ مناطق، به نسبت کاهش هر منطقه، ساخته می‌شود. این ساده‌سازی پذیرفتنی است، زیرا آزمون پاسخ مدل نشان داد اثر هر منطقه بیشتر محلی است و اثر مناطق جمع‌پذیر است. خطای تقریب‌گر در برابر مدل کامل روی ۲۰ سناریوی تصادفی سنجیده شد (بخش ۴-۲-۹).</div>
+<div class="simple">این پاراگراف <b>پل پرسش دوم به پرسش سوم</b> است. مدل گرافی که در پرسش دوم ساختی، اینجا داخل شبیه‌ساز می‌رود و می‌گوید هر سیاست چقدر هوای محل زندگی مردم را بهتر می‌کند.</div>
+
+<svg viewBox="0 0 800 300" role="img" aria-label="زنجیره مواجهه">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+  <rect x="600" y="20" width="190" height="96" rx="10" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="695" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#173f5c">۱. سه ویژگی جاده‌ای</text>
+  <text x="695" y="72" text-anchor="middle" font-size="12.5" fill="#334155">انتشار، کیلومتر–وسیله،</text>
+  <text x="695" y="92" text-anchor="middle" font-size="12.5" fill="#334155">حجم به ظرفیت: کم می‌شوند</text>
+  <line x1="600" y1="68" x2="560" y2="68" stroke="#4a5568" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="400" y="20" width="160" height="96" rx="10" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="480" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#173f5c">۲. مدل گراف روزانه</text>
+  <text x="480" y="72" text-anchor="middle" font-size="12.5" fill="#334155">پرسش دوم، با وزن‌های</text>
+  <text x="480" y="92" text-anchor="middle" font-size="12.5" fill="#334155">ثابت (فریزشده)</text>
+  <line x1="400" y1="68" x2="360" y2="68" stroke="#4a5568" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="200" y="20" width="160" height="96" rx="10" fill="#e6f0f7" stroke="#1f5f8b"/>
+  <text x="280" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#173f5c">۳. الگوی NO₂</text>
+  <text x="280" y="72" text-anchor="middle" font-size="12.5" fill="#334155">همان روز، در سلول‌های</text>
+  <text x="280" y="92" text-anchor="middle" font-size="12.5" fill="#334155">یک‌کیلومتری</text>
+  <line x1="200" y1="68" x2="160" y2="68" stroke="#4a5568" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="10" y="20" width="150" height="96" rx="10" fill="#fdf0e8" stroke="#c2410c"/>
+  <text x="85" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">۴. مواجهه PEX</text>
+  <text x="85" y="72" text-anchor="middle" font-size="12.5" fill="#334155">جمعیت بالای آستانه</text>
+  <text x="85" y="92" text-anchor="middle" font-size="12.5" fill="#334155">÷ جمعیت کل</text>
+  <rect x="10" y="150" width="780" height="130" rx="12" fill="#fdf6e3" stroke="#a16207"/>
+  <text x="780" y="178" text-anchor="start" font-size="15" font-weight="800" fill="#7c4a03">تقریب‌گر خطی (برای سرعت)</text>
+  <text x="780" y="206" text-anchor="start" font-size="13.5" fill="#334155">پیش از آموزش، برای هر روز سال: ۱ اجرای حالت پایه + ۲۲ اجرا، هر بار یک منطقه با ۳۰٪ کاهش.</text>
+  <text x="780" y="232" text-anchor="start" font-size="13.5" fill="#334155">پاسخ منطقه = اجرای آن منطقه − حالت پایه. در آموزش: الگو = حالت پایه + Σ (کاهش منطقه ÷ ۳۰٪) × پاسخ منطقه</text>
+  <text x="780" y="258" text-anchor="start" font-size="13.5" fill="#334155">نمونه: منطقه‌ای که ۱۵٪ کم شده، نصف پاسخ ۳۰٪ خود را می‌گیرد.</text>
+</svg>
+
+<div class="gold"><b>چرا آستانه کانون ثابت است؟</b> آستانه (چندک ۹۰٪) از حالت پایه همان روز گرفته می‌شود و با سیاست تغییر نمی‌کند. اگر با هر سیاست دوباره حساب می‌شد، همیشه ۱۰٪ سلول‌ها کانون بودند و هیچ سیاستی نمی‌توانست مواجهه را کم کند.</div>
+
+<table>
+<tr><th>سال</th><th>میانگین خطای تغییر مواجهه</th><th>میانگین تغییر مواجهه</th><th>خطای نسبی</th></tr>
+<tr><td>۱۴۰۲</td><td>۰٫۰۰۴۸</td><td>۰٫۰۲۶۵</td><td>حدود ۱۸٪</td></tr>
+<tr><td>۱۴۰۳</td><td>۰٫۰۰۴۶</td><td>۰٫۰۲۹۰</td><td>حدود ۱۶٪</td></tr>
+</table>
+<p>۲۰ سناریوی تصادفی، با کاهش ۰ تا ۴۰٪ در هر منطقه، یعنی حتی سخت‌تر از سقف ۳۰٪. مواجهه حالت پایه: ۳۵٫۷٪ جمعیت در ۱۴۰۲ و ۳۶٫۵٪ در ۱۴۰۳. کانون‌ها ۱۰٪ سلول‌اند، ولی چون در مناطق پرجمعیت‌اند، سهم جمعیتشان بسیار بیشتر است.</p>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th></tr>
+<tr><td>مواجهه جمعیت</td><td class="en">Population exposure (PEX)</td></tr>
+<tr><td>کانون آلودگی</td><td class="en">Hotspot (top 10%, quantile 0.90)</td></tr>
+<tr><td>مدل با وزن‌های ثابت</td><td class="en">Frozen model</td></tr>
+<tr><td>تقریب‌گر خطی</td><td class="en">Linear surrogate / emulator</td></tr>
+<tr><td>جمع‌پذیری</td><td class="en">Additivity</td></tr>
+<tr><td>نسبت حجم به ظرفیت</td><td class="en">Volume-to-capacity ratio (V/C)</td></tr>
+</table>
+<details><summary>«خطای ۱۸٪ زیاد نیست؟» ⭐</summary><div class="ans">«برای مقایسه سیاست‌ها نه. همه سیاست‌ها، عامل و ایستاها، با همین تقریب‌گر سنجیده شدند؛ پس خطا بیشتر عدد مطلق مواجهه را جابه‌جا می‌کند تا ترتیب سیاست‌ها را. عدد مطلق کاهش مواجهه را باید با این خطا خواند و این در محدودیت‌ها آمده است.»</div></details>
+<div class="warn">اگر پرسیدند «پس برتری عامل از خطای تقریب‌گر نیست؟»: «ممکن است بخشی از برتری از خطای تقریب‌گر باشد. نتیجه نهایی را با مدل کامل دوباره نسنجیدم.»</div>
+<details><summary>«چرا خطی؟ شبکه عصبی که خطی نیست.»</summary><div class="ans">«درست است، مدل کامل خطی نیست. ولی آزمون پاسخ نشان داد در بازه کاهش‌های این پژوهش رفتارش نزدیک خطی و جمع‌پذیر است. خطای ۱۶ تا ۱۸ درصدی همان بخش غیرخطی است.»</div></details>
+<details><summary>«چرا NO₂ و نه CO₂ برای مواجهه؟»</summary><div class="ans">«CO₂ اثر سلامتی مستقیم ندارد و در جو پخش می‌شود. NO₂ آلاینده محلی ترافیک است، از ماهواره روزانه دیده می‌شود و مدل پرسش دوم همان را پیش‌بینی می‌کند.»</div></details>
+<details><summary>«ماهواره ستون NO₂ را می‌بیند، نه هوای تنفسی.»</summary><div class="ans">«درست است. شاخص بر پایه الگوی نسبی است، یعنی کدام سلول‌ها از بقیه آلوده‌ترند، نه غلظت در سطح تنفس (۳-۴-۱۱).»</div></details>
+<details><summary>«چرا سه ویژگی را با هم کم کردید؟»</summary><div class="ans">«هر سه از ترافیک می‌آیند. وقتی خودرو کم می‌شود، انتشار، کیلومتر–وسیله و پری خیابان با هم کم می‌شوند.»</div></details>
+<div class="code">نام‌ها: کلاس <code>Exposure</code> در <code>src/tehran_carbon/rl/env.py</code> (متدهای <code>_full</code>، <code>check</code>، <code>pex</code> و <code>__call__</code>)؛ در <code>configs/config.yaml</code>: <code>response_experiment: rq2d_gat_wind_v1</code> و <code>exposure.linear.perturbation: 0.7</code> (یعنی ۳۰٪ کاهش) و <code>check_samples: 20</code>.</div>
+</section>
+
+<!-- ============================================================ p7 -->
+<section id="p7">
+<h2>۱۰. پاراگراف ۷: پاداش و جدول (۳-۷)</h2>
+<div class="quote"><span class="lbl">متن پایان‌نامه، پیش از رابطه</span><b>پاداش.</b> پاداش هر روز از چهار جزء ساخته می‌شود. هر جزء تغییر نسبی یکی از پیامدهای حمل‌ونقل جاده‌ای نسبت به حالت پایه همان روز است:</div>
+<p style="text-align:center;font-size:19px;direction:ltr;font-family:'Cambria Math',Cambria,serif"><b>r<sub>t</sub> = ΔC<sub>t</sub>/R<sub>t</sub> − λ·ΔT<sub>t</sub>/T<sub>0,t</sub> − μ·ΔE<sub>t</sub>/E<sub>t</sub> − κ·s<sub>t</sub>·ΔPEX<sub>t</sub>/PEX<sub>0,t</sub></b> &nbsp; (۳-۷)</p>
+<div class="quote"><span class="lbl">پس از رابطه</span>در این رابطه اندیس t روز را نشان می‌دهد و نمادها در جدول (۳-۷) آمده‌اند.</div>
+<h4 style="text-align:center">جدول (۳-۷) اجزای پاداش</h4>
+<table>
+<tr><th>جزء</th><th>تغییر</th><th>مقدار پایه</th><th>وزن</th><th>علامت</th><th>در آزمایش اصلی</th></tr>
+<tr><td>کربن</td><td>ΔC، کاهش خالص CO₂</td><td>R، انتشار جاده‌ای در حالت پایه</td><td>۱</td><td>+ (کاهش خوب است)</td><td class="ok">بله</td></tr>
+<tr><td>زمان سفر</td><td>ΔT، تغییر نفر–ساعت سفر</td><td>T₀، نفر–ساعت در حالت پایه</td><td>λ</td><td>− (افزایش بد است)</td><td class="ok">بله</td></tr>
+<tr><td>انرژی (نسخه ماهانه)</td><td>ΔE، انرژی خدمات افزوده اتوبوس</td><td>E، انرژی سوخت جاده‌ای در حالت پایه</td><td>μ</td><td>−</td><td class="no">صفر</td></tr>
+<tr><td>مواجهه</td><td>ΔPEX، تغییر مواجهه جمعیت</td><td>PEX₀، مواجهه در حالت پایه</td><td>κ × s</td><td>− (افزایش بد است)</td><td class="ok">بله</td></tr>
+</table>
+<p style="font-size:13.5px;color:#64748b">دو ستون آخر در پایان‌نامه نیستند؛ برای فهم خودت آمده‌اند.</p>
+<div class="quote"><span class="lbl">پاراگراف پس از جدول</span>ضریب s شدت آلودگی همان روز است، یعنی میانگین NO₂ مشاهده‌شده آن روز تقسیم بر میانگین سال. وزن‌های λ، μ و κ برابر یک‌اند و پیش از اجرا ثبت شدند. یعنی یک درصد افزایش زمان سفر به اندازه یک درصد افزایش انتشار CO₂ نامطلوب است. تنها جزء مواجهه در شدت آلودگی ضرب می‌شود. از این رو کاهش مواجهه در روزهای آلوده ارزش بیشتری دارد. جزء CO₂ چنین وزنی ندارد، زیرا اثر CO₂ به روز انتشار بستگی ندارد. هیچ سیاستی شدت آلودگی را نمی‌بیند و عامل تنها می‌تواند آن را از آب‌وهوا و فصل استنباط کند. بازده هر دوره جمع پاداش روزهای آن سال است.</div>
+
+<div class="simple">پاداش نمره هر روز است. چرا همه جزءها «نسبی»اند؟ CO₂ به تن است، زمان به ساعت و مواجهه سهمی از جمعیت؛ این‌ها را نمی‌شود مستقیم جمع زد. با تقسیم هر کدام بر مقدار پایه‌اش، همه درصد می‌شوند و جمع‌پذیرند.</div>
+
+<h3>مثال یک روز</h3>
+<p>محدودیت امروز CO₂ را ۵٪ کم کرده، زمان سفر را ۱٪ کم کرده و مواجهه را ۳٪ کم کرده است.</p>
+<table>
+<tr><th></th><th>روز آلوده (s = ۱٫۵)</th><th>روز پاک (s = ۰٫۵)</th></tr>
+<tr><td>کربن</td><td>‎+۰٫۰۵</td><td>‎+۰٫۰۵</td></tr>
+<tr><td>زمان سفر</td><td>‎+۰٫۰۱</td><td>‎+۰٫۰۱</td></tr>
+<tr><td>مواجهه</td><td>‎+۱٫۵ × ۰٫۰۳ = ‎+۰٫۰۴۵</td><td>‎+۰٫۵ × ۰٫۰۳ = ‎+۰٫۰۱۵</td></tr>
+<tr><td><b>پاداش</b></td><td><b>۰٫۱۰۵</b></td><td><b>۰٫۰۷۵</b></td></tr>
+</table>
+<div class="gold"><b>راز برتری عامل.</b> جزء CO₂ وزن روز ندارد: کاهش CO₂ هر سفر حذف‌شده در هر روزی یکی است. ولی جزء مواجهه در s ضرب می‌شود، پس همان محدودیت در روز آلوده پاداش بیشتری دارد. عاملی که بودجه را به روزهای آلوده ببرد، با همان بودجه بازده بیشتری می‌گیرد. بخش ۴-۳-۴ هم همین را می‌گوید: برتری عامل از جزء مواجهه آمد، نه از کربن.</div>
+
+<h3>عددهای واقعی (انتقال ۱۴۰۲ به ۱۴۰۳، میانگین ۳۰ دوره)</h3>
+<table>
+<tr><th></th><th>CO₂ کاهش‌یافته در سال</th><th>تغییر نفر–ساعت در سال</th><th>جمع تغییر نسبی مواجهه روزانه</th></tr>
+<tr><td>قاعده پایه (۲۰٪ در ۲، ۳، ۶)</td><td>حدود ۶۱۳ هزار تن</td><td>حدود ۹٫۹ میلیون کمتر</td><td>‎-۸٫۴۱</td></tr>
+<tr><td>عامل (میانگین ۳ بذر)</td><td>حدود ۶۱۱ هزار تن</td><td>حدود ۱۰٫۴ میلیون کمتر</td><td>‎-۸٫۷۷</td></tr>
+</table>
+<p>CO₂ تقریبا یکی است؛ مواجهه عامل بیشتر کم شده و در روزهای آلوده‌تر. پس برتری از مواجهه آمد.</p>
+
+<h4>واژه‌ها</h4>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th></tr>
+<tr><td>پاداش</td><td class="en">Reward</td></tr>
+<tr><td>بازده</td><td class="en">Return</td></tr>
+<tr><td>تغییر نسبی</td><td class="en">Relative change</td></tr>
+<tr><td>شدت آلودگی</td><td class="en">Pollution severity (s)</td></tr>
+<tr><td>پیش‌ثبت</td><td class="en">Pre-registration</td></tr>
+<tr><td>λ، μ، κ</td><td class="en">lambda, mu, kappa</td></tr>
+</table>
+<details><summary>«چرا وزن‌ها برابر یک؟ دلبخواهی نیست؟» ⭐⭐</summary><div class="ans">«هر وزنی یک داوری ارزشی است. برای اینکه وزن را پس از دیدن نتیجه به سود عامل تنظیم نکنم، وزن‌ها را پیش از اجرا ثبت کردم. برابر یک بی‌طرف‌ترین انتخاب بود: هیچ پیامدی مهم‌تر از دیگری فرض نشد. پول هم به کار نرفت، چون ارزش پولی زمان و سلامت برای تهران برآورد معتبری نداشت.»</div></details>
+<div class="warn">تحلیل حساسیت وزن‌ها (λ) برای طرح روزانه نهایی اجرا نشد. اگر پرسیدند: «اجرا نشد و از محدودیت‌هاست.»</div>
+<details><summary>«چرا مواجهه را در شدت آلودگی ضرب کردید؟»</summary><div class="ans">«چون کاهش مواجهه در روز آلوده برای سلامت مهم‌تر است. اگر s نبود، یک درصد کاهش مواجهه در روز پاک و آلوده یکی بود و تصمیم وابسته به روز، که پرسش سوم درباره آن است، ارزشی نداشت.»</div></details>
+<details><summary>«پس برتری عامل از انتخاب شما برای s آمده است؟» ⭐</summary><div class="ans">«برتری از این آمد که عامل یاد گرفت روزهای آلوده را از هوا و فصل تشخیص دهد و بودجه را آنجا خرج کند. s تعریف می‌کند روز آلوده مهم‌تر است، که هدف سیاستی واقعی است. ولی درست است: اگر هدف تنها کربن بود، عامل برتری نداشت. این را در ۴-۳-۴ صریح گفته‌ام.»</div></details>
+<details><summary>«شدت s را عامل می‌بیند؟»</summary><div class="ans">«نه. s از ماهواره همان روز می‌آید که صبح در دسترس نیست. عامل تنها آب‌وهوا، فصل و پیش‌بینی پایه مدل را می‌بیند. سیاست‌های ایستا هیچ‌کدام را نمی‌بینند.»</div></details>
+<details><summary>«بازده یعنی چه و چرا تنزیل یک است؟»</summary><div class="ans">«بازده جمع پاداش روزهای یک سال است. ضریب تنزیل یک یعنی روز آخر سال همان‌قدر مهم است که روز اول. برای سیاستی با بودجه سالانه، دلیلی برای کم‌ارزش کردن روزهای آخر نبود.»</div></details>
+<details><summary>«ΔC "خالص" یعنی چه؟»</summary><div class="ans">«کاهش CO₂ خودرو منهای CO₂ اتوبوس‌های اضافه. در آزمایش اصلی اتوبوس اضافه نیست، پس خالص و ناخالص یکی است.»</div></details>
+<div class="code">نام‌ها: <code>CarbonPolicyEnv.outcome</code> (متغیرهای <code>reward</code>، <code>dC</code>، <code>dpex</code>) در <code>src/tehran_carbon/rl/env.py</code>؛ <code>severity: {source: satellite_daily, layer: no2_daily}</code> در <code>configs/config.yaml</code>؛ وزن‌ها در <code>docs/preregistration_rq3.md</code> بند Main weights.</div>
+</section>
+
+<!-- ============================================================ results -->
+<section id="res">
+<h2>۱۱. از شبیه‌ساز تا نتیجه: چهار آزمون</h2>
+<p>این بخش در ۳-۴-۱۴ نیست، ولی داور حتما می‌پرسد شبیه‌ساز به چه نتیجه‌ای رسید. برتری = بازده عامل نسبت به بهترین سیاست ایستا (قاعده پایه) روی همان ۳۰ دوره.</p>
+<table>
+<tr><th>آموزش ← ارزیابی</th><th>نوع</th><th>عامل</th><th>بهترین ایستا</th><th>برتری</th><th>نقش</th></tr>
+<tr><td>۱۴۰۲ ← ۱۴۰۳</td><td>انتقال کاملا مستقل</td><td>۳۰٫۳۷</td><td>۲۸٫۹۵</td><td><b>۴٫۹٪</b></td><td>حکم می‌دهد؛ معتبرترین</td></tr>
+<tr><td>۱۴۰۳ ← ۱۴۰۲</td><td>انتقال</td><td>۲۹٫۱۵</td><td>۲۸٫۳۸</td><td>۲٫۷٪</td><td>حکم می‌دهد</td></tr>
+<tr><td>۱۴۰۲ ← ۱۴۰۲</td><td>همان سال</td><td>۲۹٫۵۶</td><td>۲۸٫۳۸</td><td>۴٫۲٪</td><td>تنها گزارش</td></tr>
+<tr><td>۱۴۰۳ ← ۱۴۰۳</td><td>همان سال</td><td>۳۰٫۰۸</td><td>۲۸٫۹۵</td><td>۳٫۹٪</td><td>تنها گزارش</td></tr>
+</table>
+<div class="gold">عاملی که روی ۱۴۰۲ آموزش دید، روی سال تازه ۱۴۰۳ نه‌تنها برتری‌اش را از دست نداد، بیشتر هم شد (۴٫۲ به ۴٫۹ درصد). پس برتری از به خاطر سپردن هوای سال آموزش نیامده است. این پاراگراف تازه در ۴-۲-۹ هم آمده است (د۱۸۰).</div>
+<details><summary>«چرا ۱۴۰۳ ← ۱۴۰۲ کاملا مستقل نیست؟»</summary><div class="ans">«عامل ۱۴۰۳ هوای ۱۴۰۲ را ندیده است، ولی تنظیمات عامل (اندازه اصلاح روزانه، قیمت بودجه، تعداد گام‌ها) در آزمایش مقدماتی روی ۱۴۰۲ انتخاب شدند. در جهت ۱۴۰۲ به ۱۴۰۳، سال آزمون نه در آموزش و نه در طراحی نقشی نداشت.»</div></details>
+<details><summary>«چرا آزمون همان سال حکم را تعیین نکرد؟»</summary><div class="ans">«پیش از دیدن نتایج نوشته شده بود که انتقال‌ها حکم را تعیین می‌کنند. در یک سال، هوا و ترتیب روزهای آلوده ثابت است و دوره‌ها تنها در نویز تقاضا و پارامترهای رفتاری فرق دارند؛ پس آزمون همان سال خوش‌بینانه است.»</div></details>
+<details><summary>«نسخه‌های پیشین عامل روی ۱۴۰۳ اجرا شده بودند. طرح نهایی را با دیدن ۱۴۰۳ انتخاب نکردید؟»</summary><div class="ans">«طرح نهایی پس از دیدن نتایج نسخه‌های پیشین انتخاب شد و این در محدودیت‌ها (۵-۴) آمده است. ولی تنظیمات طرح نهایی پیش از اجرای اصلی و تنها با دوره‌های تنظیم ۱۴۰۲ ثبت شد. برای همین در پیشنهادها (۵-۵) آمده است که طرح نهایی بی‌تغییر روی سالی تازه آزموده شود.»</div></details>
+</section>
+
+<!-- ============================================================ nums -->
+<section id="nums">
+<h2>۱۲. عددهایی که باید حفظ باشی</h2>
+<div class="num">
+<div><b>۲۲</b><span>منطقه شهرداری</span></div>
+<div><b>۳۶۵ / ۳۶۶</b><span>گام (روز) در هر دوره</span></div>
+<div><b>۳۲۳ و ۳۲۸ گرم</b><span>ضریب انتشار مؤثر بر کیلومتر (۱۴۰۲، ۱۴۰۳)</span></div>
+<div><b>۳۰٪</b><span>سقف محدودیت ورود</span></div>
+<div><b>۳۰ روز</b><span>بودجه سالانه (روز = ۳۰٪ در همه ۲۲ منطقه)</span></div>
+<div><b>۲۰٪ در ۲، ۳، ۶</b><span>قاعده پایه</span></div>
+<div><b>۱۰ تا ۳۰٪</b><span>بازه کار عامل: ۲۰٪ × (۱ + ۰٫۵c)</span></div>
+<div><b>روز ۳۳۰</b><span>قاعده پایه بودجه را تمام می‌کند (حدود ۲۴ بهمن)</span></div>
+<div><b>φ = ۰٫۵ (۰٫۳ تا ۰٫۷)</b><span>سهم انتقال به حمل‌ونقل همگانی</span></div>
+<div><b>η = ۱٫۷ (۱٫۲ تا ۲٫۵)</b><span>کشش تاخیر، از لندن و استکهلم</span></div>
+<div><b>۱۵ km/h</b><span>سرعت درب‌به‌درب حمل‌ونقل همگانی</span></div>
+<div><b>۱٫۴ نفر</b><span>ضریب سرنشین (اثرش حذف می‌شود)</span></div>
+<div><b>۰٫۰۵</b><span>انحراف معیار نویز لگ‌نرمال</span></div>
+<div><b>۱ + ۲۲</b><span>اجرای مدل گراف برای هر روز در تقریب‌گر</span></div>
+<div><b>۱۸٪ و ۱۶٪</b><span>خطای نسبی تقریب‌گر (۱۴۰۲، ۱۴۰۳)</span></div>
+<div><b>۳۵٫۷٪ و ۳۶٫۵٪</b><span>مواجهه حالت پایه</span></div>
+<div><b>λ = μ = κ = ۱</b><span>وزن‌ها، پیش از اجرا ثبت شدند</span></div>
+<div><b>۵۸</b><span>عددی که عامل هر صبح می‌بیند</span></div>
+<div><b>۸۰۰ هزار گام</b><span>آموزش، حدود ۲۲۰۰ سال؛ ۳ بذر</span></div>
+<div><b>۳۰ دوره</b><span>ارزیابی هر سیاست</span></div>
+<div><b>۴٫۹٪ و ۲٫۷٪</b><span>برتری عامل در دو انتقال</span></div>
+<div><b>۴٫۲٪ و ۳٫۹٪</b><span>برتری روی همان سال (تنها گزارش)</span></div>
+</div>
+</section>
+
+<!-- ============================================================ glossary -->
+<section id="gloss">
+<h2>۱۳. واژه‌نامه کامل ۳-۴-۱۴</h2>
+<table>
+<tr><th>فارسی</th><th>انگلیسی</th><th>یک خط</th></tr>
+<tr><td>شبیه‌ساز سیاست</td><td class="en">Policy simulator</td><td>تهران مجازی ۲۲ منطقه‌ای برای سنجش سیاست‌ها</td></tr>
+<tr><td>دوره / گام</td><td class="en">Episode / Step</td><td>یک سال / یک روز</td></tr>
+<tr><td>انتقال زمانی</td><td class="en">Temporal transfer</td><td>آموزش روی یک سال، آزمون روی سال دیگر</td></tr>
+<tr><td>کالیبراسیون</td><td class="en">Calibration</td><td>تنظیم عدد مدل تا با مرجع بخواند</td></tr>
+<tr><td>ضریب انتشار مؤثر</td><td class="en">Effective emission factor</td><td>۳۲۳ گرم CO₂ بر کیلومتر–وسیله</td></tr>
+<tr><td>کیلومتر–وسیله</td><td class="en">VKT</td><td>جمع کیلومترهای رانده‌شده</td></tr>
+<tr><td>اهرم سیاستی</td><td class="en">Policy lever</td><td>ابزاری که سیاست‌گذار تنظیم می‌کند</td></tr>
+<tr><td>محدودیت ورود</td><td class="en">Access restriction</td><td>r، سهم سفرهای ورودی که حذف می‌شود</td></tr>
+<tr><td>بودجه محدودیت</td><td class="en">Restriction budget</td><td>۳۰ روز در سال</td></tr>
+<tr><td>تغییر وسیله</td><td class="en">Mode shift</td><td>سفر با حمل‌ونقل همگانی به‌جای خودرو</td></tr>
+<tr><td>سفر انجام‌نشده</td><td class="en">Suppressed trip</td><td>سفری که اصلا انجام نمی‌شود</td></tr>
+<tr><td>نویز لگ‌نرمال</td><td class="en">Log-normal noise</td><td>نوسان تصادفی روزانه تقاضا</td></tr>
+<tr><td>توزیع مثلثی</td><td class="en">Triangular distribution</td><td>توزیعی با کمینه، محتمل‌ترین و بیشینه</td></tr>
+<tr><td>زمان جریان آزاد</td><td class="en">Free-flow time</td><td>زمان سفر در خیابان خلوت</td></tr>
+<tr><td>کشش تاخیر</td><td class="en">Delay elasticity</td><td>η؛ درصد تغییر تاخیر با یک درصد تغییر خودرو</td></tr>
+<tr><td>نفر–ساعت</td><td class="en">Person-hours</td><td>جمع ساعت‌های سفر همه مردم</td></tr>
+<tr><td>سرعت درب‌به‌درب</td><td class="en">Door-to-door speed</td><td>سرعت کل سفر، با پیاده‌روی و انتظار</td></tr>
+<tr><td>مواجهه جمعیت</td><td class="en">Population exposure (PEX)</td><td>سهم جمعیت ساکن در کانون‌ها</td></tr>
+<tr><td>کانون آلودگی</td><td class="en">Hotspot</td><td>۱۰٪ سلول‌های آلوده‌تر</td></tr>
+<tr><td>مدل با وزن‌های ثابت</td><td class="en">Frozen model</td><td>مدل پرسش دوم که دیگر آموزش نمی‌بیند</td></tr>
+<tr><td>تقریب‌گر خطی</td><td class="en">Linear surrogate</td><td>نسخه سریع مدل گراف</td></tr>
+<tr><td>جمع‌پذیری</td><td class="en">Additivity</td><td>اثر دو منطقه = جمع اثر هر کدام</td></tr>
+<tr><td>پاداش / بازده</td><td class="en">Reward / Return</td><td>نمره روز / جمع نمره‌های سال</td></tr>
+<tr><td>شدت آلودگی</td><td class="en">Pollution severity (s)</td><td>NO₂ امروز ÷ میانگین سال</td></tr>
+<tr><td>پیش‌ثبت</td><td class="en">Pre-registration</td><td>ثبت تصمیم‌ها پیش از دیدن نتیجه</td></tr>
+<tr><td>یادگیری سیاست باقی‌مانده</td><td class="en">Residual policy learning</td><td>عامل تنها اصلاح قاعده پایه را می‌آموزد</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ code -->
+<section id="code">
+<h2>۱۴. نام‌های کد برای جستجو</h2>
+<p>این نام‌ها را در مخزن جستجو کن. لازم نیست کد را بخوانی؛ تنها بدان هر چیز کجاست.</p>
+<table>
+<tr><th>موضوع</th><th>فایل</th><th>نام</th></tr>
+<tr><td>شبیه‌ساز (محیط)</td><td><code>src/tehran_carbon/rl/env.py</code></td><td><code>CarbonPolicyEnv</code></td></tr>
+<tr><td>آغاز دوره، قرعه پارامترها</td><td>همان</td><td><code>reset</code></td></tr>
+<tr><td>یک روز</td><td>همان</td><td><code>step</code></td></tr>
+<tr><td>از کنش به r</td><td>همان</td><td><code>levers</code></td></tr>
+<tr><td>مصرف بودجه</td><td>همان</td><td><code>_restriction_used</code></td></tr>
+<tr><td>CO₂، زمان، مواجهه، پاداش</td><td>همان</td><td><code>outcome</code></td></tr>
+<tr><td>۵۸ عدد مشاهده</td><td>همان</td><td><code>_obs</code></td></tr>
+<tr><td>مواجهه و تقریب‌گر</td><td>همان</td><td><code>Exposure</code></td></tr>
+<tr><td>عامل باقی‌مانده</td><td>همان</td><td><code>ResidualEnv</code></td></tr>
+<tr><td>قیمت بودجه در آموزش</td><td>همان</td><td><code>BudgetShaping</code></td></tr>
+<tr><td>شهر، کالیبراسیون، کیلومتر–وسیله</td><td><code>src/tehran_carbon/rl/city.py</code></td><td><code>CityTransport</code>، <code>from_config</code>، <code>vkt_by_district</code></td></tr>
+<tr><td>کشش تاخیر</td><td>همان</td><td><code>time_ratio</code></td></tr>
+<tr><td>سیاست‌های ایستا و عامل</td><td><code>src/tehran_carbon/rl/policies.py</code></td><td><code>StaticPolicy</code>، <code>ResidualPolicy</code>، <code>residual_action</code></td></tr>
+<tr><td>همه عددهای جدول (۳-۶)</td><td><code>configs/config.yaml</code></td><td><code>occupancy</code>، <code>transit_speed_kmh</code>، <code>shift</code>، <code>delay_elasticity</code>، <code>demand_noise_sd</code>، <code>restriction_budget_days</code></td></tr>
+<tr><td>مدل گراف درون شبیه‌ساز</td><td>همان</td><td><code>rq2d_gat_wind_v1</code>، <code>perturbation: 0.7</code></td></tr>
+<tr><td>وزن‌ها و قاعده حکم</td><td><code>docs/preregistration_rq3.md</code>، <code>docs/preregistration_rq3_daily.md</code></td><td>Main weights</td></tr>
+<tr><td>نتیجه‌های اجرای نهایی</td><td><code>runs/20261203-105445_rq3_daily_residual_v1_5782ec</code></td><td><code>metrics.json</code>، <code>preds/returns_*.npz</code></td></tr>
+<tr><td>پرسش و پاسخ کامل</td><td><code>docs/defense/defense_qa_fa.md</code></td><td>بخش‌های ۳ تا ۱۴</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ quiz -->
+<section id="quiz">
+<h2>۱۵. خودآزمایی (اول بلند جواب بده، بعد باز کن)</h2>
+<details><summary>۱. «یک روز بودجه» دقیقا یعنی چه؟</summary><div class="ans">یک روز محدودیت ۳۰ درصدی در همه ۲۲ منطقه. محدودیت کمتر، کسری از یک روز است: میانگین r در ۲۲ منطقه ÷ ۰٫۳.</div></details>
+<details><summary>۲. چرا ۳۲۳ گرم از CO₂ یک خودرو (حدود ۲۱۶ گرم) بیشتر است؟</summary><div class="ans">چون ماتریس سفر تنها حدود ۵۸٪ سوخت سبک را در بر دارد و CO₂ بقیه ترافیک روی کیلومترهای ماتریس پخش شده است. ضریب کالیبراسیون است، نه اندازه‌گیری.</div></details>
+<details><summary>۳. کدام پارامترها تنها بر زمان سفر اثر دارند، نه بر CO₂؟</summary><div class="ans">η، سرعت ۱۵ کیلومتر بر ساعت و ضریب سرنشین. φ بر هر دو اثر دارد.</div></details>
+<details><summary>۴. چرا زمان سفر انجام‌نشده زیان است؟ ضریب ۲ یعنی چه؟</summary><div class="ans">اگر صفر بود، منع کامل خودرو بهترین زمان سفر را می‌داشت. زمان پایه این سفرها در T₁ دو بار و در T₀ یک بار می‌آید؛ پس در ΔT هر سفر انجام‌نشده یک بار زمان پایه‌اش زیان است.</div></details>
+<details><summary>۵. تقریب‌گر خطی چند بار مدل کامل را برای هر روز اجرا کرد و خطایش چقدر است؟</summary><div class="ans">۲۳ بار (۱ حالت پایه + ۲۲ منطقه با ۳۰٪ کاهش). خطای نسبی حدود ۱۸٪ در ۱۴۰۲ و ۱۶٪ در ۱۴۰۳، روی ۲۰ سناریوی تصادفی.</div></details>
+<details><summary>۶. چرا آستانه کانون ثابت است؟</summary><div class="ans">اگر با هر سیاست دوباره حساب می‌شد، همیشه ۱۰٪ سلول‌ها کانون بودند و هیچ سیاستی مواجهه را کم نمی‌کرد.</div></details>
+<details><summary>۷. برتری عامل از کدام جزء پاداش آمد و چرا؟</summary><div class="ans">از مواجهه. تنها این جزء در شدت آلودگی روز (s) ضرب می‌شود. عامل بودجه را به روزهای آلوده برد و پخش بودجه تا پایان سال را هم آموخت. CO₂ عامل و قاعده پایه تقریبا یکی بود.</div></details>
+<details><summary>۸. کدام آزمون معتبرترین است و نتیجه‌اش چیست؟</summary><div class="ans">انتقال ۱۴۰۲ به ۱۴۰۳، چون ۱۴۰۳ نه در آموزش و نه در تنظیم نقشی نداشت. برتری ۴٫۹٪، بیشتر از ۴٫۲٪ همان سال.</div></details>
+<details><summary>۹. چرا وزن‌ها یک‌اند؟</summary><div class="ans">پیش از اجرا ثبت شدند تا پس از دیدن نتیجه به سود عامل تنظیم نشوند؛ برابر یک یعنی هیچ پیامدی مهم‌تر فرض نشد.</div></details>
+<details><summary>۱۰. عامل چه چیزهایی را نمی‌بیند؟</summary><div class="ans">پارامترهای رفتاری را مستقیم (تنها پیامد دیروز را) و شدت آلودگی s را (تنها هوا، فصل و پیش‌بینی پایه مدل را).</div></details>
+<details><summary>۱۱. «مقدار مرکزی» در جدول (۳-۶) یعنی میانگین؟</summary><div class="ans">نه، محتمل‌ترین مقدار (نوک مثلث). میانگین η حدود ۱٫۸ است.</div></details>
+<details><summary>۱۲. اهرم اتوبوس کجا به کار رفت؟</summary><div class="ans">تنها در نسخه ماهانه (پیوست ب)، چون خدمات اتوبوس روزبه‌روز تغییر نمی‌کند. پنج سطر پایین جدول (۳-۶) و جزء انرژی پاداش مال همین نسخه‌اند.</div></details>
+
+<h3>پیش از خواب، این‌ها را بلند بگو</h3>
+<ul class="check">
+<li>حلقه یک روز شبیه‌ساز را در پنج گام.</li>
+<li>کسر کالیبراسیون و چرا ۳۲۳.</li>
+<li>یک روز بودجه و روز ۳۳۰.</li>
+<li>سه دسته سفر و زیان سفر انجام‌نشده.</li>
+<li>زنجیره مواجهه و تقریب‌گر.</li>
+<li>چهار جزء پاداش و نقش s.</li>
+<li>چهار آزمون و ۴٫۹٪.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
