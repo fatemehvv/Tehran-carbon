@@ -764,16 +764,15 @@ SP  - 278-287
 ER  - 
 
 TY  - JOUR
-TI  - Continuous residual reinforcement learning for traffic signal control optimization
-AU  - Aslani, M.
-AU  - Seipel, S.
-AU  - Wiering, M.
-PY  - 2018
-T2  - Canadian Journal of Civil Engineering
-VL  - 45
-IS  - 8
-SP  - 690-702
-DO  - 10.1139/cjce-2017-0408
+TI  - Traffic expertise meets residual RL: Knowledge-informed model-based residual reinforcement learning for CAV trajectory control
+AU  - Sheng, Z.
+AU  - Huang, Z.
+AU  - Chen, S.
+PY  - 2024
+T2  - Communications in Transportation Research
+VL  - 4
+SP  - 100142
+DO  - 10.1016/j.commtr.2024.100142
 ER  - 
 
 TY  - GEN

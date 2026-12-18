@@ -405,9 +405,9 @@
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [139]
 - شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [52]
 
-**[60]** M. Aslani, S. Seipel, and M. Wiering, "Continuous residual reinforcement learning for traffic signal control optimization," Canadian Journal of Civil Engineering, vol. 45, no. 8, pp. 690–702, 2018, doi: 10.1139/cjce-2017-0408.
+**[60]** Z. Sheng, Z. Huang, and S. Chen, "Traffic expertise meets residual RL: Knowledge-informed model-based residual reinforcement learning for CAV trajectory control," Communications in Transportation Research, vol. 4, 100142, 2024, doi: 10.1016/j.commtr.2024.100142.
 - کجا: ۲-۳-۹، ۲-۴
-- چرا: یادگیری تقویتی باقی‌مانده در کنترل چراغ راهنمایی؛ ادعای «یادگیری باقی‌مانده در حمل‌ونقل» را محدود می‌کند. د۱۴۶.
+- چرا: یادگیری تقویتی باقی‌مانده در حمل‌ونقل: عامل کنترل مسیر خودروی خودران بر یک مدل سنتی رانندگی بنا می‌شود و از صفر نمی‌آموزد. جای اسلانی و همکاران (۲۰۱۸) را گرفت، چون «residual» در آن مقاله گرادیان باقی‌مانده بِرد (Baird) است، نه یادگیری سیاست باقی‌مانده. د۱۸۱ (ادعای متن از چکیده).
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [140]
 - شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [53]
 

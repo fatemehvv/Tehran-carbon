@@ -54,7 +54,7 @@ def arrow(p, q, color=INK2, dashed=False, rad=0.0, lw=1.0):
 # column titles
 ax.text(86, 93, "ورودی", ha="center", va="center", fontsize=8.5, color=INK2, weight="bold")
 ax.text(50, 93, "گام‌های مدل", ha="center", va="center", fontsize=8.5, color=INK2, weight="bold")
-ax.text(13, 93, "واسنجی", ha="center", va="center", fontsize=8.5, color=INK2, weight="bold")
+ax.text(13, 93, "کالیبراسیون", ha="center", va="center", fontsize=8.5, color=INK2, weight="bold")
 
 STEPS = [
     ("۱. تولید و جذب سفر", "سفرهای روزانه ساکنان هر منطقه"),
