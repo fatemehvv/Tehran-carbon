@@ -4,7 +4,8 @@
     python3 draw_daily_loop.py <font dir> <out.png>
 
 <font dir> holds Vazirmatn-*.ttf and, for the final figure, the B Nazanin .ttf (request d153). Without B Nazanin a
-draft is drawn in Vazirmatn. Palette of request d151, layout of the author's sketch (sketch_from_author.png).
+draft is drawn in Vazirmatn. Palette of request d151 as in figures (3-1) and (3-3): blue for the steps of the day, grey for the two
+branches, mustard for the outcomes and the reward; layout of the author's sketch (sketch_from_author.png).
 Numbers follow 3-4-14, table (3-6) and src/tehran_carbon/rl/env.py.
 """
 import sys
@@ -22,8 +23,6 @@ for _f in Path(FONT).glob("Vazirmatn-*.ttf"):
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#8a8984"
 BLUE, BLUE_L = "#0a7396", "#e3f0f5"
 ORANGE, ORANGE_L = "#e0a526", "#fbf3df"
-RED, RED_L = "#b84a62", "#f6e4e8"
-TEAL, TEAL_L = "#3fa79c", "#e2f2f0"
 GRAY_L = "#f2f1ed"
 plt.rcParams.update({"font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "text.color": INK,
                      "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white"})
@@ -65,7 +64,7 @@ STEPS = [
     (91, "۲. کنش: یک عدد c میان −۱ و +۱",
      "محدودیت مناطق ۲، ۳ و ۶ = ۲۰٪ × (۱ + ۰٫۵c)، یعنی ۱۰ تا ۳۰ درصد", BLUE_L, BLUE),
     (78, "۳. بودجه کم می‌شود",
-     "مصرف امروز = میانگین r در ۲۲ منطقه ÷ ۰٫۳ (روز)؛ کل سال ۳۰ روز", ORANGE_L, ORANGE),
+     "مصرف امروز = میانگین r در ۲۲ منطقه ÷ ۰٫۳ (روز)؛ کل سال ۳۰ روز", BLUE_L, BLUE),
 ]
 for y, t, s, fc, ec in STEPS:
     box(CX, y, W, H, t, s, fc=fc, ec=ec)
@@ -73,14 +72,14 @@ for (y0, *_), (y1, *_) in zip(STEPS[:-1], STEPS[1:]):
     arrow((CX, y0 - H / 2 - 0.5), (CX, y1 + H / 2 + 0.5), color=BLUE, lw=1.3)
 
 Y4 = 66
-box(CX, Y4, W, 8.5, "۴. سفرهای خودرویی ورودی حذف‌شده", "خودروهای مانده خیابان خلوت‌تری دارند (کشش تاخیر η)")
+box(CX, Y4, W, 8.5, "۴. سفرهای خودرویی ورودی حذف‌شده", "خودروهای مانده خیابان خلوت‌تری دارند (کشش تاخیر η)", fc=BLUE_L, ec=BLUE)
 arrow((CX, 78 - H / 2 - 0.5), (CX, Y4 + 4.25 + 0.5), color=BLUE, lw=1.3)
 
 YS = 53
 box(CX + 16, YS, 30, 9.5, "سهم φ: به حمل‌ونقل همگانی", "درب‌به‌درب ۱۵ کیلومتر بر ساعت",
-    fc=TEAL_L, ec=TEAL, size=8.0, tcolor="#24695f")
+    size=8.0)
 box(CX - 16, YS, 30, 9.5, "سهم ۱ − φ: سفر انجام نمی‌شود", "بی CO₂، ولی زمان پایه‌اش زیان است",
-    fc=RED_L, ec=RED, size=8.0, tcolor=RED)
+    size=8.0)
 arrow((CX + 10, Y4 - 4.25 - 0.4), (CX + 16, YS + 4.75 + 0.5))
 arrow((CX - 10, Y4 - 4.25 - 0.4), (CX - 16, YS + 4.75 + 0.5))
 
@@ -91,7 +90,7 @@ OUTS = [(CX + 31, "مواجهه جمعیت (PEX)",
         (CX - 31, "CO₂", "کیلومتر حذف‌شده ×\nضریب انتشار مؤثر\n(۳۲۳ و ۳۲۸ گرم)")]
 for x, t, s in OUTS:
     ax.add_patch(FancyBboxPatch((x - WO / 2, YO - HO / 2), WO, HO, boxstyle="round,pad=0.4,rounding_size=1.6",
-                                fc="white", ec=BLUE, lw=0.9, zorder=2))
+                                fc="white", ec=ORANGE, lw=0.9, zorder=2))
     ax.text(x, YO + HO * 0.33, t, ha="center", va="center", fontsize=8.0, weight="bold", zorder=3)
     ax.text(x, YO - HO * 0.12, s, ha="center", va="center", fontsize=6.8, color=INK2, zorder=3, linespacing=1.3)
 arrow((CX - 16, YS - 4.75 - 0.4), (CX - 4, YO + HO / 2 + 0.6), color=MUTED)
