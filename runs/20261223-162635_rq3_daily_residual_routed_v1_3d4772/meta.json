@@ -1,0 +1,73 @@
+{
+  "run_id": "20261223-162635_rq3_daily_residual_routed_v1_3d4772",
+  "experiment": "rq3_daily_residual_routed_v1",
+  "variant": {},
+  "variant_label": "",
+  "rq": "RQ3",
+  "kind": "rl",
+  "version": 1,
+  "overrides": {},
+  "config_hash": "3d47725a5215",
+  "data_hash": "28cf11a524cf",
+  "git": {
+    "commit": "b7e3a2a",
+    "branch": "claude/wizardly-brown-53jtio",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0",
+      "torch_geometric": "2.8.1",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2"
+    }
+  },
+  "started": "2026-12-23 16:26:35",
+  "status": "done",
+  "finished": "2026-12-23 17:07:17",
+  "duration_s": 2442.5,
+  "summary": {
+    "1402to1402": {
+      "rl": 26.9276,
+      "none": -0.0,
+      "uniform": 13.7346,
+      "winter": 15.8492,
+      "hotspot": 16.8629,
+      "calm": 14.6383,
+      "hotkm": 27.336
+    },
+    "1402to1403": {
+      "rl": 26.8229,
+      "none": -0.0,
+      "uniform": 13.5574,
+      "winter": 15.0809,
+      "hotspot": 17.2506,
+      "calm": 14.4589,
+      "hotkm": 26.7984
+    },
+    "1403to1402": {
+      "rl": 27.5685,
+      "none": -0.0,
+      "uniform": 13.7346,
+      "winter": 15.5391,
+      "hotspot": 16.8409,
+      "calm": 14.6383,
+      "hotkm": 26.7222
+    },
+    "1403to1403": {
+      "rl": 28.9575,
+      "none": -0.0,
+      "uniform": 13.5574,
+      "winter": 15.2747,
+      "hotspot": 17.4444,
+      "calm": 14.4589,
+      "hotkm": 27.5143
+    }
+  }
+}
