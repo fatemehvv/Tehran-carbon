@@ -72,8 +72,8 @@ for x, t, s in BR:
 
 # the two networks
 XM, XD, W = 74, 26, 44          # monthly on the right (read first), daily on the left
-ax.text(XM, 86.5, "مدل ماهانه (پرسش دوم)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
-ax.text(XD, 86.5, "مدل روزانه (شبیه‌ساز)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.text(XM, 86.5, "طرح ماهانه (بخش ۳-۴-۱۱)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.text(XD, 86.5, "طرح روزانه (بخش ۳-۴-۱۲)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
 ax.plot([50, 50], [10, 86], color="#d9d8d3", lw=0.8, zorder=0)
 
 MONTHLY = [
