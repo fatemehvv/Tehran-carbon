@@ -590,6 +590,8 @@ experiments:
       road_grid: {file: "rq1_frozen/{year}/L2/L2_grid_1km_{year}.csv", cell: cell_id, column: road_transport}
       links: {file: "rq1_frozen/{year}/L2/L2_road_links_{year}.csv", district: district_id, free_speed: vff,
               volume: vol_peak, length: len_km}           # free-flow speed of each district (VKT-weighted)
+      km_split: halves                           # trip km to the districts: halves (origin / destination) or routed
+      routes: {day_speed: v_day, nodes: 10, seed: 0}   # routed only: fastest paths on the links (request d199)
       district_speeds: {file: "rq1_frozen/{year}/L2/L2_traffic_speed_check.csv", speed: reported_peak_kmh}
       city: {file: traffic/city_transport_by_year.csv, year: year_sh, trips_M: total_intracity_person_trips_M,
              speed: network_speed_kmh, bus_share: share_bus}
@@ -691,6 +693,15 @@ experiments:
       smoke:
         agent: {timesteps: 7300}
         evaluation: {episodes: 1, tune_episodes: 1}
+  # Sensitivity check of the final design (request d199, rule logged before the run): trip km split along the fastest
+  # path of the RQ1 road links instead of half to the origin and half to the destination; everything else as
+  # rq3_daily_residual_v1 (same seeds, tuning, budget price rule and evaluation episodes).
+  rq3_daily_residual_routed_v1:
+    rq: RQ3
+    kind: rl
+    description: as rq3_daily_residual_v1 with trip km split along routes (d199 sensitivity check)
+    inherits: rq3_daily_residual_v1
+    rl: {km_split: routed}
   rq3_lambda_v1:
     rq: RQ3
     description: secondary - trade-off curve over the travel-time weight (1 agent seed)
