@@ -114,7 +114,7 @@ def fig_inventory():
             ax.text(hi + 0.3, p, fa(v, 1), va="center", fontsize=7.5, color=INK2)
     ax.set_yticks(y0, [sec[s] for s in labels])
     fa_ticks(ax, "x")
-    ax.set_xlabel("میلیون تن CO₂ در سال (مقدار مرکزی؛ میله‌ها: بازه ۵ تا ۹۵ درصد مونت‌کارلو)")
+    ax.set_xlabel("میلیون تن CO₂ در سال (میله‌ها: بازه عدم قطعیت ۹۰ درصد)")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right")
     save(fig, "fa_inventory")
