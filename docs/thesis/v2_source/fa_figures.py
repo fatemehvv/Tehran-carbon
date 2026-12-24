@@ -191,19 +191,19 @@ def fig_receptive():
 
 
 def fig_comparisons():
-    """Every PR-AUC comparison of questions 1 and 2 with its 95 % interval (replaces the 'decision rule' forest)."""
+    """PR-AUC comparisons of questions 1 and 2 with their 95 % intervals. The 1404 comparison of question 1 (H1c in
+    t05_hypotheses.csv) is not drawn: the thesis reports 1404 for question 2 only (requests d257 and d261)."""
     t = read("t05_hypotheses")
-    t = t[t.ci_low.notna() & t.hypothesis.isin(["H1", "H1c", "H2", "H2c", "H2c_robust", "H2b"])]
+    t = t[t.ci_low.notna() & t.hypothesis.isin(["H1", "H2", "H2c", "H2c_robust", "H2b"])]
     lab = {("H1", "cv_1402"): "همجوشی سه حوزه در برابر بهترین تک‌حوزه، ۱۴۰۲",
            ("H1", "cv_1403"): "همجوشی سه حوزه در برابر بهترین تک‌حوزه، ۱۴۰۳",
-           ("H1c", "cv_1404"): "همجوشی سه حوزه در برابر فقط انرژی، ۱۴۰۴",
            ("H2", "cv_1402"): "شبکه گراف در برابر بهترین مدل سنتی، ۱۴۰۲",
            ("H2", "cv_1403"): "شبکه گراف در برابر بهترین مدل سنتی، ۱۴۰۳",
-           ("H2c", "cv_1404"): "شبکه گراف در برابر جنگل تصادفی با وقفه مکانی، ۱۴۰۴",
+           ("H2c", "cv_1404"): "شبکه گراف در برابر رقیب از پیش تعیین‌شده، ۱۴۰۴",
            ("H2c_robust", "cv_1404"): "شبکه گراف در برابر بهترین مدل سنتی ۱۴۰۴ (افزوده پس از نتایج)",
            ("H2b", "cv_1402"): "شبکه گراف روزانه با باد در برابر بهترین مدل سنتی، ۱۴۰۲",
            ("H2b", "cv_1403"): "شبکه گراف روزانه با باد در برابر بهترین مدل سنتی، ۱۴۰۳"}
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.4))
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.1))
     y0 = np.arange(len(t))[::-1]
     above, incl = SERIES[2], MUTED
     for yy, r in zip(y0, t.itertuples()):                 # filled or hollow point: readable in grayscale too
@@ -216,11 +216,11 @@ def fig_comparisons():
     ax.axvline(0, color=INK2, lw=1)
     ax.set_yticks(y0, [lab[(r.hypothesis, r.test)] for r in t.itertuples()])
     fa_ticks(ax, "x", 2)
-    ax.set_xlabel("اختلاف سطح زیر منحنی دقت–بازیابی: مدل پیشنهادی منهای گزینه مقایسه (بازه ۹۵ درصد)")
+    ax.set_xlabel("اختلاف امتیاز: مدل پیشنهادی منهای رقیب (بازه ۹۵ درصد)")
     ax.grid(axis="y", visible=False)
     ax.legend([Line2D([], [], color=above, marker="o", lw=2),
                Line2D([], [], color=incl, marker="o", mfc="white", mew=1.5, lw=2)],
-              ["بازه کاملاً بالای صفر", "بازه شامل صفر"], loc="upper center", bbox_to_anchor=(0.35, -0.17), ncol=2)
+              ["بازه کاملاً بالای صفر", "بازه شامل صفر"], loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2)
     save(fig, "fa_comparisons")
 
 
