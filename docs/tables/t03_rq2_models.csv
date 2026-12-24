@@ -7,3 +7,5 @@ MLP (no graph),0.474,0.447,
 GBM (own cell),0.477,0.499,0.508
 OLS (own cell),0.486,0.475,0.509
 Physical operator,0.345,0.351,0.359
+GAT,0.826,0.768,
+GCN,0.74,0.834,

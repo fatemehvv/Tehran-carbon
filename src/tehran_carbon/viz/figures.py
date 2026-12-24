@@ -182,7 +182,9 @@ class ThesisFigures:
             ("MLP (no graph)", "rq2_mlp_v2", None),
             ("GBM (own cell)", "rq2_base_gbm_v1", "c1404_base_gbm_v1"),
             ("OLS (own cell)", "rq2_base_ols_v1", "c1404_base_ols_v1"),
-            ("Physical operator", "rq2_base_forward_v1", "c1404_base_forward_v1")]
+            ("Physical operator", "rq2_base_forward_v1", "c1404_base_forward_v1"),
+            ("GAT", "rq2_gat_v2", None),      # development years only (table of 4-2-5)
+            ("GCN", "rq2_gcn_v2", None)]
         rows = []
         for label, dev, conf in models:
             r = dict(model=label, **{y: self.pr_auc(dev, "cv", y) for y in YEARS})

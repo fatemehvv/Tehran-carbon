@@ -136,35 +136,38 @@ def fig_ablation():
         for i in range(len(combos)):
             for j in range(3):
                 v = M[k, i, j]
-                ax.text(j, i, fa(v, 3), ha="center", va="center", fontsize=7.5, color="white" if v > 0.7 else INK)
+                ax.text(j, i, fa(v, 3), ha="center", va="center", fontsize=7.5, color="white" if round(v, 3) >= 0.68 else INK)   # d241
         ax.set_xticks(range(3), ["زودهنگام", "دیرهنگام", "دروازه‌ای"])
         ax.set_yticks(range(len(combos)), [" + ".join(name[p] for p in c.split("+")) for c in combos])
         ax.grid(False)
         ax.set_title(f"{fa(YEARS[k])} (اعتبارسنجی بلوکی)", loc="center")
     cb = fig.colorbar(im, ax=axes, shrink=0.8, pad=0.02)
-    cb.set_label("سطح زیر منحنی دقت–بازیابی (حدس تصادفی = ۰٫۱۰)")
+    cb.set_label("امتیاز: سطح زیر منحنی دقت–بازیابی (حدس تصادفی = ۰٫۱۰)")
     cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, p: fa(v, 2)))
     save(fig, "fa_ablation")
 
 
 # ---------------------------------------------------------------------------------------------- RQ2
 def fig_models():
-    t = read("t03_rq2_models")
-    lab = ["شبکه گراف (سه لایه؛ ۱۴۰۴: پنج لایه)", "جنگل تصادفی با وقفه مکانی", "تقویت گرادیانی با وقفه مکانی",
-           "حداقل مربعات با وقفه مکانی", "پرسپترون چندلایه (بدون گراف)", "تقویت گرادیانی (خود سلول)",
-           "حداقل مربعات (خود سلول)", "عملگر فیزیکی پیشرو"]
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.0))
+    """Request d250: the three graph networks, the three traditional models with neighbourhood means and the network
+    without a graph, 1402 and 1403 only (the 1404 scores are in a table of 4-2-7)."""
+    lab = {"GNN (SAGE; 3 layers, 1404: 5)": "شبکه گراف سه‌لایه (مدل اصلی)", "GAT": "شبکه توجه گراف",
+           "GCN": "شبکه کانولوشنی گراف", "SLX-GBM": "تقویت گرادیانی با وقفه مکانی",
+           "SLX-OLS": "حداقل مربعات با وقفه مکانی", "SLX-RF": "جنگل تصادفی با وقفه مکانی",
+           "MLP (no graph)": "پرسپترون چندلایه (بدون گراف)"}
+    t = read("t03_rq2_models").set_index("model").loc[list(lab)]
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.7))
     y0 = np.arange(len(t))[::-1]
     ax.axvline(0.10, color=MUTED, lw=1, ls="--")
     ax.text(0.108, y0[0] + 0.25, "حدس تصادفی", fontsize=7, color=MUTED)
-    for i, (col, nm) in enumerate([("1402", "۱۴۰۲ (توسعه)"), ("1403", "۱۴۰۳ (توسعه)"), ("1404", "۱۴۰۴ (سال کنارگذاشته)")]):
-        ax.plot(t[col], y0, "os^"[i], ms=6, color=SERIES[i], label=nm, mec="white", mew=1)   # a shape per year (grayscale)
-    ax.set_yticks(y0, lab)
+    for i, col in enumerate(["1402", "1403"]):
+        ax.plot(t[col], y0, "os"[i], ms=6, color=SERIES[i], label=fa(col), mec="white", mew=1)   # a shape per year (grayscale)
+    ax.set_yticks(y0, list(lab.values()))
     ax.set_xlim(0, 0.9)
     fa_ticks(ax, "x")
-    ax.set_xlabel("سطح زیر منحنی دقت–بازیابی نقشه کانون (۱۰ درصد بالای NO₂؛ اعتبارسنجی بلوکی)")
+    ax.set_xlabel("امتیاز: سطح زیر منحنی دقت–بازیابی (اعتبارسنجی بلوکی)")
     ax.grid(axis="y", visible=False)
-    ax.legend(loc="lower right")
+    ax.legend(loc="center left", bbox_to_anchor=(0.16, 0.5))
     save(fig, "fa_models")
 
 
