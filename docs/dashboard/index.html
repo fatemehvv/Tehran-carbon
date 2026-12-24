@@ -174,7 +174,6 @@
     <div class="q"><span>کِی؟</span><div class="seg" id="q-when"></div><div class="hint" id="h-when"></div></div>
     <div class="q" id="row-r"><span>چقدر سخت؟</span><div class="seg" id="q-r"></div><div class="hint">درصد خودروهای شخصی که در روزهای محدودیت نباید وارد شوند</div></div>
     <div class="q" id="row-k"><span>چند منطقه؟</span><div class="seg" id="q-k"></div></div>
-    <div class="q" id="row-below"><span>کدام روزها کم‌باد حساب شوند؟</span><div class="seg" id="q-below"></div></div>
     <p class="legendline"><span class="star">★</span>گزینه‌ای که شبیه‌سازی بهترین تشخیص داد · گزینه‌های خط‌چین آزموده نشده‌اند</p>
     <p id="yours"></p>
     <div class="effects" id="effects"></div>
@@ -228,10 +227,9 @@
   const D = window.DASHBOARD, TRANSFER = "1402-1403", TEST = "1403";
   const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
   const WHERE = [["all", "همه شهر"], ["traffic", "مناطق پرترافیک"], ["polluted", "مناطق آلوده"]];
-  const WHEN = [["daily", "هر روز"], ["winter", "فقط زمستان (آبان تا بهمن)"], ["calm", "فقط روزهای کم‌باد"], ["smart", "هوشمند: روزهای آلوده بیشتر"]];
-  const FAM = { "all|daily": "uniform", "all|winter": "winter", "all|calm": "calm", "traffic|daily": "hotkm", "traffic|smart": "rl", "polluted|daily": "hotspot" };
-  const BELOW = { "-1": "فقط آرام‌ترین روزها", "-0.5": "روزهای آرام", "0": "هر روز که باد کمتر از میانگین است" };
-  const NAME = { uniform: "همه شهر، هر روز", winter: "همه شهر، فقط زمستان", calm: "همه شهر، فقط روزهای کم‌باد",
+  const WHEN = [["daily", "هر روز"], ["winter", "فقط زمستان (آبان تا بهمن)"], ["smart", "هوشمند: روزهای آلوده بیشتر"]];
+  const FAM = { "all|daily": "uniform", "all|winter": "winter", "traffic|daily": "hotkm", "traffic|smart": "rl", "polluted|daily": "hotspot" };
+  const NAME = { uniform: "همه شهر، هر روز", winter: "همه شهر، فقط زمستان",
                  hotkm: "مناطق پرترافیک، هر روز", rl: "مناطق پرترافیک، هوشمند", hotspot: "مناطق آلوده، هر روز", none: "بدون محدودیت" };
   const tip = document.getElementById("tip");
 
@@ -263,22 +261,22 @@
   function hideTip() { tip.style.display = "none"; }
 
   // ------------------------------------------------------------------ state
-  const state = { where: "traffic", when: "smart", r: null, k: null, below: null };
+  const state = { where: "traffic", when: "smart", r: null, k: null };
   const famOf = () => FAM[state.where + "|" + state.when];
   function defaults() {
     const t = tuned(famOf()).params;
-    state.r = t.r; state.k = t.k; state.below = t.below;
+    state.r = t.r; state.k = t.k;
   }
   function current() {
     return byFam(famOf()).filter(p => {
       const q = p.params;
-      return (q.r === undefined || q.r === state.r) && (q.k === undefined || q.k === state.k) && (q.below === undefined || q.below === state.below);
+      return (q.r === undefined || q.r === state.r) && (q.k === undefined || q.k === state.k);
     })[0];
   }
   function selectPolicy(p) {
     const f = fam(p);
     for (const k in FAM) if (FAM[k] === f) { const s = k.split("|"); state.where = s[0]; state.when = s[1]; }
-    state.r = p.params.r; state.k = p.params.k; state.below = p.params.below;
+    state.r = p.params.r; state.k = p.params.k;
     render();
   }
 
@@ -360,13 +358,11 @@
     document.getElementById("h-when").textContent = state.when === "smart"
       ? "برنامه هوشمند با پیش‌بینی باد و دمای روز و فصل، شدت محدودیت هر روز را خودش کم یا زیاد می‌کند؛ محدودیت فردا را می‌شود عصر امروز اعلام کرد."
       : state.where === "traffic" ? "برای مناطق پرترافیک گزینه «هوشمند» هم هست." : "زمان‌بندی‌های خط‌چین برای این مکان آزموده نشده‌اند.";
-    const rs = uniq(ps.map(p => p.params.r)), ks = uniq(ps.map(p => p.params.k)), bs = uniq(ps.map(p => p.params.below));
+    const rs = uniq(ps.map(p => p.params.r)), ks = uniq(ps.map(p => p.params.k));
     document.getElementById("row-r").hidden = !rs.length;
     document.getElementById("row-k").hidden = !ks.length;
-    document.getElementById("row-below").hidden = !bs.length;
     seg("q-r", rs.map(v => [v, pct(v)]), state.r, v => { state.r = v; render(); }, t.r);
     seg("q-k", ks.map(v => [v, nf(v) + " منطقه"]), state.k, v => { state.k = v; render(); }, t.k);
-    seg("q-below", bs.map(v => [v, BELOW[String(v)] || nf(v, 1)]), state.below, v => { state.below = v; render(); }, t.below);
   }
   function sentence(p) {
     const f = fam(p), q = p.params, ds = districts(p);
@@ -374,7 +370,6 @@
     if (f === "rl") return "ورود خودروی شخصی " + where + " محدود می‌شود؛ شدت آن هر روز فرق می‌کند: روزهای پاک کمتر، روزهای آلوده بیشتر.";
     const how = "ورود " + pct(q.r) + " خودروهای شخصی " + where + " ممنوع می‌شود";
     if (f === "winter") return how + "، فقط از آبان تا بهمن.";
-    if (f === "calm") return how + "، فقط در روزهایی که باد ضعیف است (" + BELOW[String(q.below)] + ").";
     return how + "، هر روز تا وقتی سقف سالانه پر نشده است.";
   }
 
@@ -462,7 +457,7 @@
 
   // ------------------------------------------------------------------ comparison
   function table(p) {
-    const rows = ["rl", "hotkm", "hotspot", "uniform", "winter", "calm"].map(tuned);
+    const rows = ["rl", "hotkm", "hotspot", "uniform", "winter"].map(tuned);
     if (rows.indexOf(p) < 0 && p !== NONE) rows.push(p);
     rows.sort((a, b) => b.co2_kt - a.co2_kt);
     const cmax = Math.max(...rows.map(q => q.co2_kt));

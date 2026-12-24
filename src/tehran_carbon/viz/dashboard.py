@@ -27,6 +27,7 @@ from .figures import ThesisFigures
 
 TRANSFERS = [("1402", "1403"), ("1403", "1402")]
 RUN = "rq3_daily_residual_v1"            # the final RQ3 experiment: static grid and residual agent, same episodes
+DROP = ("calm",)                        # the low-wind rule is not in the thesis (requests d205, d227)
 PATH = ROOT / "docs" / "dashboard" / "data.js"
 
 
@@ -38,8 +39,6 @@ def _params(name: str) -> dict:
         out["r"] = float(p["r"])
     if "k" in p:
         out["k"] = int(p["k"])
-    if "below" in p:
-        out["below"] = float(p["below"])
     return out
 
 
@@ -65,7 +64,7 @@ class DashboardData:
             rl = z["families"] == "rl"
             assert rl.sum() == 3, "three agent seeds"
             entries = [(str(n), str(fam), z["returns"][i], z["components"][i], z["actions"][i], None)
-                       for i, (n, fam) in enumerate(zip(z["names"], z["families"])) if fam != "rl"]
+                       for i, (n, fam) in enumerate(zip(z["names"], z["families"])) if fam not in ("rl", *DROP)]
             # the agent: per-episode mean over seeds (paired episodes), as in the thesis scorecard; then every seed
             entries.append(("rl", "rl", z["returns"][rl].mean(0), z["components"][rl].mean(0), z["actions"][rl].mean(0), -1))
             entries += [(str(z["names"][i]), "rl", z["returns"][i], z["components"][i], z["actions"][i], s)
