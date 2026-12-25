@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Appendix P, deep learning and graph networks (d333-d335; main thesis only). apply_appendix_t.py uses build() for appendix T.
+"""Appendix P, deep learning and graph networks (d333-d335; main thesis only). apply_appendix_t.py and apply_appendix_c.py use build().
 
     python apply_appendix_p.py <unpacked docx dir>
 
@@ -30,7 +30,7 @@ P = dict(letter="پ", text="appendix_p_text.md", toc_after="پیوست ب:",
 # ------------------------------------------------------------------ LaTeX -> Office Math
 SYM = {"phi": "ϕ", "eta": "η", "lambda": "λ", "epsilon": "ϵ", "alpha": "α", "rho": "ρ", "delta": "δ", "Delta": "Δ",
        "partial": "∂", "times": "×", "in": "∈", "cup": "∪", "dots": "…", "top": "⊤", "quad": "\u2003", "qquad": "\u2003\u2003",
-       "sim": "∼", "pi": "π", "theta": "θ", "gamma": "γ", "le": "≤", "ge": "≥", "tau": "τ", "approx": "≈",
+       "sim": "∼", "pi": "π", "theta": "θ", "gamma": "γ", "le": "≤", "ge": "≥", "tau": "τ", "approx": "≈", "to": "→",
        "nabla": "∇", "Phi": "Φ", "pm": "±", "mu": "μ", "sigma": "σ", "beta": "β", ",": "\u2009", ";": "\u2005", "{": "{", "}": "}", "%": "%"}
 ACC = {"hat": "̂", "bar": "̅", "tilde": "̃"}
 TOK = re.compile(r"\\[A-Za-z]+|\\.|[{}^_&]|\s+|[0-9.]+|.")
@@ -201,6 +201,7 @@ def build(folder, ap):
     h2 = next(p for p in E if ptext(p).startswith("پیوست ب:") and "Heading2" in p)
     h3 = next(p for p in E if ptext(p).startswith("۳-۴-۱۷-") and "Heading3" in p)
     eqt = next(p for p in E if "<m:oMath>" in p and ptext(p).strip() == "(۴-۳)")
+    bullet = re.search(r"<w:pPr>.*?</w:pPr>", next(p for p in E if ptext(p).startswith("ساختمان: گاز خانگی")), re.S).group(0)
     sect = E.index(h2)
     end = next(k for k in range(sect, len(E)) if "<w:sectPr" in E[k])
     rels = D / "word/_rels/document.xml.rels"
@@ -222,6 +223,9 @@ def build(folder, ap):
 
     out, neq, nfig = [], 0, 0
     text = (HERE.parent / ap["text"]).read_text(encoding="utf-8")
+    notes = dict(re.findall(r"^\[\^(\d+)\]: (.*)$", text, re.M))           # [^n] -> a footnote
+    text = re.sub(r"^\[\^\d+\]: .*$", "", text, flags=re.M)
+    text = re.sub(r"\[\^(\d+)\]", lambda m: "{FN:" + notes[m.group(1)] + "}", text)
     blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
     skip = False
     for b in blocks:
@@ -263,6 +267,8 @@ def build(folder, ap):
                  f'<w:bookmarkEnd w:id="{bid}"/></w:p>')
             bid += 1
             out += [q, c]
+        elif b.startswith("- "):
+            out += [body_para(bullet, k[2:], d) for k in b.split("\n")]
         else:
             out.append(body_para(PPR, re.sub(r" \[(?=[۰-۹])", NB + "[", b), d))
     rels.write_text(rx, encoding="utf-8")
@@ -291,6 +297,7 @@ def build(folder, ap):
     assert d.x.count(last) == 1
     d.x = d.x.replace(last, last + add)
     (D / "word/document.xml").write_text(d.x, encoding="utf-8")
+    d.fnx.write_text(d.fx, encoding="utf-8")
     print("relations", neq, "figures", nfig, "headings", len(toc), "paragraphs", len(out))
 
 
