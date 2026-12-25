@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Appendix T, reinforcement learning and policy simulation (d336; main thesis only), after appendix P.
+"""Appendix ث (ت before d339), reinforcement learning and policy simulation (d336; main thesis only), after appendix P.
 
     python apply_appendix_t.py <unpacked docx dir>
 
@@ -10,9 +10,9 @@ import sys
 
 from apply_appendix_p import build
 
-T = dict(letter="ت", text="appendix_t_text.md", toc_after="پ-۶-",
-         after_1_11="پیوست پ مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.",
-         add_1_11=" پیوست ت مفاهیم یادگیری تقویتی و شبیه‌سازی سیاست را تعریف می‌کند.",
+T = dict(letter="ث", text="appendix_t_text.md", toc_after="ت-۶-",
+         after_1_11="پیوست ت مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.",
+         add_1_11=" پیوست ث مفاهیم یادگیری تقویتی و شبیه‌سازی سیاست را تعریف می‌کند.",
          shrink={1: .8, 3: .95, 4: .9, 5: .9})
 
 if __name__ == "__main__":

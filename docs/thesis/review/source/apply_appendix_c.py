@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Appendix ث, carbon footprint and emission estimate (d337), after appendix T, and scope 3 in 1-10 (d338); main thesis only.
+"""Appendix پ, carbon footprint and emission estimate (d337; first of the three new appendices since d339), and scope 3 in 1-10 (d338); main thesis only.
 
     python apply_appendix_c.py <unpacked docx dir>
 
@@ -12,9 +12,9 @@ from pathlib import Path
 
 from apply_appendix_p import build
 
-C = dict(letter="ث", text="appendix_c_text.md", toc_after="ت-۶-",
-         after_1_11="پیوست ت مفاهیم یادگیری تقویتی و شبیه‌سازی سیاست را تعریف می‌کند.",
-         add_1_11=" پیوست ث مفاهیم ردپای کربن و برآورد انتشار را تعریف می‌کند.",
+C = dict(letter="پ", text="appendix_c_text.md", toc_after="پیوست ب:",
+         after_1_11="پیوست ب نسخه پیشین عامل یادگیری تقویتی را می‌آورد.",
+         add_1_11=" پیوست پ مفاهیم ردپای کربن و برآورد انتشار را تعریف می‌کند.",
          shrink={1: .85, 2: .8, 3: .95})
 SCOPE3 = ("و انتشار نهفته در کالاها و خدمات مصرفی (دامنه سه)",
           "و دیگر انتشارهایی که بیرون از شهر، در نتیجه فعالیت‌های درون آن رخ می‌دهند (دامنه سه)")

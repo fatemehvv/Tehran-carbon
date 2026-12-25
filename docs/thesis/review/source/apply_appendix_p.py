@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Appendix P, deep learning and graph networks (d333-d335; main thesis only). apply_appendix_t.py and apply_appendix_c.py use build().
+"""Appendix ت (پ before d339), deep learning and graph networks (d333-d335; main thesis only). apply_appendix_t.py and apply_appendix_c.py use build().
 
     python apply_appendix_p.py <unpacked docx dir>
 
-Reads review/appendix_p_text.md (the approved text) and writes it after appendix B: headings, paragraphs, numbered relations
+Reads review/appendix_p_text.md (the approved text) and writes it at the end of the appendices: headings, paragraphs, numbered relations
 (LaTeX of the text -> Word equations, `tex()` knows only the commands used there), figures with captions (from
 source/fig_appendix_p), table-of-contents entries, and the sentence about the appendix in 1-11.
+Order since d339: apply_appendix_c.py, apply_appendix_p.py, apply_appendix_t.py.
 Run tocfix_v2.py structure, preview_docx.py and tocfix_v2.py pages afterwards.
 """
 import re
@@ -22,9 +23,9 @@ from docxutil import body_elems, esc, fa, ptext  # noqa: E402
 NB = "\u00a0"
 PPR = '<w:pPr><w:rPr><w:rtl/><w:lang w:bidi="fa-IR"/></w:rPr></w:pPr>'
 CTRL = '<m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr>'
-P = dict(letter="پ", text="appendix_p_text.md", toc_after="پیوست ب:",
-         after_1_11="پیوست ب نسخه پیشین عامل یادگیری تقویتی را می‌آورد.",
-         add_1_11=" پیوست پ مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.",
+P = dict(letter="ت", text="appendix_p_text.md", toc_after="پ-۳-",
+         after_1_11="پیوست پ مفاهیم ردپای کربن و برآورد انتشار را تعریف می‌کند.",
+         add_1_11=" پیوست ت مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.",
          shrink={1: .76, 3: .84})          # tall figures: smaller, so that no page is left half empty
 
 # ------------------------------------------------------------------ LaTeX -> Office Math
