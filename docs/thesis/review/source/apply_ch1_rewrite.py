@@ -110,7 +110,51 @@ SWAPS = {
         ("داشبوردی که نتایج ۲۹ سیاست را برای سال ۱۴۰۳ به‌صورت تعاملی نشان می‌دهد (بخش ۴-۳-۵).",
          "داشبوردی ساخته شد که نتایج ۲۹ سیاست را برای سال ۱۴۰۳ به‌صورت تعاملی نشان می‌دهد."),
     ],
+    "۱-۵": [  # d327: 1-5, 1-6 and one sentence of 1-3; the labels go to a line of their own (split_labels)
+        ("قاعده قضاوت درباره برتری هر مدل هم پیش از دیدن نتایج نوشته شده است.",
+         "شرط پذیرش برتری هر مدل هم پیش از دیدن نتایج نوشته شده است."),
+        ("کنار هر فرضیه صورت آزمون‌پذیر آن آمده است. قاعده تصمیم هر صورت آزمون‌پذیر پیش از دیدن نتایج نوشته شد (بخش ۳-۴-۱۸).",
+         "زیر هر فرضیه، صورت آزمون‌پذیر آن آمده است. شرط تایید هر فرضیه پیش از دیدن نتایج نوشته شد."),
+        ("سه شیوه همجوشی روی هفت ترکیب حوزه‌ها، با پیش‌بینی کانون‌های احتراق در مکان‌ها و سال‌های ندیده، سنجیده شدند.",
+         "سه شیوه همجوشی با هفت ترکیب از سه حوزه داده آزموده شدند. معیار، پیش‌بینی کانون‌های احتراق در مکان‌ها و سال‌هایی بود "
+         "که در آموزش دیده نشده بودند."),
+        ("نقاط داغ از راه کانون‌های ستون NO₂ ماهواره‌ای شناسایی و مدل‌های گراف با بهترین مدل‌های سنتی مکانی مقایسه شدند؛ در یک "
+         "بررسی تکمیلی، شعاع دید دو گروه هم برابر شد.",
+         "نقاط داغ از راه کانون‌های ستون NO₂ ماهواره‌ای شناسایی شدند و مدل‌های گراف با بهترین مدل‌های سنتی مکانی مقایسه شدند. در "
+         "یک بررسی تکمیلی، شعاع دید دو گروه برابر شد تا نقش آن جدا سنجیده شود."),
+        ("محدودیت روزانه ورود خودروی شخصی به ۲۲ منطقه با بودجه سالانه روزهای محدودیت، در یک شبیه‌ساز با یادگیری تقویتی طراحی و "
+         "با سیاست‌های ایستای تنظیم‌شده مقایسه شد.",
+         "محدودیت روزانه ورود خودروی شخصی به ۲۲ منطقه، با بودجه سالانه روزهای محدودیت، در یک شبیه‌ساز با یادگیری تقویتی طراحی "
+         "شد. نتیجه با سیاست‌های ایستای تنظیم‌شده مقایسه شد."),
+        ("سیاست‌ها با شبیه‌سازی پیش از اجرا رتبه‌بندی، ریسک انتخاب آن‌ها سنجیده و با ابزارهای موجود تهران پیوند داده شدند.",
+         "سیاست‌ها با شبیه‌سازی پیش از اجرا رتبه‌بندی شدند و ریسک انتخاب آن‌ها سنجیده شد. سپس یافته‌ها به ابزارهای موجود تهران "
+         "پیوند داده شدند."),
+    ],
 }
+LABELS = ["در این پژوهش:", "صورت آزمون‌پذیر:", "شیوه پاسخ:"]
+NOTE_PPR = ('<w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>'
+            '<w:spacing w:before="0" w:after="0"/><w:ind w:left="360" w:firstLine="0"/><w:contextualSpacing w:val="0"/>'
+            '<w:rPr><w:rtl/><w:lang w:bidi="fa-IR"/></w:rPr></w:pPr>')
+
+
+def split_labels(x):
+    """«در این پژوهش:» and the like start a paragraph of their own under the approved text, without a bullet"""
+    done = 0
+    for lab in LABELS:
+        for m in list(re.finditer(rf'<w:r>(?:(?!</w:r>).)*?<w:t[^>]*>{lab}</w:t></w:r>', x, re.S))[::-1]:
+            before = x[:m.start()]
+            k = before.rindex("</w:t>")  # the space at the end of the approved text goes
+            before = before[:k].rstrip(" ") + before[k:]
+            assert before.endswith("</w:r>")
+            p = before.rindex("<w:p>")  # the approved text sits close to its note, and the next item further away
+            head = before[p:].replace('</w:numPr><w:rPr>', '</w:numPr><w:spacing w:before="200" w:after="40"/>'
+                                      '<w:contextualSpacing w:val="0"/><w:rPr>', 1)
+            assert head != before[p:]
+            before = before[:p] + head
+            x = before + "</w:p><w:p>" + NOTE_PPR + x[m.start():]
+            done += 1
+    print("labels on their own line:", done)
+    return x
 
 
 def main(folder, section):
@@ -128,6 +172,8 @@ def main(folder, section):
         para = body_para(PPR, new.replace(" [", NB + "["), d) if new else ""
         d.x = d.x[:m.start()] + para + d.x[m.end():]
         print("replaced:" if new else "deleted:", L.ptext(m.group(0))[:50])
+    if section == "۱-۵":
+        d.x = split_labels(d.x)
     renumber_notes(d)
     (Path(folder) / "word/document.xml").write_text(d.x, encoding="utf-8")
     (Path(folder) / "word/footnotes.xml").write_text(d.fx, encoding="utf-8")
