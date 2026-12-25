@@ -8,6 +8,7 @@
 - **متن پایان‌نامه:** `docs/thesis/thesis_v2_chapters_1-5.docx`
 - **شکل‌ها و جدول‌ها:** `docs/figures` و `docs/tables`
 - **داشبورد تصمیم‌یار:** `docs/dashboard/index.html`
+- **نمای کلی پایان‌نامه و صفحه‌های یادگیری:** `docs/defense/overview.html`
 
 | پرسش | موضوع | طرح و پیش‌ثبت | حکم نهایی |
 |---|---|---|---|
