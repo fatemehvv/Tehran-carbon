@@ -4,8 +4,8 @@
     python3 draw_appendix_p.py <font dir> <out dir>
 
 <font dir> holds the B Nazanin .ttf (request d153) and Vazirmatn-*.ttf. Colours of the figures of chapters 3 and 4: blue for
-the network, mustard for the output, crimson for the emphasis, grey for the input. The worked numbers are those of the text of
-the appendix (appendix_p_text.md). Figures 2 and 5 are schematic. Figure 6 is the real validation design: the blocks of
+the network, mustard for the output, crimson for the emphasis, grey for the input. General definitions, no worked numbers
+(author, d335). Figures 2 and 5 are schematic. Figure 6 draws the split on the study area: the blocks of
 src/tehran_carbon/data/splits.py (22 km, buffer 2 km) on the label domain of draw_study_area.py (OSM county boundaries, so the
 domain differs from the thesis's own by a few cells at the edge; no count is printed).
 """
@@ -29,7 +29,7 @@ BLUE, BLUE_L, ORANGE, ORANGE_L = "#0a7396", "#e3f0f5", "#e0a526", "#fbf3df"
 RED, RED_L, GRAY_L = "#b84a62", "#f8e6ea", "#f2f1ed"
 W = 6.3
 plt.rcParams.update({"font.size": 8.5, "text.color": INK, "savefig.dpi": 300, "savefig.bbox": "tight",
-                     "savefig.pad_inches": 0.04, "figure.facecolor": "white"})
+                     "savefig.pad_inches": 0.04, "mathtext.fontset": "stix", "figure.facecolor": "white"})
 sys.path.insert(0, str(HERE.parents[3] / "v2_source"))
 import fa_font  # noqa: E402
 fa_font.setup(FONT)
@@ -102,16 +102,15 @@ def mlp():
         label(ax, x, 33.5, t, 8, INK)
     ax.plot([2, 98], [29.5, 29.5], color=LINE, lw=.8)
     label(ax, 98, 26.3, "ب) محاسبه درون یک نورون", 9, INK, ha="right", weight="bold")
-    for y, v, w in ((18.5, "۲", "وزن ۰٫۵"), (6.5, "۳", "وزن ۰٫۲")):
+    for y, v, w in ((18.5, "$x_1$", "$w_1$"), (6.5, "$x_2$", "$w_2$")):
         node(ax, 88, y, 3, GRAY_L, MUTED, v, 9.5)
         between(ax, (88, y), (59, 12.5), 3, 6.2, color=MUTED)
-        label(ax, 75, y + (.9 if y > 12 else -.9), w, 7.8, INK)
-    box(ax, 57, 12.5, 15, 9.5, "جمع وزن‌دار\nو اریبی ۰٫۱", weight="normal", size=7.8)
+        label(ax, 75, y + (.9 if y > 12 else -.9), w, 10, INK)
+    box(ax, 57, 12.5, 15, 9.5, "جمع وزن‌دار\nو اریبی", weight="normal", size=7.8)
     arrow(ax, (49, 12.5), (39.3, 12.5))
-    label(ax, 44, 15.2, "۱٫۷", 8.8, INK)
-    box(ax, 32, 12.5, 13.6, 9.5, "تابع\nSiLU", weight="normal", size=7.8)
+    box(ax, 32, 12.5, 13.6, 9.5, "تابع\nفعال‌سازی", weight="normal", size=7.8)
     arrow(ax, (24.7, 12.5), (16.8, 12.5))
-    node(ax, 12, 12.5, 4.1, ORANGE_L, ORANGE, "۱٫۴۴", 8.8)
+    node(ax, 12, 12.5, 4.1, ORANGE_L, ORANGE, "$y$", 10)
     label(ax, 88, 1.4, "ورودی‌ها", 7.8)
     label(ax, 12, 5.6, "خروجی", 7.8)
     save(fig, 1, "mlp")
@@ -150,7 +149,7 @@ def overfitting():
 # ------------------------------------------------------------------------------------------ 3: early, late, gated fusion
 def fusion():
     fig, ax = canvas(83)
-    names = ["ترافیک", "انرژی", "آلودگی", "زمینه"]
+    names = ["داده ۱", "داده ۲", "داده ۳", "داده ۴"]
     for x in (33.3, 66.7):
         ax.plot([x, x], [1, 82], color=LINE, lw=.8)
     P = [("زودهنگام", 83.6), ("دیرهنگام", 50), ("دروازه‌ای", 16.4)]
@@ -175,7 +174,7 @@ def fusion():
         arrow(ax, (x, 53.3), (x, 46.7))
         box(ax, x, 43, 7, 6.4, "پیش‌بینی", ORANGE_L, ORANGE, 6.5, "normal")
         arrow(ax, (x, 39.3), (x * .55 + c * .45, 29.8))
-    box(ax, c, 24.6, 30, 9.4, "میانگین وزنی\nوزن یکسان برای همه سلول‌ها", RED_L, RED, 7.3, "normal")
+    box(ax, c, 24.6, 30, 9.4, "میانگین وزنی\nوزن یکسان برای همه نمونه‌ها", RED_L, RED, 7.3, "normal")
     arrow(ax, (c, 19.4), (c, 10.7))
     # gated
     c = P[2][1]
@@ -185,8 +184,8 @@ def fusion():
         box(ax, x, 57, 7, 6.4, "رمزگذار", weight="normal", size=6.5)
         w = (.53, .20, .20, .07)[k]
         arrow(ax, (x, 53.3), (x * .55 + c * .45, 39.8), lw=.7 + 4.2 * w, head=7 + 7 * w)
-        label(ax, x + (1.6 if k < 2 else -1.6), 49.5, fa(f"{w:.2f}"), 6.8, INK, ha="left" if k < 2 else "right")
-    box(ax, c, 34.6, 30, 9.4, "دروازه (سافت‌مکس)\nوزن جدا برای هر سلول و ماه", RED_L, RED, 7.3, "normal")
+        label(ax, x + (1.6 if k < 2 else -1.6), 49.5, f"$a_{k + 1}$", 8.5, INK, ha="left" if k < 2 else "right")
+    box(ax, c, 34.6, 30, 9.4, "دروازه (سافت‌مکس)\nوزن جدا برای هر نمونه", RED_L, RED, 7.3, "normal")
     arrow(ax, (c, 29.4), (c, 24.4))
     box(ax, c, 20.6, 30, 7, "نمایش ترکیب‌شده", weight="normal", size=7.6)
     arrow(ax, (c, 16.7), (c, 10.7))
@@ -197,36 +196,33 @@ def fusion():
 
 # ------------------------------------------------------------------------------------------ 4: message passing
 def aggregation():
-    fig, ax = canvas(56)
-    ax.plot([44.5, 44.5], [1, 55], color=LINE, lw=.8)
-    label(ax, 98, 53, "الف) یک لایه گراف", 9, INK, ha="right", weight="bold")
-    c = (74, 32)
-    for ang, v in ((68, "۴"), (0, "۶"), (-68, "۸")):
-        q = (c[0] + 15 * np.cos(np.radians(ang)), c[1] + 14 * np.sin(np.radians(ang)))
-        node(ax, *q, 3.2, t=v, size=10)
-        between(ax, q, c, 3.2, 4, lw=1.4)
-    node(ax, *c, 4, ORANGE_L, ORANGE, "۲", 11, 1.5, "bold")
-    node(ax, 52, 32, 4, ORANGE, ORANGE, "۴", 11, 1.5, "bold")
-    between(ax, c, (52, 32), 4, 4, color=INK2, lw=1.3)
-    label(ax, 52, 25.2, "مقدار تازه", 7.8)
-    box(ax, 72, 7.6, 51, 11.6, "میانگین همسایه‌ها: ۶\nنیمی از ۲ و نیمی از ۶ می‌شود ۴", "white", LINE, 7.9, "normal")
-    # (b) the 24 neighbours: eight directions at 1, 3 and 9 cells
-    label(ax, 42, 53, "ب) همسایه‌های یک سلول", 9, INK, ha="right", weight="bold")
-    s, x0, y0 = 1.92, 3.2, 12.2
-    col = {1: BLUE, 3: ORANGE, 9: RED}
-    for i in range(19):
-        for j in range(19):
-            dy, dx = i - 9, j - 9
-            d = max(abs(dy), abs(dx))
-            hit = d in col and (dy == 0 or dx == 0 or abs(dx) == abs(dy))
-            ax.add_patch(Rectangle((x0 + j * s, y0 + i * s), s, s, fc=INK if d == 0 else col[d] if hit else GRAY_L,
-                                   ec="white", lw=.7, zorder=2))
-    for k, (d, t) in enumerate(((1, "۱ سلول"), (3, "۳ سلول"), (9, "۹ سلول"))):
-        x = 38.6 - 12.6 * k
-        ax.add_patch(Rectangle((x - 1, 6.6), 2, 2, fc=col[d], ec="none"))
-        label(ax, x - 1.8, 7.5, t, 7.6, INK, ha="right")
-    ax.add_patch(Rectangle((37.6, 1.8), 2, 2, fc=INK, ec="none"))
-    label(ax, 36.8, 2.7, "سلول موردنظر", 7.6, INK, ha="right")
+    fig, ax = canvas(50)
+    ax.plot([47, 47], [1, 49], color=LINE, lw=.8)
+    label(ax, 98, 47, "الف) یک لایه گراف", 9, INK, ha="right", weight="bold")
+    c = (78, 22)
+    for ang, v in ((68, "$h_1$"), (0, "$h_2$"), (-68, "$h_3$")):
+        q = (c[0] + 16 * np.cos(np.radians(ang)), c[1] + 15 * np.sin(np.radians(ang)))
+        node(ax, *q, 3.3, t=v, size=10)
+        between(ax, q, c, 3.3, 4, lw=1.4)
+    node(ax, *c, 4, ORANGE_L, ORANGE, "$h_i$", 11, 1.5)
+    node(ax, 54, 22, 4, ORANGE, ORANGE, "$h'_i$", 11, 1.5)
+    between(ax, c, (54, 22), 4, 4, color=INK2, lw=1.3)
+    label(ax, 66, 27, "خلاصه کردن", 7.8, INK)
+    label(ax, 66, 17, "و ترکیب", 7.8, INK)
+    label(ax, 54, 14.6, "نمایش تازه", 7.8)
+    label(ax, 74.5, 14.6, "گره", 7.8)
+    label(ax, 96.5, 28, "همسایه‌ها", 7.8)
+    # (b) receptive field: cells reached by one and two layers when every cell is linked to the eight around it
+    label(ax, 44.5, 47, "ب) شعاع دید", 9, INK, ha="right", weight="bold")
+    s, x0, y0 = 3.9, 5.5, 8.6
+    for i in range(8 + 1):
+        for j in range(8 + 1):
+            d = max(abs(i - 4), abs(j - 4))
+            f = {0: INK, 1: BLUE, 2: "#8dc3d6"}.get(d, GRAY_L)
+            ax.add_patch(Rectangle((x0 + j * s, y0 + i * s), s, s, fc=f, ec="white", lw=1, zorder=2))
+    for x, f, t in ((43.5, INK, "گره"), (34, BLUE, "با یک لایه"), (18, "#8dc3d6", "با دو لایه")):
+        ax.add_patch(Rectangle((x - 2, 3.4), 2, 2, fc=f, ec="none"))
+        label(ax, x - 2.8, 4.3, t, 7.8, INK, ha="right")
     save(fig, 4, "aggregation")
 
 
@@ -248,8 +244,6 @@ def attention():
             n = np.array([-u[1], u[0]]) * (3.1 if a in (90, 234, 18) else -3.1)
             label(ax, *(c + 9.8 * u + n), fa(f"{v:.2f}"), 7.8, INK)
         node(ax, *c, 3.9, ORANGE_L, ORANGE, lw=1.5)
-    arrow(ax, (2, 45), (9.5, 41.6), INK2, 1.6, 10)
-    label(ax, 3.4, 40.6, "باد", 8.2, INK)
     save(fig, 5, "attention")
 
 
@@ -292,7 +286,7 @@ def blocks():
     rnd[dom] = np.where(np.random.default_rng(1).random(dom.sum()) < te.sum() / dom.sum(), 3, 1)
     r0, r1, c0, c1 = rr.min() * ky, (rr.max() + 1) * ky, cc.min() * kx, (cc.max() + 1) * kx
     cm = ListedColormap(["white", "#a6cddd", ORANGE, RED])
-    for ax, m, t in ((axs[1], rnd, "الف) تقسیم تصادفی"), (axs[0], cl, "ب) تقسیم بلوکی این پژوهش")):
+    for ax, m, t in ((axs[1], rnd, "الف) تقسیم تصادفی"), (axs[0], cl, "ب) تقسیم بلوکی")):
         ax.imshow(m, extent=ext, cmap=cm, vmin=0, vmax=3, interpolation="nearest")
         ax.set_xlim(c0 - 1.5, c1 + 1.5)
         ax.set_ylim(r1 + 1.5, r0 - 1.5)
@@ -309,7 +303,7 @@ def blocks():
     axs[1].text(c1 - 11, r1 - 4.2, "۲۰ کیلومتر", ha="center", va="bottom", fontsize=7.3)
     fig.subplots_adjust(0, .13, 1, .9, .04)
     X = [.97, .72, .43]
-    for x, c, t in zip(X, ("#a6cddd", RED, ORANGE), ("سلول آموزش", "سلول آزمون", "حذف‌شده (تا ۲ کیلومتر)")):
+    for x, c, t in zip(X, ("#a6cddd", RED, ORANGE), ("سلول آموزش", "سلول آزمون", "حاشیه حذف‌شده")):
         fig.patches.append(Rectangle((x - .017, .035), .017, .038, transform=fig.transFigure, fc=c, ec=MUTED, lw=.5))
         fig.text(x - .025, .054, t, ha="right", va="center", fontsize=8)
     save(fig, 6, "block_cv")

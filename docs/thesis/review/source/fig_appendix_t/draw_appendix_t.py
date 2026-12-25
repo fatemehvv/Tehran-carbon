@@ -3,17 +3,13 @@
 
     python3 draw_appendix_t.py <font dir> <out dir>
 
-Same fonts, colours and helpers as appendix P (fig_appendix_p/draw_appendix_p.py). Figure 2: the assumed ranges of
-configs/config.yaml (rq3_policy_v1, behaviour). Figure 3: the clipped objective of PPO with epsilon 0.2. Figure 5: the worked
-example of the text (illustrative rewards, the real budget price of 1402). Figure 6: the 30 evaluation episodes of
-rq3_daily_residual_v1, transfer 1402 -> 1403 (agent = mean of its three seeds, as in the thesis).
+Same fonts, colours and helpers as appendix P (fig_appendix_p/draw_appendix_p.py). General definitions only, no numbers or data of
+this study (author, d335): figures 4, 5 and 6 are schematic; figure 3 uses epsilon 0.2.
 """
-import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-REPO = HERE.parents[5]
 src = (HERE.parents[1] / "fig_appendix_p" / "draw_appendix_p.py").read_text(encoding="utf-8")
 src = src[:src.index("# ------------------------------------------------------------------------------------------ 1:")]
 __file__ = str(HERE)
@@ -43,67 +39,48 @@ def fticks(ax, xs=None, ys=None, f="{:g}"):
 
 # ------------------------------------------------------------------------------------------ 1: agent and environment
 def loop():
-    fig, ax = canvas(52)
-    box(ax, 50, 44, 38, 13, "", BLUE_L, BLUE)
-    label(ax, 50, 47, "عامل (شبکه سیاست)", 9.5, INK, weight="bold")
-    label(ax, 50, 41.6, "نقش مدیر شهری", 8, INK2)
-    box(ax, 50, 8, 38, 13, "", ORANGE_L, ORANGE)
-    label(ax, 50, 11, "محیط (شبیه‌ساز سیاست)", 9.5, INK, weight="bold")
-    label(ax, 50, 5.6, "۲۲ منطقه تهران، هر گام یک روز", 8, INK2)
-    ax.plot([30.6, 19], [44, 44], color=BLUE, lw=1.6)
-    ax.plot([19, 19], [44, 8], color=BLUE, lw=1.6)
-    arrow(ax, (19, 8), (30.6, 8), BLUE, 1.6, 11)
-    ax.plot([69.4, 81], [5, 5], color=RED, lw=1.6)
-    ax.plot([81, 81], [5, 47], color=RED, lw=1.6)
-    arrow(ax, (81, 47), (69.4, 47), RED, 1.6, 11)
-    ax.plot([69.4, 76], [11, 11], color=INK2, lw=1.6)
-    ax.plot([76, 76], [11, 41], color=INK2, lw=1.6)
-    arrow(ax, (76, 41), (69.4, 41), INK2, 1.6, 11)
-    label(ax, 16.6, 31, "عمل", 9.3, INK, ha="right", weight="bold")
-    label(ax, 16.6, 25.6, "شدت محدودیت", 8, ha="right")
-    label(ax, 16.6, 21.4, "همان روز", 8, ha="right")
-    label(ax, 74, 31, "مشاهده روز بعد", 9.3, INK, ha="right", weight="bold")
-    label(ax, 74, 25.6, "هوا، بودجه باقی‌مانده،", 8, ha="right")
-    label(ax, 74, 21.4, "روز سال، پیامد روز قبل", 8, ha="right")
-    label(ax, 98.5, 31, "پاداش", 9.3, INK, ha="right", weight="bold")
-    label(ax, 98.5, 25.6, "کربن، زمان", 8, ha="right")
-    label(ax, 98.5, 21.4, "سفر، مواجهه", 8, ha="right")
+    fig, ax = canvas(46)
+    box(ax, 50, 39, 34, 11, "عامل", BLUE_L, BLUE, 11)
+    box(ax, 50, 7, 34, 11, "محیط", ORANGE_L, ORANGE, 11)
+    for x, c, ys in ((20, BLUE, (39, 7)), (76, INK2, (10, 36)), (84, RED, (4, 42))):
+        side = 32.4 if x < 50 else 67.6
+        ax.plot([side, x], [ys[0]] * 2, color=c, lw=1.6)
+        ax.plot([x, x], ys, color=c, lw=1.6)
+        arrow(ax, (x, ys[1]), (side, ys[1]), c, 1.6, 11)
+    for x, t, s in ((17.6, "عمل", "Action"), (74, "مشاهده گام بعد", "Observation"), (97.5, "پاداش", "Reward")):
+        label(ax, x, 25.5, t, 9.8, INK, ha="right", weight="bold")
+        label(ax, x, 20, s, 8.3, ha="right")
     save(fig, 1, "loop")
 
 
-# ------------------------------------------------------------------------------------------ 2: simulator assumptions
+# ------------------------------------------------------------------------------------------ 2: triangular distribution, delay
 def assumptions():
-    fig = plt.figure(figsize=(W, 2.7))
-    a, b = fig.add_axes([.63, .17, .365, .68]), fig.add_axes([.075, .17, .4, .68])
-    lo, c, hi = .3, .5, .7
+    fig = plt.figure(figsize=(W, 2.6))
+    a, b = fig.add_axes([.63, .16, .365, .7]), fig.add_axes([.075, .16, .4, .7])
+    lo, c, hi = 0, .42, 1
     a.fill([lo, c, hi], [0, 1, 0], color=BLUE_L, lw=0)
     a.plot([lo, c, hi], [0, 1, 0], color=BLUE, lw=2)
     a.plot([c, c], [0, 1], color=ORANGE, lw=1.4, ls=(0, (4, 3)))
-    for x, y, t in ((lo - .035, .06, "کمترین"), (hi + .035, .06, "بیشترین"), (c, 1.06, "محتمل‌ترین")):
-        a.text(x, y, t, ha="center", va="bottom", fontsize=8)
-    a.set_xlim(.19, .81)
-    a.set_ylim(0, 1.2)
-    fticks(a, [.3, .4, .5, .6, .7])
+    a.set_xlim(-.16, 1.16)
+    a.set_ylim(0, 1.12)
+    a.set_xticks([lo, c, hi], ["کمترین\n(a)", "محتمل‌ترین\n(c)", "بیشترین\n(b)"])
     a.set_yticks([])
-    a.set_xlabel("سهم انتقال به حمل‌ونقل همگانی", fontsize=8.5, color=INK2)
     a.set_ylabel("احتمال", fontsize=8.5, color=INK2)
-    a.set_title("الف) توزیع مثلثی سهم انتقال", fontsize=9, weight="bold", pad=7)
+    a.set_title("الف) توزیع مثلثی", fontsize=9, weight="bold", pad=7)
     x = np.linspace(0, 40, 200)
-    for eta, col, t, dy in ((2.5, RED, "کشش ۲٫۵", 0), (1.7, BLUE, "کشش ۱٫۷", 0), (1.2, ORANGE, "کشش ۱٫۲", 0)):
+    for eta, col, t in ((2.5, RED, "کشش ۲٫۵"), (1.5, BLUE, "کشش ۱٫۵"), (1, MUTED, "کشش ۱")):
         y = 100 * (1 - (1 - x / 100) ** eta)
         b.plot(x, y, color=col, lw=2)
-        b.text(40.8, y[-1] + dy, t, va="center", ha="left", fontsize=8)
-    v = 100 * (1 - .8 ** 1.7)
-    b.plot([20, 20, 0], [0, v, v], color=INK2, lw=.9, ls=(0, (3, 2)))
-    b.plot(20, v, "o", color=BLUE, ms=6, mec="white", mew=1.1, zorder=4)
+        b.text(40.8, y[-1], t, va="center", ha="left", fontsize=8)
     b.set_xlim(0, 40)
     b.set_ylim(0, 80)
-    fticks(b, [0, 10, 20, 30, 40], [0, 20, round(v), 60, 80])
+    fticks(b, [0, 10, 20, 30, 40], [0, 20, 40, 60, 80])
     b.set_xlabel("کاهش ترافیک (درصد)", fontsize=8.5, color=INK2)
     b.set_ylabel("کاهش تاخیر (درصد)", fontsize=8.5, color=INK2)
     b.set_title("ب) اثر کاهش ترافیک بر تاخیر", fontsize=9, weight="bold", pad=7)
     clean(a, False)
     clean(b)
+    a.tick_params(axis="x", colors=INK)
     save(fig, 2, "assumptions")
 
 
@@ -133,95 +110,77 @@ def ppo():
     save(fig, 3, "ppo_clip")
 
 
-# ------------------------------------------------------------------------------------------ 4: residual policy
+# ------------------------------------------------------------------------------------------ 4: residual policy (schematic)
 def residual():
-    fig, ax = canvas(48)
-    box(ax, 83, 38, 32, 15, "", GRAY_L, MUTED)
-    label(ax, 83, 42.2, "قاعده پایه", 9.3, INK, weight="bold")
-    label(ax, 83, 37.2, "کجا: مناطق ۲، ۳ و ۶", 8)
-    label(ax, 83, 33.2, "محدودیت ۲۰ درصد", 8)
-    box(ax, 83, 11, 32, 15, "", BLUE_L, BLUE)
-    label(ax, 83, 15.2, "عامل", 9.3, INK, weight="bold")
-    label(ax, 83, 10.2, "چه روزی و چقدر:", 8)
-    label(ax, 83, 6.2, "یک عدد میان ‎−۱ و ۱", 8)
-    box(ax, 50, 24.5, 20, 13, "", ORANGE_L, ORANGE)
-    label(ax, 50, 27, "محدودیت", 8.8, INK, weight="bold")
-    label(ax, 50, 22.4, "همان روز", 8.8, INK, weight="bold")
-    arrow(ax, (66.5, 36), (60.6, 28.5), MUTED, 1.5, 10)
-    arrow(ax, (66.5, 13), (60.6, 20.5), BLUE, 1.5, 10)
-    x0, y0, w, h = 7, 9, 29, 33
-    for v in (10, 20, 30):
-        y = y0 + h * v / 33
-        ax.plot([x0, x0 + w], [y, y], color=LINE, lw=.7, zorder=1)
-        label(ax, x0 - 1, y, fa(v), 8, ha="right")
-    for k, (v, t, c) in enumerate(((10, "‎−۱", BLUE), (20, "۰", MUTED), (24, "۰٫۴", BLUE), (30, "۱", BLUE))):
-        x = x0 + 4.4 + 6.9 * k
-        ax.add_patch(Rectangle((x - 2.1, y0), 4.2, h * v / 33, fc=c, ec="none", zorder=2))
-        label(ax, x, y0 + h * v / 33 + 1.8, fa(v), 8, INK)
-        label(ax, x, y0 - 2.3, t, 8, INK)
-    ax.plot([x0, x0 + w], [y0, y0], color=MUTED, lw=.9)
-    label(ax, x0 + w / 2, 2.4, "عمل عامل", 8.2)
-    label(ax, x0 + w / 2, 46, "محدودیت روز (درصد)", 8.6, INK, weight="bold")
+    fig, ax = canvas(44)
+    box(ax, 87, 34, 24, 11, "قاعده پایه", GRAY_L, MUTED, 9.3)
+    box(ax, 87, 10, 24, 11, "اصلاح عامل", BLUE_L, BLUE, 9.3)
+    box(ax, 57, 22, 20, 11, "عمل نهایی", ORANGE_L, ORANGE, 9.3)
+    arrow(ax, (74.4, 33), (67.8, 26), MUTED, 1.5, 10)
+    arrow(ax, (74.4, 11), (67.8, 18), BLUE, 1.5, 10)
+    x = np.linspace(4, 42, 300)
+    u = (x - 4) / 38
+    y = 22 + 9.5 * np.sin(2 * np.pi * (1.35 * u + .55)) * (.75 + .25 * np.sin(9 * u))
+    ax.fill_between(x, 22, y, color=BLUE_L, lw=0, zorder=1)
+    ax.plot(x, np.full_like(x, 22), color=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
+    ax.plot(x, y, color=ORANGE, lw=2.2, zorder=3)
+    ax.plot([4, 4, 42], [38, 5, 5], color=MUTED, lw=.9)
+    label(ax, 23, 1.8, "زمان", 8.5)
+    label(ax, 2, 21.5, "عمل", 8.5, rotation=90)
+    for k, (c, t) in enumerate(((MUTED, "قاعده پایه"), (ORANGE, "عمل نهایی"))):
+        ax.plot([40.5 - 19 * k, 37 - 19 * k], [41.5] * 2, color=c, lw=2, ls=(0, (3, 2)) if k == 0 else "-")
+        label(ax, 35.8 - 19 * k, 41.5, t, 8.3, INK, ha="right")
     save(fig, 4, "residual")
 
 
-# ------------------------------------------------------------------------------------------ 5: price of the budget
+# ------------------------------------------------------------------------------------------ 5: price of the budget (schematic)
 def price():
-    fig = plt.figure(figsize=(W * .86, 2.7))
-    ax = fig.add_axes([.09, .1, .9, .78])
-    u = 3 * (.2 / .3) / 22
-    cost = 1.0268 * u
-    for x, s, t in ((1.0, .5, "روز پاک\n(شدت ۰٫۵)"), (0.0, 2.0, "روز آلوده\n(شدت ۲)")):
-        r = .05 + .005 + s * .025
+    fig = plt.figure(figsize=(W * .8, 2.5))
+    ax = fig.add_axes([.02, .1, .96, .88])
+    cost = 1
+    for x, r, t in ((1.0, .68, "روز با سود کم"), (0.0, 1.45, "روز با سود زیاد")):
         for dx, v, c in ((.26, r, BLUE), (0, -cost, MUTED), (-.26, r - cost, RED)):
             ax.bar(x + dx, v, .22, color=c, zorder=2)
-            ax.text(x + dx, v + (.004 if v > 0 else -.004), "\u200e" + fa(f"{v:.4f}" if v == r and s < 1 else f"{v:.3f}").replace("-", "−"), ha="center",
-                    va="bottom" if v > 0 else "top", fontsize=8.3)
-        ax.text(x, .137, t, ha="center", va="center", fontsize=8.8, weight="bold", linespacing=1.3)
+        ax.text(x, 1.78, t, ha="center", va="center", fontsize=9.2, weight="bold")
     ax.axhline(0, color=INK2, lw=.9, zorder=3)
-    ax.plot([.5, .5], [-.118, .15], color=LINE, lw=.8)
+    ax.plot([.5, .5], [-1.1, 1.9], color=LINE, lw=.8)
+    ax.text(1.44, .07, "صفر", ha="right", va="bottom", fontsize=8, color=INK2)
     ax.set_xlim(-.45, 1.45)
-    ax.set_ylim(-.118, .155)
-    fticks(ax, None, [-.1, -.05, 0, .05, .1], "{:.2f}")
-    ax.set_xticks([])
-    ax.set_ylabel("مقدار", fontsize=8.5, color=INK2)
-    clean(ax)
-    ax.spines["bottom"].set_visible(False)
-    for x, c, t in ((.98, BLUE, "پاداش محدودیت"), (.68, MUTED, "هزینه بودجه"), (.42, RED, "پاداش پس از قیمت بودجه")):
-        fig.patches.append(Rectangle((x - .02, .015), .02, .04, transform=fig.transFigure, fc=c, ec="none"))
-        fig.text(x - .03, .034, t, ha="right", va="center", fontsize=8.3)
+    ax.set_ylim(-1.1, 1.95)
+    ax.axis("off")
+    for x, c, t in ((.97, BLUE, "پاداش پیش از قیمت"), (.62, MUTED, "هزینه بودجه"), (.36, RED, "پاداش پس از قیمت")):
+        fig.patches.append(Rectangle((x - .02, .015), .02, .042, transform=fig.transFigure, fc=c, ec="none"))
+        fig.text(x - .03, .035, t, ha="right", va="center", fontsize=8.5)
     save(fig, 5, "budget_price")
 
 
-# ------------------------------------------------------------------------------------------ 6: 30 episodes and CVaR
+# ------------------------------------------------------------------------------------------ 6: VaR and CVaR (schematic)
 def cvar():
-    z = np.load(next((REPO / "runs").glob("*_rq3_daily_residual_v1_*")) / "preds/returns_1402to1403.npz")
-    n, R = list(z["names"]), z["returns"]
-    rl = R[z["families"] == "rl"].mean(0)
-    base = R[next(i for i, x in enumerate(n) if re.match(r"hotkm r=0.2 .*k=3", x))]
-    o = np.argsort(rl)
-    rl, base = rl[o], base[o]
-    m = rl[:3].mean()
-    print("CVaR", m, "VaR", rl[2], "diff", (rl - base).min(), (rl - base).max(), "mean", rl.mean(), base.mean())
-    fig = plt.figure(figsize=(W, 2.9))
-    ax = fig.add_axes([.065, .155, .93, .82])
-    x = np.arange(1, 31)
-    ax.axvspan(.4, 3.5, color=RED_L, alpha=.75, lw=0)
-    ax.vlines(x, base, rl, color=LINE, lw=1.6, zorder=1)
-    ax.plot(x, base, "o", color=ORANGE, ms=5.5, mec="white", mew=.8, zorder=3)
-    ax.plot(x, rl, "o", color=BLUE, ms=5.5, mec="white", mew=.8, zorder=3)
-    ax.plot([.4, 3.5], [m, m], color=RED, lw=2, zorder=2)
-    ax.text(5.2, 24.4, "بخش رنگی: ده درصد بدترین دوره‌ها؛ خط: میانگین بازده عامل در آن‌ها، " + fa(f"{m:.1f}"), ha="left", va="center",
-            fontsize=8.3)
-    ax.set_xlim(.4, 30.6)
-    ax.set_ylim(23.5, 36)
-    fticks(ax, [1, 5, 10, 15, 20, 25, 30], [24, 27, 30, 33, 36])
-    ax.set_xlabel("دوره‌ها، از کمترین تا بیشترین بازده عامل", fontsize=8.5, color=INK2)
-    ax.set_ylabel("بازده", fontsize=8.5, color=INK2)
-    clean(ax)
-    for y, c, t in ((34.9, BLUE, "عامل"), (33.6, ORANGE, "قاعده پایه")):
-        ax.plot(4.7, y, "o", color=c, ms=6)
-        ax.text(5.4, y, t, ha="left", va="center", fontsize=8.5)
+    x = np.linspace(-4.6, 3, 4000)
+    f = np.exp(-x ** 2 / 2) / (1 + np.exp(2.2 * x)) + .55 * np.exp(-(x - .3) ** 2 / .9)      # longer lower tail
+    F = np.cumsum(f) / f.sum()
+    k = int(np.searchsorted(F, .1))
+    var, cv, mean = x[k], (x[:k] * f[:k]).sum() / f[:k].sum(), (x * f).sum() / f.sum()
+    fig = plt.figure(figsize=(W * .85, 2.55))
+    ax = fig.add_axes([.05, .11, .93, .87])
+    ax.fill_between(x, 0, f, color=BLUE_L, lw=0)
+    ax.fill_between(x[:k + 1], 0, f[:k + 1], color=RED_L, lw=0)
+    ax.plot(x, f, color=BLUE, lw=2)
+    top = f.max()
+    for v, c, h, t in ((cv, RED, .56, "CVaR: میانگین ده درصد بدترین"), (var, ORANGE, .82, "VaR: مرز ده درصد بدترین"),
+                       (mean, INK2, 1.08, "میانگین بازده")):
+        ax.plot([v, v], [0, h * top], color=c, lw=1.7, ls=(0, (4, 2)))
+        ax.text(v if v == mean else v - .08, h * top, t, ha="center" if v == mean else "right", va="bottom" if v == mean else "top",
+                fontsize=8.5)
+    ax.annotate("ده درصد بدترین دوره‌ها", (cv - .55, .035 * top), (-3.5, .22 * top), fontsize=8.5, ha="center",
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=.9))
+    ax.set_xlim(-4.6, 2.6)
+    ax.set_ylim(0, 1.3 * top)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("بازده (راست بهتر است)", fontsize=8.5, color=INK2)
+    ax.set_ylabel("احتمال", fontsize=8.5, color=INK2)
+    clean(ax, False)
     save(fig, 6, "cvar")
 
 
