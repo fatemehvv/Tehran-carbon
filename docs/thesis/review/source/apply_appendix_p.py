@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Appendix P, deep learning and graph networks (d333; main thesis only).
+"""Appendix P, deep learning and graph networks (d333-d335; main thesis only). apply_appendix_t.py uses build() for appendix T.
 
     python apply_appendix_p.py <unpacked docx dir>
 
@@ -22,13 +22,16 @@ from docxutil import body_elems, esc, fa, ptext  # noqa: E402
 NB = "\u00a0"
 PPR = '<w:pPr><w:rPr><w:rtl/><w:lang w:bidi="fa-IR"/></w:rPr></w:pPr>'
 CTRL = '<m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr>'
-TITLE_1_11 = "پیوست ب نسخه پیشین عامل یادگیری تقویتی را می‌آورد."
-SHRINK = {1: .76, 3: .84}          # tall figures: smaller, so that no page is left half empty
+P = dict(letter="پ", text="appendix_p_text.md", toc_after="پیوست ب:",
+         after_1_11="پیوست ب نسخه پیشین عامل یادگیری تقویتی را می‌آورد.",
+         add_1_11=" پیوست پ مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.",
+         shrink={1: .76, 3: .84})          # tall figures: smaller, so that no page is left half empty
 
 # ------------------------------------------------------------------ LaTeX -> Office Math
 SYM = {"phi": "ϕ", "eta": "η", "lambda": "λ", "epsilon": "ϵ", "alpha": "α", "rho": "ρ", "delta": "δ", "Delta": "Δ",
        "partial": "∂", "times": "×", "in": "∈", "cup": "∪", "dots": "…", "top": "⊤", "quad": "\u2003", "qquad": "\u2003\u2003",
-       ",": "\u2009", ";": "\u2005", "{": "{", "}": "}", "%": "%"}
+       "sim": "∼", "pi": "π", "theta": "θ", "gamma": "γ", "le": "≤", "ge": "≥", "tau": "τ", "approx": "≈",
+       "nabla": "∇", "Phi": "Φ", "pm": "±", "mu": "μ", "sigma": "σ", "beta": "β", ",": "\u2009", ";": "\u2005", "{": "{", "}": "}", "%": "%"}
 ACC = {"hat": "̂", "bar": "̅", "tilde": "̃"}
 TOK = re.compile(r"\\[A-Za-z]+|\\.|[{}^_&]|\s+|[0-9.]+|.")
 
@@ -83,10 +86,14 @@ class Tex:
                     lo = self.group()
                 else:
                     up = self.group()
-            body = self.seq(stop | {"=", ",", r"\qquad", r"\quad", "+"})
+            body = self.seq(stop | {"=", ",", r"\qquad", r"\quad", "+", "-"})
             hide = "" if up else '<m:supHide m:val="1"/>'
             return (f'<m:nary><m:naryPr><m:chr m:val="∑"/><m:limLoc m:val="undOvr"/>{hide}{CTRL}</m:naryPr>'
                     f"<m:sub>{lo}</m:sub><m:sup>{up}</m:sup><m:e>{body}</m:e></m:nary>")
+        if self.t[self.i:self.i + 2] == [r"\max", "_"]:
+            self.i += 2
+            return (f'<m:limLow><m:limLowPr>{CTRL}</m:limLowPr><m:e>{run("max", plain=True)}</m:e><m:lim>{self.group()}</m:lim>'
+                    "</m:limLow>")
         base = self.atom()
         lo = up = None
         while self.peek() in ("_", "^"):
@@ -103,9 +110,9 @@ class Tex:
             return f"<m:sSup><m:sSupPr>{CTRL}</m:sSupPr><m:e>{base}</m:e><m:sup>{up}</m:sup></m:sSup>"
         return base
 
-    def fence(self, a, b, body):
+    def fence(self, a, b, body, sep=""):
         a, b = {r"\{": "{", ".": ""}.get(a, a), {r"\}": "}", ".": ""}.get(b, b)
-        return (f'<m:d><m:dPr><m:begChr m:val="{a}"/><m:endChr m:val="{b}"/>{CTRL}</m:dPr><m:e>{body}</m:e></m:d>')
+        return (f'<m:d><m:dPr><m:begChr m:val="{a}"/>{sep}<m:endChr m:val="{b}"/>{CTRL}</m:dPr><m:e>{body}</m:e></m:d>')
 
     def atom(self):
         k = self.next()
@@ -121,13 +128,22 @@ class Tex:
             return f'<m:acc><m:accPr><m:chr m:val="{ACC[k[1:]]}"/>{CTRL}</m:accPr><m:e>{self.group()}</m:e></m:acc>'
         if k == r"\mathbf":
             return run(self.word(), bold=True)
-        if k in (r"\mathrm", r"\max"):
-            return run("max" if k == r"\max" else self.word(), plain=True)
+        if k in (r"\max", r"\min"):
+            return run(k[1:], plain=True)
+        if k == r"\log":
+            return run("log\u2009", plain=True)
+        if k == r"\mathrm":
+            return run(self.word(), plain=True)
         if k == r"\mathcal":
             return run({"N": "𝒩"}[self.word()])
         if k == r"\left":
             a = self.next()
-            body = self.seq({r"\right"})
+            body = self.seq({r"\right", r"\mid"})
+            if self.peek() == r"\mid":                              # a conditional: one bracket with two parts
+                self.next()
+                body += "</m:e><m:e>" + self.seq({r"\right"})
+                self.next()
+                return self.fence(a, self.next(), body, '<m:sepChr m:val="|"/>')
             self.next()
             return self.fence(a, self.next(), body)
         if k == r"\begin":
@@ -174,10 +190,10 @@ def png_size(f):
     return struct.unpack(">II", f.read_bytes()[16:24])
 
 
-def main(folder):
-    D = Path(folder)
+def build(folder, ap):
+    D, L = Path(folder), ap["letter"]
     d = Doc(D)
-    assert "پیوست پ:" not in d.x, "appendix P is already there"
+    assert f"پیوست {L}:" not in d.x, "the appendix is already there"
     E = [d.x[a:b] for a, b, t in body_elems(d.x)]
     bid = max(int(i) for i in re.findall(r'<w:bookmarkStart w:id="(\d+)"', d.x)) + 1
     pic = next(p for p in E if "fig_networks.png" in p)
@@ -205,7 +221,7 @@ def main(folder):
                 f'</w:r><w:bookmarkEnd w:id="{bid - 1}"/></w:p>')
 
     out, neq, nfig = [], 0, 0
-    text = (HERE.parent / "appendix_p_text.md").read_text(encoding="utf-8")
+    text = (HERE.parent / ap["text"]).read_text(encoding="utf-8")
     blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
     skip = False
     for b in blocks:
@@ -221,19 +237,19 @@ def main(folder):
             p = eqt[:eqt.index("<m:oMath>")] + "<m:oMath>" + tex(b.strip("$ \n")) + "</m:oMath>" + \
                 eqt[eqt.index("</m:oMath>") + len("</m:oMath>"):]
             assert p.count("(۴-۳)</w:t>") == 1
-            out.append(p.replace("(۴-۳)</w:t>", f"({fa(neq)}-پ)</w:t>"))
+            out.append(p.replace("(۴-۳)</w:t>", f"({fa(neq)}-{L})</w:t>"))
         elif b.startswith("!["):
             nfig += 1
             skip = True
             title, src = re.match(r"!\[(.*)\]\((.*)\)$", b).groups()
-            label, rest = re.match(r"(شکل \(پ-[۰-۹]+\))( .*)", title).groups()
-            assert label == f"شکل (پ-{fa(nfig)})"
+            label, rest = re.match(rf"(شکل \({L}-[۰-۹]+\))( .*)", title).groups()
+            assert label == f"شکل ({L}-{fa(nfig)})"
             f = HERE.parent / src
             shutil.copy(f, D / "word/media" / f.name)
             rx = rx.replace("</Relationships>", f'<Relationship Id="rId{rid}" Type="http://schemas.openxmlformats.org/'
                             f'officeDocument/2006/relationships/image" Target="media/{f.name}"/></Relationships>')
             w, h = png_size(f)
-            cx = int(min(w / 300 * 914400, 5760000) * SHRINK.get(nfig, 1))
+            cx = int(min(w / 300 * 914400, 5760000) * ap["shrink"].get(nfig, 1))
             cy = int(cx * h / w)
             q = re.sub(r'r:embed="rId\d+"', f'r:embed="rId{rid}"', pic)
             q = re.sub(r'cx="\d+" cy="\d+"', f'cx="{cx}" cy="{cy}"', q)
@@ -256,8 +272,8 @@ def main(folder):
     d.x = d.x[:k] + "".join(out) + d.x[k:]
 
     # 1-11
-    assert d.x.count(TITLE_1_11) == 1
-    d.x = d.x.replace(TITLE_1_11, TITLE_1_11 + " پیوست پ مفاهیم یادگیری عمیق و شبکه عصبی گراف را تعریف می‌کند.")
+    assert d.x.count(ap["after_1_11"]) == 1
+    d.x = d.x.replace(ap["after_1_11"], ap["after_1_11"] + ap["add_1_11"])
 
     # table of contents
     ent = {2: next(p for p in E if ptext(p).startswith("پیوست ب:") and "TOC2" in p),
@@ -271,11 +287,12 @@ def main(folder):
         z = p.rfind("<w:r>", a, p.index("<w:tab/>", a))
         rpr = re.search(r"<w:rPr>.*?</w:rPr>", p[a:z], re.S).group(0)
         add += p[:a] + f'<w:r>{rpr}<w:t xml:space="preserve">{esc(t)}</w:t></w:r>' + p[z:]
-    assert d.x.count(ent[2]) == 1
-    d.x = d.x.replace(ent[2], ent[2] + add)
+    last = next(p for p in E if ptext(p).startswith(ap["toc_after"]) and re.search("TOC[23]", p))
+    assert d.x.count(last) == 1
+    d.x = d.x.replace(last, last + add)
     (D / "word/document.xml").write_text(d.x, encoding="utf-8")
     print("relations", neq, "figures", nfig, "headings", len(toc), "paragraphs", len(out))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    build(sys.argv[1], P)
