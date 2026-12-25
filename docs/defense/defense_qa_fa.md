@@ -1294,7 +1294,7 @@ h_i = h_free,i + (h_0,i − h_free,i) × x_i^η
 
 ### جایگاه عامل روی نمودار
 
-![دسته‌بندی روش‌های یادگیری تقویتی](figures/rl_taxonomy_brunton.png)
+![دسته‌بندی روش‌های یادگیری تقویتی](../figures/rl_taxonomy_brunton.png)
 
 *تصویر از ویدیوی Steve Brunton درباره دسته‌بندی روش‌های یادگیری تقویتی (برای مطالعه شخصی). **جای عامل پایان‌نامه:** سمت راست (Model-free) ← کادر نارنجی پایین (Gradient based، یعنی Policy Gradient) ← و هم‌زمان ساختار بازیگر–منتقد (کادر بنفش Actor-Critic). DQN و Q-learning در کادر قرمز off-policy و برای عمل گسسته‌اند؛ عامل ما on-policy و با عمل پیوسته است.*
 
