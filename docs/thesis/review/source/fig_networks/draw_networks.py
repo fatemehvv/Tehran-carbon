@@ -63,7 +63,7 @@ def arrow(p, q, color=BLUE, lw=1.2, dashed=False):
 
 
 # inputs: the four branches of table (3-4), right to left
-ax.text(50, 113.5, "ورودی هر سلول: چهار شاخه (جدول ۳-۴)", ha="center", va="center", fontsize=8.5, color=INK2,
+ax.text(50, 113.5, "ورودی هر سلول: چهار شاخه", ha="center", va="center", fontsize=8.5, color=INK2,
         weight="bold")
 BR = [(86, "ترافیک", "۷ ویژگی"), (62, "انرژی", "۵ ویژگی"), (38, "آلودگی", RLM + "CO ایستگاه‌ها"),
       (14, "زمینه", "۷ ماهانه، ۱۱ روزانه")]
@@ -73,19 +73,19 @@ for x, t, s in BR:
 
 # the two networks
 XM, XD, W = 74, 26, 44          # monthly on the right (read first), daily on the left
-ax.text(XM, 91.5, "طرح ماهانه (بخش ۳-۴-۱۱)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
-ax.text(XD, 91.5, "طرح روزانه (بخش ۳-۴-۱۲)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.text(XM, 91.5, "طرح ماهانه", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.text(XD, 91.5, "طرح روزانه", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
 ax.plot([50, 50], [10, 91], color="#d9d8d3", lw=0.8, zorder=0)
 
 MONTHLY = [
     (77, "رمزگذار جدا برای هر شاخه", "لایه خطی ۳۲ نورونی و یک بلوک باقی‌مانده\nبا حذف تصادفی ۰٫۱", 13),
-    (61, "همجوشی دروازه‌ای", "وزن هر شاخه برای هر سلول در هر ماه\nبا لایه خطی و سافت‌مکس (رابطه ۳-۳)", 13),
-    (45, "سه لایه گراف با تجمیع همسایگان", "میانگین همسایگان در فاصله ۱، ۳ و ۹ سلول\nدر هشت جهت؛ اتصال میان‌بر (رابطه ۳-۴)",
+    (61, "همجوشی دروازه‌ای", "وزن هر شاخه برای هر سلول در هر ماه\nبا لایه خطی و Softmax", 13),
+    (45, "سه لایه GraphSAGE", "میانگین همسایگان در فاصله ۱، ۳ و ۹ سلول\nدر هشت جهت؛ اتصال میان‌بر",
      13),
 ]
 DAILY = [
     (70, "همجوشی زودهنگام", "ویژگی‌های چهار شاخه کنار هم،\nیک رمزگذار مشترک ۳۲ نورونی", 13),
-    (45, "سه لایه شبکه توجه گراف", "همان همسایگی، با دو سر توجه؛ ویژگی یال:\nمقیاس، جهت و باد در راستای یال (رابطه ۳-۵)",
+    (45, "سه لایه GAT", "همان همسایگی، با دو سر توجه؛ ویژگی یال:\nمقیاس، جهت و باد در راستای یال",
      13),
 ]
 YH, HH = 29, 9
@@ -105,9 +105,9 @@ for x, *_ in BR:
     ax.plot([x, x], [YB - 5.5 - 0.5, YB - 5.5 - 0.5 - 2.5], color=MUTED, lw=1.0, zorder=1)
 
 # uses of the two networks
-box(XM, 15, W, 9, "کانون‌های احتراق و مقایسه با مدل‌های سنتی", "بخش‌های ۴-۲-۵ تا ۴-۲-۸", fc="white", ec=ORANGE,
+box(XM, 15, W, 9, "کانون‌های احتراق", "مقایسه با مدل‌های سنتی", fc="white", ec=ORANGE,
     size=7.8)
-box(XD, 15, W, 9, "با وزن‌های ثابت در شبیه‌ساز", "تقریب‌گر خطی، سپس مواجهه جمعیت (بخش ۳-۴-۱۴)", fc="white",
+box(XD, 15, W, 9, "با وزن‌های ثابت در شبیه‌ساز", "تقریب‌گر خطی، سپس مواجهه جمعیت", fc="white",
     ec=ORANGE, size=7.8)
 for x in (XM, XD):
     arrow((x, YH - HH / 2 - 0.5), (x, 15 + 4.5 + 0.5), color=INK2, lw=1.0)

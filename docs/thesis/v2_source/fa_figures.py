@@ -150,11 +150,12 @@ def fig_ablation():
 # ---------------------------------------------------------------------------------------------- RQ2
 def fig_models():
     """Request d250: the three graph networks, the three traditional models with neighbourhood means and the network
-    without a graph, 1402 and 1403 only (the 1404 scores are in a table of 4-2-7)."""
-    lab = {"GNN (SAGE; 3 layers, 1404: 5)": "شبکه گراف سه‌لایه (مدل اصلی)", "GAT": "شبکه توجه گراف",
-           "GCN": "شبکه کانولوشنی گراف", "SLX-GBM": "تقویت گرادیانی با وقفه مکانی",
+    without a graph, 1402 and 1403 only (the 1404 scores are in a table of 4-2-7).
+    Request d345: English names of the networks."""
+    lab = {"GNN (SAGE; 3 layers, 1404: 5)": "\u200fGraphSAGE سه‌لایه (مدل اصلی)", "GAT": "GAT",
+           "GCN": "GCN", "SLX-GBM": "تقویت گرادیانی با وقفه مکانی",
            "SLX-OLS": "حداقل مربعات با وقفه مکانی", "SLX-RF": "جنگل تصادفی با وقفه مکانی",
-           "MLP (no graph)": "پرسپترون چندلایه (بدون گراف)"}
+           "MLP (no graph)": "\u200fMLP (بدون گراف)"}
     t = read("t03_rq2_models").set_index("model").loc[list(lab)]
     fig, ax = plt.subplots(figsize=(WIDTH, 2.7))
     y0 = np.arange(len(t))[::-1]
