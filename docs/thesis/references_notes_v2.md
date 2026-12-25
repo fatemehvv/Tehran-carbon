@@ -140,7 +140,7 @@
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [40]
 - شماره پیش از د۱۷۵ (آذر ۱۴۰۵): [19]
 
-**[23]** J. Zeng, Y. Liu, J. Ding, J. Yuan, and Y. Li, "Estimating on-road transportation carbon emissions from open data of road network and origin-destination flow data," arXiv:2402.05153, 2024.
+**[23]** J. Zeng, Y. Liu, J. Ding, J. Yuan, and Y. Li, "Estimating on-road transportation carbon emissions from open data of road network and origin-destination flow data," in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 38, no. 20, pp. 22493–22501, 2024.
 - کجا: ۲-۳-۳، ۲-۴، جدول (۲-۱)، ۳-۳، ۳-۴-۱۱، ۴-۳-۲
 - شماره پیش از گام ۱۷ (آذر ۱۴۰۵): [36]
 - شماره پیش از گام ۲۰ (آذر ۱۴۰۵): [42]
