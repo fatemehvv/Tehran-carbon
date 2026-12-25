@@ -5,7 +5,7 @@
 
 Reads review/appendix_p_text.md (the approved text) and writes it after appendix B: headings, paragraphs, numbered relations
 (LaTeX of the text -> Word equations, `tex()` knows only the commands used there), figures with captions (from
-source/fig_appendix_p), table-of-contents entries, references [79] and [80], and the sentence about the appendix in 1-11.
+source/fig_appendix_p), table-of-contents entries, and the sentence about the appendix in 1-11.
 Run tocfix_v2.py structure, preview_docx.py and tocfix_v2.py pages afterwards.
 """
 import re
@@ -24,9 +24,6 @@ PPR = '<w:pPr><w:rPr><w:rtl/><w:lang w:bidi="fa-IR"/></w:rPr></w:pPr>'
 CTRL = '<m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr></m:ctrlPr>'
 TITLE_1_11 = "پیوست ب نسخه پیشین عامل یادگیری تقویتی را می‌آورد."
 SHRINK = {1: .76, 3: .84}          # tall figures: smaller, so that no page is left half empty
-REFS = ['I. Goodfellow, Y. Bengio, and A. Courville, Deep Learning. Cambridge, MA: MIT Press, 2016.',
-        'I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. Conf. Learning '
-        'Representations (ICLR), 2019.']
 
 # ------------------------------------------------------------------ LaTeX -> Office Math
 SYM = {"phi": "ϕ", "eta": "η", "lambda": "λ", "epsilon": "ϵ", "alpha": "α", "rho": "ρ", "delta": "δ", "Delta": "Δ",
@@ -257,15 +254,6 @@ def main(folder):
     # after appendix B, before the paragraph that ends the section
     k = d.x.index(E[end], d.x.index(h2))
     d.x = d.x[:k] + "".join(out) + d.x[k:]
-
-    # references
-    last = next(p for p in E if ptext(p).startswith("[78]"))
-    new = ""
-    for n, r in enumerate(REFS, 79):
-        p = last.replace("<w:t>[78]</w:t>", f"<w:t>[{n}]</w:t>")
-        new += re.sub(r'(<w:t xml:space="preserve">)[^<]*(</w:t>)', lambda m: m.group(1) + esc(r) + m.group(2), p)
-    assert d.x.count(last) == 1
-    d.x = d.x.replace(last, last + new)
 
     # 1-11
     assert d.x.count(TITLE_1_11) == 1
