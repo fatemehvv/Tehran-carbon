@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
-"""The five figures of the carbon appendix (letter ث, request d322).
+"""The three figures of the carbon appendix (letter ث, request d322).
 
     python3 draw_appendix_c.py <font dir> <out dir>
 
-Same fonts, colours and helpers as appendices P and T. General definitions only, no numbers or data of this study (author, d335):
-figures 4 and 5 are schematic, drawn from made-up numbers.
+Same fonts, colours and helpers as appendices P and T. General definitions only, no numbers or data of this study (author, d335).
 """
 import sys
 from pathlib import Path
@@ -81,84 +80,6 @@ def chain():
     save(fig, 3, "chain")
 
 
-# ------------------------------------------------------------------------------------------ 4: allocation (schematic)
-def allocation():
-    n = 8
-    X, Y = np.meshgrid(np.arange(n) + .5, np.arange(n) + .5)
-    point = np.zeros((n, n))
-    point[5, 2] = 1
-    pts = [np.linspace((0, 1.4), (8, 4.6), 4000), np.linspace((5.4, 0), (3.2, 8), 4000)]
-    line = np.zeros((n, n))
-    for p, w in zip(pts, (1, .55)):
-        for x, y in p[:-1]:
-            line[min(int(y), 7), min(int(x), 7)] += w
-    area = np.exp(-((X - 4.6) ** 2 + (Y - 3.6) ** 2) / 7) + .5 * np.exp(-((X - 1.6) ** 2 + (Y - 6.2) ** 2) / 2)
-    cols = plt.matplotlib.colors.LinearSegmentedColormap.from_list("b", ["#ffffff", "#bcdbe6", BLUE, "#064a61"])
-    fig, axs = plt.subplots(1, 3, figsize=(W, 2.45))
-    for ax, z, t, s in zip(axs[::-1], (point, line, area), ("الف) منبع نقطه‌ای", "ب) منبع خطی", "پ) منبع سطحی"),
-                           ("نیروگاه", "ترافیک خیابان‌ها", "ساختمان‌ها")):
-        ax.pcolormesh(z / z.max(), cmap=cols, vmin=0, vmax=1, edgecolors=LINE, lw=.6)
-        if z is point:
-            ax.plot(2.5, 5.5, "^", color=RED, ms=7, mec="white", mew=.8)
-        if z is line:
-            for p, w in zip(pts, (2, 1.4)):
-                ax.plot(p[:, 0], p[:, 1], color=RED, lw=w)
-        ax.set(xlim=(0, n), ylim=(0, n), aspect="equal", xticks=[], yticks=[])
-        for q in ax.spines.values():
-            q.set_color(MUTED)
-        ax.set_title(t, fontsize=9.3, weight="bold", pad=6)
-        ax.set_xlabel(s, fontsize=8.8, color=INK2)
-    fig.subplots_adjust(.01, .2, .99, .9, .08)
-    c = fig.add_axes([.38, .055, .24, .035])
-    c.imshow(np.linspace(1, 0, 200)[None], aspect="auto", cmap=cols, vmin=0, vmax=1)
-    c.set(xticks=[], yticks=[])
-    for q in c.spines.values():
-        q.set_color(LINE)
-    fig.text(.635, .072, "انتشار کم", fontsize=8.3, va="center", ha="left", color=INK2)
-    fig.text(.365, .072, "انتشار زیاد", fontsize=8.3, va="center", ha="right", color=INK2)
-    save(fig, 4, "allocation")
-
-
-# ------------------------------------------------------------------------------------------ 5: Monte Carlo (schematic)
-def monte_carlo():
-    fig = plt.figure(figsize=(W, 2.75))
-    bg = fig.add_axes([0, 0, 1, 1])
-    bg.set(xlim=(0, 100), ylim=(0, 43.65))
-    bg.axis("off")
-    for k, (t, c) in enumerate((("مصرف سوخت", .35), ("ارزش حرارتی", .6), ("ضریب انتشار", .45))):
-        a = fig.add_axes([.8, .70 - .3 * k, .19, .17])
-        a.fill([0, c, 1], [0, 1, 0], color=BLUE_L)
-        a.plot([0, c, 1], [0, 1, 0], color=BLUE, lw=1.7)
-        a.set(xlim=(-.08, 1.08), ylim=(0, 1.1), xticks=[], yticks=[])
-        for s in ("top", "right", "left"):
-            a.spines[s].set_visible(False)
-        a.spines["bottom"].set_color(MUTED)
-        a.set_title(t, fontsize=8.8, pad=3)
-        arrow(bg, (78.5, 33.5 - 13.1 * k), (71.5, 24.5 - 3 * k), MUTED, 1.2, 9)
-    box(bg, 60, 21.8, 21, 15, "یک مقدار تصادفی\nاز هر ورودی و\nمحاسبه انتشار", GRAY_L, MUTED, 8.8)
-    label(bg, 60, 11, "تکرار: هزاران بار", 8.5)
-    arrow(bg, (49, 21.8), (43.5, 21.8), MUTED, 1.4, 10)
-    r = np.random.default_rng(3)
-    v = np.prod([r.triangular(.8, .8 + .5 * c, 1.3, 200000) for c in (.35, .6, .45)], axis=0)
-    lo, md, hi = np.percentile(v, [5, 50, 95])
-    a = fig.add_axes([.02, .16, .4, .68])
-    h, e = np.histogram(v, 44)
-    m = (e[1:] + e[:-1]) / 2
-    a.bar(m, h, np.diff(e) * .86, color=[BLUE if lo <= x <= hi else "#b9b8b2" for x in m])
-    top = h.max()
-    a.plot([md, md], [0, 1.1 * top], color=ORANGE, lw=1.9)
-    a.text(md, 1.12 * top, "میانه", ha="center", va="bottom", fontsize=8.8)
-    for x, t, ha in ((lo, "صدک ۵", "right"), (hi, "صدک ۹۵", "left")):
-        a.plot([x, x], [0, .62 * top], color=RED, lw=1.4, ls=(0, (4, 2)))
-        a.text(x, .65 * top, t, ha=ha, va="bottom", fontsize=8.5)
-    a.set(ylim=(0, 1.3 * top), xticks=[], yticks=[])
-    for s in ("top", "right", "left"):
-        a.spines[s].set_visible(False)
-    a.spines["bottom"].set_color(MUTED)
-    a.set_xlabel("انتشار کل", fontsize=8.8, color=INK2)
-    save(fig, 5, "monte_carlo")
-
-
 OUT.mkdir(parents=True, exist_ok=True)
-for f in (scopes, tiers, chain, allocation, monte_carlo):
+for f in (scopes, tiers, chain):
     f()
