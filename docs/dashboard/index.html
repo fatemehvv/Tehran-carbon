@@ -41,6 +41,7 @@
   .reco { display: flex; align-items: center; gap: 12px 28px; background: var(--soft); border-color: transparent; border-right: 5px solid var(--gold); margin-bottom: 16px; }
   .reco div { flex: 1; }
   .reco b { font-size: 18px; font-weight: 700; line-height: 1.7; }
+  .year { font-size: 14px; font-weight: 500; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
   .act { background: var(--blue); color: var(--onBlue); border: 0; border-radius: 8px; padding: 8px 18px; font-weight: 700; white-space: nowrap; }
   .act:disabled { background: none; color: var(--ink2); font-weight: 400; cursor: default; padding-inline: 0; }
   .work { grid-template-columns: 270px minmax(0, 1fr) 350px; min-height: 590px; }
@@ -136,7 +137,8 @@
 
 <!-- ================================================= decision -->
 <section id="p-act" role="tabpanel" aria-labelledby="t-act" hidden>
-  <div class="card reco"><div><b id="r-text"></b><p class="note" id="r-why"></p></div>
+  <div class="card reco"><div><b id="r-text"></b><p class="note" id="r-why"></p>
+    <p class="year">عددها از شبیه‌سازی سال ۱۴۰۳ می‌آیند، نه از اجرای واقعی. برای تصمیم در سال تازه، داده‌ها باید به‌روز و شبیه‌سازی دوباره اجرا شود.</p></div>
     <button class="act" id="r-go" type="button"></button></div>
 
   <div class="grid work">
@@ -163,7 +165,6 @@
   <div class="card" style="margin-bottom:16px"><h2>مقایسه با سیاست‌های دیگر</h2><div class="scroll"><table id="cmp"></table></div></div>
 
   <div class="card know"><h2>پیش از تصمیم بدانید</h2><ul>
-    <li>عددها از شبیه‌سازی سال ۱۴۰۳ می‌آیند، نه از اجرای واقعی.</li>
     <li>انتخاب منطقه‌ها بسیار مهم‌تر از تنظیم روزانه شدت است.</li>
     <li>برتری شدت متغیر بر شدت ثابت به فرض مسیر سفرها بستگی دارد. با فرضی دیگر، این برتری در سال ۱۴۰۳ تقریبا صفر شد.</li>
     <li>سقف محدودیت برای همه سیاست‌ها یکسان است: معادل ۳۰ روز محدودیت ۳۰ درصدی در همه شهر. سیاست شدیدتر زودتر به این سقف می‌رسد. محدودیت هر روز را می‌توان عصر روز قبل اعلام کرد.</li>
