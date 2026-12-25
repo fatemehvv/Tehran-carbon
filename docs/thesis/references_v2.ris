@@ -483,6 +483,18 @@ DO  - 10.1145/3734869
 ER  - 
 
 TY  - JOUR
+TI  - An adaptive multimodal data fusion framework with graph neural networks and reinforcement learning for intelligent urban transportation system
+AU  - Liu, L.
+AU  - Xu, Z.
+PY  - 2026
+T2  - Journal of Simulation
+VL  - 20
+IS  - 4
+SP  - 397-420
+DO  - 10.1080/17477778.2026.2628940
+ER  - 
+
+TY  - JOUR
 TI  - Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure
 AU  - David R. Roberts
 AU  - Volker Bahn
@@ -929,10 +941,3 @@ TY  - GEN
 N1  - L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
 ER  - 
 
-TY  - GEN
-N1  - T. Litman, "Transit price elasticities and cross-elasticities," Journal of Public Transportation, vol. 7, no. 2, pp. 37–58, 2004.
-ER  - 
-
-TY  - GEN
-N1  - B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
-ER  - 
