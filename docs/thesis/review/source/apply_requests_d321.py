@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Request d321: remove section cross-references («بخش ۳-۴-۱۴») from chapters 2 to 5 and the appendices.
 
-    python apply_requests_d321.py <unpacked docx dir> [report.txt]
+    python apply_requests_d321.py <unpacked main dir>
+    python apply_requests_d321.py <unpacked review dir> <unpacked main dir>   # review copies have their own [n]
 
 Kept: tables, figures, equations, appendices, all [n] citations, and the few section numbers in KEEP.
 A claim whose only support was a pointer to chapter 2 gets the citation itself.
@@ -12,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "v2_source"))
-from docxutil import body_elems, ptext  # noqa: E402
+from docxutil import EN, body_elems, fa, ptext  # noqa: E402
 
 NB = "\u00a0"
 NUM = "[۰-۹]+(?:-[۰-۹]+)+"
@@ -54,10 +55,51 @@ PAIRS = [
 ]
 
 
-def main(folder, report=None):
+CITE = re.compile(r"\[(N?)([۰-۹]+)\]")
+REF = re.compile(r"\[(\d+)\](.*)", re.S)
+
+
+def ref_paras(x):
+    """{number: (start, end, xml)} of the reference list"""
+    out, on = {}, False
+    for a, b, tag in body_elems(x):
+        t = ptext(x[a:b]).strip()
+        on = on or t == "مراجع" and not re.search(r'w:val="(?:TOC|toc)', x[a:b])
+        m = REF.match(t)
+        if on and m:
+            out[int(m.group(1))] = (a, b, x[a:b])
+    return out
+
+
+def renumber(y, main_xml):
+    """review copies: marked [N..] carry main-thesis numbers; renumber all by first appearance"""
+    own, big = ref_paras(y), ref_paras(main_xml)
+    key = lambda p: re.sub(r"\W", "", REF.match(ptext(p).strip()).group(2))[:60]  # noqa: E731
+    text_of = {key(p[2]): p[2] for p in list(big.values()) + list(own.values())}
+    order = []
+
+    def swap(m):
+        k = key((big if m.group(1) else own)[int(m.group(2).translate(EN))][2])
+        if k not in order:
+            order.append(k)
+        return f"[{fa(order.index(k) + 1)}]"
+
+    first, last = min(p[0] for p in own.values()), max(p[1] for p in own.values())
+    head = re.sub(r"(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)",
+                  lambda m: m.group(1) + CITE.sub(swap, m.group(2)) + m.group(3), y[:first])
+    assert {key(p[2]) for p in own.values()} <= set(order), "a reference lost its citation"
+    refs = "".join(re.sub(r"\[\d+\]", f"[{n}]", text_of[k], count=1) for n, k in enumerate(order, 1))
+    print("references:", len(own), "->", len(order))
+    return head + refs + y[last:]
+
+
+def main(folder, main_folder=None):
     doc = Path(folder) / "word/document.xml"
     x = doc.read_text(encoding="utf-8")
-    seen, out, log, last, ch, rules = [0] * len(PAIRS), [], [], 0, "0", 0
+    pairs = PAIRS
+    if main_folder:
+        pairs = [(o, r if CITE.search(o) else CITE.sub(r"[N\2]", r), n) for o, r, n in PAIRS]
+    seen, out, changed, last, ch, rules = [0] * len(pairs), [], 0, 0, "0", 0
     for a, b, tag in body_elems(x):
         raw = x[a:b]
         text = ptext(raw).strip()
@@ -73,7 +115,7 @@ def main(folder, report=None):
         if toc or ch in "0۱R":
             continue
         new = raw
-        for i, (old, rep, _) in enumerate(PAIRS):
+        for i, (old, rep, _) in enumerate(pairs):
             n = new.count(old)
             seen[i] += n
             new = new.replace(old, rep)
@@ -86,16 +128,16 @@ def main(folder, report=None):
         for i in range(len(KEEP)):
             new = new.replace(f"@{i}@", "(")
         if new != raw:
-            log.append((ch, text, ptext(new).strip()))
+            changed += 1
             out += [x[last:a], new]
             last = b
     out.append(x[last:])
     y = "".join(out)
+    if main_folder:
+        y = renumber(y, (Path(main_folder) / "word/document.xml").read_text(encoding="utf-8"))
     doc.write_text(y, encoding="utf-8")
     missing = [p[0] for p, n in zip(PAIRS, seen) if n != p[2]]
-    print(folder, "elements changed:", len(log), "| pairs not at their expected count:", missing)
-    if report:
-        Path(report).write_text("\n".join(f"{c}\n- {o}\n+ {n}\n" for c, o, n in log), encoding="utf-8")
+    print(folder, "elements changed:", changed, "| pairs not at their expected count:", len(missing))
 
 
 if __name__ == "__main__":
