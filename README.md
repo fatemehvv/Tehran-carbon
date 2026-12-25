@@ -47,7 +47,7 @@ src/tehran_carbon/
   evaluation/policy_tests.py    قاعده‌های تصمیم RQ3/RQ4 (H3، H3d، H3r، H4، H4r)؛ rq3_report.py: گزارش اجرای نهایی
   viz/maps.py           نقشهٔ مشاهده/پیش‌بینی و وزن حوزه‌ها
   viz/figures.py        شکل‌ها و جدول‌های پایان‌نامه (docs/figures، docs/tables)
-  viz/dashboard.py      دادهٔ داشبورد (docs/dashboard/data.js)
+  viz/dashboard.py      دادهٔ داشبورد (docs/dashboard/data.js)؛ viz/dashboard_map.py: مرز مناطق (map.js)
 tests/                  pytest (روی سرور اجرا شود)
 ```
 

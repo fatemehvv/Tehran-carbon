@@ -1,6 +1,7 @@
 """Data of the decision-support dashboard (python main.py dashboard -> docs/dashboard/data.js).
 
-The page docs/dashboard/index.html is static and opens offline (double-click); it reads window.DASHBOARD from data.js.
+The page docs/dashboard/index.html is static and opens offline (double-click); it reads window.DASHBOARD from data.js,
+the district outlines from map.js (viz/dashboard_map.py) and the font from font.css.
 Every number comes from finished runs; nothing is trained:
   policies   every static policy of the daily grid and the residual RL agent of the final RQ3 run (rq3_daily_residual_v1,
              thesis 3-4-17), on both transfers: the agent as the mean of its three seeds and each seed apart; return,
