@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figure of section 3-4-11 (request d192): the two prediction networks, monthly (question 2) and daily (simulator).
+"""Figure of section 3-4-12 (request d192): the two prediction networks, monthly (question 2) and daily (simulator).
 
     python3 draw_networks.py <font dir> <out.png>
 
@@ -28,6 +28,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 FONT, OUT = sys.argv[1:3]
 for _f in Path(FONT).glob("Vazirmatn-*.ttf"):
     matplotlib.font_manager.fontManager.addfont(str(_f))
+RLM = "\u200f"          # a line that starts with Latin letters is still read right to left
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#8a8984"
 BLUE, BLUE_L, ORANGE, ORANGE_L, GRAY_L = "#0a7396", "#e3f0f5", "#e0a526", "#fbf3df", "#f2f1ed"
 plt.rcParams.update({"font.family": ["Vazirmatn", "DejaVu Sans"], "font.size": 8.5, "text.color": INK,
@@ -36,9 +37,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "v2_source"))
 import fa_font  # noqa: E402
 fa_font.setup(FONT)
 
-fig, ax = plt.subplots(figsize=(6.3, 7.4))
+fig, ax = plt.subplots(figsize=(6.3, 7.26))
 ax.set_xlim(0, 100)
-ax.set_ylim(0, 110)
+ax.set_ylim(8, 116)
 ax.axis("off")
 
 
@@ -62,33 +63,33 @@ def arrow(p, q, color=BLUE, lw=1.2, dashed=False):
 
 
 # inputs: the four branches of table (3-4), right to left
-ax.text(50, 107.5, "ورودی هر سلول: چهار شاخه (جدول ۳-۴)", ha="center", va="center", fontsize=8.5, color=INK2,
+ax.text(50, 113.5, "ورودی هر سلول: چهار شاخه (جدول ۳-۴)", ha="center", va="center", fontsize=8.5, color=INK2,
         weight="bold")
-BR = [(86, "ترافیک", "۷ ویژگی"), (62, "انرژی", "۵ ویژگی"), (38, "آلودگی", "CO ایستگاه‌ها"),
+BR = [(86, "ترافیک", "۷ ویژگی"), (62, "انرژی", "۵ ویژگی"), (38, "آلودگی", RLM + "CO ایستگاه‌ها"),
       (14, "زمینه", "۷ ماهانه، ۱۱ روزانه")]
-YB = 98
+YB = 104
 for x, t, s in BR:
     box(x, YB, 20, 11, t, s, fc=GRAY_L, ec=MUTED, size=8.0)
 
 # the two networks
 XM, XD, W = 74, 26, 44          # monthly on the right (read first), daily on the left
-ax.text(XM, 86.5, "طرح ماهانه (بخش ۳-۴-۱۱)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
-ax.text(XD, 86.5, "طرح روزانه (بخش ۳-۴-۱۲)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
-ax.plot([50, 50], [10, 86], color="#d9d8d3", lw=0.8, zorder=0)
+ax.text(XM, 91.5, "طرح ماهانه (بخش ۳-۴-۱۱)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.text(XD, 91.5, "طرح روزانه (بخش ۳-۴-۱۲)", ha="center", va="center", fontsize=9, color=BLUE, weight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=3)
+ax.plot([50, 50], [10, 91], color="#d9d8d3", lw=0.8, zorder=0)
 
 MONTHLY = [
     (77, "رمزگذار جدا برای هر شاخه", "لایه خطی ۳۲ نورونی و یک بلوک باقی‌مانده\nبا حذف تصادفی ۰٫۱", 13),
-    (61, "همجوشی دروازه‌ای", "وزن هر شاخه برای هر سلول در هر ماه\nبا لایه خطی و سافت‌مکس (رابطه ۳-۴)", 13),
-    (45, "سه لایه گراف با تجمیع همسایگان", "میانگین همسایگان در فاصله ۱، ۳ و ۹ سلول\nدر هشت جهت؛ اتصال میان‌بر (رابطه ۳-۵)",
+    (61, "همجوشی دروازه‌ای", "وزن هر شاخه برای هر سلول در هر ماه\nبا لایه خطی و سافت‌مکس (رابطه ۳-۳)", 13),
+    (45, "سه لایه گراف با تجمیع همسایگان", "میانگین همسایگان در فاصله ۱، ۳ و ۹ سلول\nدر هشت جهت؛ اتصال میان‌بر (رابطه ۳-۴)",
      13),
 ]
 DAILY = [
     (70, "همجوشی زودهنگام", "ویژگی‌های چهار شاخه کنار هم،\nیک رمزگذار مشترک ۳۲ نورونی", 13),
-    (45, "سه لایه شبکه توجه گراف", "همان همسایگی، با دو سر توجه؛ ویژگی یال:\nمقیاس، جهت و باد در راستای یال (رابطه ۳-۶)",
+    (45, "سه لایه شبکه توجه گراف", "همان همسایگی، با دو سر توجه؛ ویژگی یال:\nمقیاس، جهت و باد در راستای یال (رابطه ۳-۵)",
      13),
 ]
 YH, HH = 29, 9
-for x, rows, out in ((XM, MONTHLY, "NO₂ هر سلول در هر ماه"), (XD, DAILY, "NO₂ هر سلول در هر روز")):
+for x, rows, out in ((XM, MONTHLY, RLM + "NO₂ هر سلول در هر ماه"), (XD, DAILY, RLM + "NO₂ هر سلول در هر روز")):
     for y, t, s, h in rows:
         box(x, y, W, h, t, s)
     for (y0, *_, h0), (y1, *_, h1) in zip(rows[:-1], rows[1:]):
@@ -110,9 +111,6 @@ box(XD, 15, W, 9, "با وزن‌های ثابت در شبیه‌ساز", "تق�
     ec=ORANGE, size=7.8)
 for x in (XM, XD):
     arrow((x, YH - HH / 2 - 0.5), (x, 15 + 4.5 + 0.5), color=INK2, lw=1.0)
-
-ax.text(50, 4.5, "گراف هر دو مدل: ۹۰۷۲ سلول یک‌کیلومتری؛ هر سلول به همسایه‌های هشت جهت در فاصله ۱، ۳ و ۹ سلول وصل است.",
-        ha="center", va="center", fontsize=7.4, color=INK2)
 
 fig.savefig(OUT)
 print(OUT)
