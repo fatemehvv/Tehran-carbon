@@ -24,9 +24,8 @@
   .wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
 
   header { background: var(--card); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; padding-top: 14px; }
-  h1 { font-size: 20px; font-weight: 800; line-height: 1.5; }
-  .by { font-size: 14px; color: var(--ink2); padding-bottom: 12px; }
+  header .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; padding-top: 12px; }
+  h1 { font-size: 20px; font-weight: 800; line-height: 1.5; padding-bottom: 10px; }
   nav { display: flex; gap: 4px; }
   nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 16px 11px; font-size: 16px; color: var(--ink2); }
   nav button:hover { color: var(--ink); }
@@ -87,21 +86,20 @@
   .know ul { margin: 8px 0 0; padding-right: 20px; columns: 2; column-gap: 40px; }
   .know li { margin-bottom: 9px; break-inside: avoid; }
 
-  /* ---- data, prediction */
+  /* ---- data */
   .lead { font-size: 21px; font-weight: 800; line-height: 1.7; }
   .intro { margin-bottom: 16px; max-width: 900px; }
-  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hot svg { width: 100%; display: block; }
 
+  footer a { color: inherit; }
   footer { border-top: 1px solid var(--line); padding: 14px 0 28px; font-size: 14px; color: var(--ink2); }
   #tip { position: fixed; pointer-events: none; z-index: 9; background: light-dark(#17232c, #e8edf0); color: light-dark(#fff, #11161a);
          font-size: 14px; line-height: 1.6; padding: 5px 11px; border-radius: 7px; max-width: 270px; display: none; }
 
   @media (max-width: 1120px) { .work { min-height: 0; grid-template-columns: 250px minmax(0, 1fr); } .work .res { grid-column: 1 / -1; } }
-  @media (max-width: 900px) { .half, .three { grid-template-columns: minmax(0, 1fr); } .know ul { columns: 1; } }
+  @media (max-width: 900px) { .half { grid-template-columns: minmax(0, 1fr); } .know ul { columns: 1; } }
   @media (max-width: 720px) {
     .wrap { padding: 0 14px; } .work { grid-template-columns: minmax(0, 1fr); } .reco { flex-direction: column; align-items: stretch; }
-    nav { width: 100%; } nav button { flex: 1; padding-inline: 4px; } .by { padding-bottom: 0; }
+    nav { width: 100%; } nav button { flex: 1; padding-inline: 4px; }
     /* the table becomes one block per policy, so no column is cut off */
     table, tbody, tr, td { display: block; } thead { display: none; }
     tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -112,13 +110,9 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div>
-    <h1>داشبورد تصمیم‌یار کاهش ردپای کربن تهران</h1>
-    <p class="by">نمونه اولیه، همراه پایان‌نامه کارشناسی ارشد فاطمه وفائیان</p>
-  </div>
+  <h1>داشبورد تصمیم‌یار کاهش ردپای کربن تهران</h1>
   <nav role="tablist" aria-label="بخش‌های داشبورد">
     <button role="tab" id="t-data" aria-controls="p-data">داده</button>
-    <button role="tab" id="t-pred" aria-controls="p-pred">پیش‌بینی</button>
     <button role="tab" id="t-act" aria-controls="p-act">تصمیم</button>
   </nav>
 </div></header>
@@ -137,26 +131,6 @@
     <div class="card"><h2>سیاست ترافیکی چه اندازه از آن را کم می‌کند؟</h2>
       <svg class="chart" id="d-scale" role="img" aria-label="کل انتشار، انتشار جاده‌ای و کاهش سیاست پیشنهادی"></svg>
       <p class="note" style="margin-top:10px">این کاهش حدود ۵ درصد انتشار جاده‌ای ۲۲ منطقه است. حدود نیمی از انتشار از ساختمان‌هاست؛ پس محدودیت تردد تنها بخشی از راه‌حل است.</p></div>
-  </div>
-</section>
-
-<!-- ================================================= prediction -->
-<section id="p-pred" role="tabpanel" aria-labelledby="t-pred" hidden>
-  <div class="intro"><p class="lead">از ده درصد آلوده‌ترین سلول‌های سال ۱۴۰۴، مدل ۸۰ درصد را درست پیدا کرد.</p>
-    <p class="note">این سال در آموزش مدل به کار نرفته بود. نقشه‌ها میانگین سالانه ستون NO₂ را نسبت به میانگین محدوده نشان می‌دهند.</p></div>
-  <div class="grid three">
-    <div class="card hot"><h2>مشاهده ماهواره</h2><svg id="h-obs" role="img" aria-label="نقشه NO₂ مشاهده‌شده"></svg></div>
-    <div class="card hot"><h2>پیش‌بینی مدل گراف</h2><svg id="h-pred" role="img" aria-label="نقشه NO₂ پیش‌بینی‌شده"></svg></div>
-    <div class="card hot"><h2>ده درصد بالای هر نقشه</h2><svg id="h-both" role="img" aria-label="همپوشانی دو نقشه"></svg></div>
-  </div>
-  <div class="grid half" style="margin-top:-4px">
-    <div class="ramp"><span>کمتر از میانگین</span><i id="h-ramp"></i><span>بیشتر از میانگین</span></div>
-    <div class="key" id="h-key"></div>
-  </div>
-  <div class="grid three">
-    <div class="card"><h2>مدل گراف از رقیب خود بهتر بود</h2><p>امتیاز شبکه گراف پنج‌لایه روی سال ۱۴۰۴ برابر ۰٫۷۸۲ و امتیاز رقیب از پیش تعیین‌شده ۰٫۷۱۷ بود.</p></div>
-    <div class="card"><h2>برتری بیشتر از شعاع دید آمد</h2><p>بیشتر این برتری از دیدن همسایگی بزرگ‌تر آمد. با شعاع برابر، مدل سنتی به شبکه گراف رسید.</p></div>
-    <div class="card"><h2>کانون‌ها کربن بیشتری دارند</h2><p>حدود ۲۸ درصد CO₂ سیاهه در کانون‌های NO₂ است که تنها ده درصد سلول‌ها هستند. با این حال، کانون NO₂ همان کانون کربن نیست.</p></div>
   </div>
 </section>
 
@@ -200,7 +174,7 @@
   </ul></div>
 </section>
 </main>
-<footer><div class="wrap">همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانه کاهش ردپای کربن در شهرهای هوشمند: مطالعه موردی تهران. مرز مناطق در نقشه‌ها: مشارکت‌کنندگان OpenStreetMap.</div></footer>
+<footer><div class="wrap">همجوشی داده‌های چندوجهی برای تحلیل پیش‌بینانه کاهش ردپای کربن در شهرهای هوشمند: مطالعه موردی تهران. مرز مناطق ۲۲گانه تهران از <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> گرفته شده است.</div></footer>
 <div id="tip" role="status"></div>
 
 <script src="data.js"></script>
@@ -382,26 +356,8 @@
     s.innerHTML = B.map(([n, v, c], i) => { const w = v / 44 * (W - 4), y = 6 + i * 68; return `<text x="${W}" y="${y + 12}" direction="rtl" text-anchor="start" style="fill:var(--ink);font-size:15px">${n}: ${nf(v, 1)} میلیون تن</text><rect x="${W - w}" y="${y + 22}" width="${w}" height="22" rx="3" fill="var(${c})"/>`; }).join("");
   }
 
-  // ---------------------------------------------------------------- prediction tab: 1 km cells, districts on top
-  function hotspots() {
-    const h = D.hotspots, mid = css("--land"), lo = css("--blue"), hi = css("--crim"), A = G.aspect, col = v => v < 0 ? mix(mid, lo, -v / 1.6) : mix(mid, hi, v / 1.4);
-    const cut = a => { const s = a.filter(v => v !== null).sort((p, q) => q - p); return s[Math.round(s.length * .1) - 1]; }, co = cut(h.obs), cp = cut(h.pred);
-    const both = ["هر دو", "فقط مشاهده", "فقط پیش‌بینی"], bc = ["--crim", "--gold", "--blue"], cls = i => h.obs[i] === null ? -1 : h.obs[i] >= co ? (h.pred[i] >= cp ? 0 : 1) : h.pred[i] >= cp ? 2 : 3;
-    const draw = (id, f, t, edge) => { const s = $(id), by = {}, j0 = 14, w = 92;                       // from column j0: the west edge is empty
-      h.obs.forEach((v, i) => { if (v === null) return; const c = f(i); (by[c] ??= []).push(`M${((i % h.W + G.hot[1]) * A).toFixed(2)} ${Math.floor(i / h.W) + G.hot[0]}h${(A + .03).toFixed(2)}v1.03h-${(A + .03).toFixed(2)}z`); });
-      s.setAttribute("viewBox", `${(G.hot[1] * A).toFixed(1)} 0 ${(h.W * A).toFixed(1)} ${h.H}`);
-      s.innerHTML = Object.entries(by).map(([c, d]) => `<path d="${d.join("")}" fill="${c}"/>`).join("") + `<path d="${G.paths.join("")}" fill="none" stroke="${edge}" stroke-width=".22"/><rect x="0" y="0" width="200" height="${h.H}" fill="transparent"/>`;
-      hover(s, e => { const [x, y] = at(s, e), i = Math.floor(y) * h.W + Math.floor(x / A) - G.hot[1]; return h.obs[i] == null ? "" : t(i); }); };
-    const q = v => Math.round(v * 5) / 5, say = v => Math.abs(v) < .1 ? "نزدیک میانگین محدوده" : `${nf(v, 1)} انحراف معیار ${v > 0 ? "بیشتر" : "کمتر"} از میانگین`;
-    draw("h-obs", i => col(q(h.obs[i])), i => "مشاهده: " + say(h.obs[i]) + "<br>پیش‌بینی: " + say(h.pred[i]), "var(--card)");
-    draw("h-pred", i => col(q(h.pred[i])), i => "پیش‌بینی: " + say(h.pred[i]) + "<br>مشاهده: " + say(h.obs[i]), "var(--card)");
-    draw("h-both", i => cls(i) === 3 ? "var(--land)" : `var(${bc[cls(i)]})`, i => cls(i) === 3 ? "بیرون از ده درصد بالا" : "در ده درصد بالا: " + both[cls(i)], "var(--card)");
-    $("h-ramp").style.background = `linear-gradient(to left, ${[-1.6, -.8, 0, .7, 1.4].map(col).join()})`;
-    $("h-key").innerHTML = both.map((t, i) => key(`<rect x="4" y="4" width="14" height="14" rx="2" fill="var(${bc[i]})"/>`, t)).join("");
-  }
-
   // ---------------------------------------------------------------- tabs
-  const TABS = { data, pred: hotspots, act: decision };
+  const TABS = { data, act: decision };
   let tab = "act";
   function open(t, focus) {
     tab = TABS[t] ? t : "act";

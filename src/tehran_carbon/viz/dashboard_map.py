@@ -4,10 +4,8 @@
 
 The 22 districts come from OpenStreetMap (docs/thesis/review/source/fig_study_area/osm_bounds.json, as in figure 3-2 of
 the thesis). They are only drawn: every number of the page is computed with the district file of the pipeline.
-Shared borders are simplified together, so neighbours stay joined. One plane for outlines and grid: x and y in cells of
+Shared borders are simplified together, so neighbours stay joined. x and y are in cells of
 the 1/120 degree analysis grid from its north-west corner (50.85 E, 35.95 N); a cell is `aspect` as wide as it is high.
-hot = first row and column of the cropped hotspot grid of data.js in the analysis grid (found by shifting it
-over the cells that have CO2 in both years: only with this shift does every label cell have CO2).
 """
 import json
 import math
@@ -45,14 +43,11 @@ def main():
         c = shapely.maximum_inscribed_circle(big).coords[0]   # the roomiest point of the district
         paths.append(d)
         labels.append(xy(c))
-    out = dict(source=src["source"], aspect=round(aspect, 5), box=[round(v, 2) for v in box], hot=[0, HOT_COL],
-               paths=paths, labels=labels)
+    out = dict(source=src["source"], box=[round(v, 2) for v in box], paths=paths, labels=labels)
     path = ROOT / "docs/dashboard/map.js"
     path.write_text("window.TEHRAN_MAP = " + json.dumps(out, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(path.relative_to(ROOT), f"{path.stat().st_size / 1e3:.0f} kB", out["box"])
 
-
-HOT_COL = 14
 
 if __name__ == "__main__":
     main()

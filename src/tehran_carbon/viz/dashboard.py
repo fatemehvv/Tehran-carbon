@@ -9,7 +9,7 @@ Every number comes from finished runs; nothing is trained:
   base       the static rule the agent starts from, per training year
   districts  the 22 districts on the analysis grid (cropped), for the restriction map
   severity   the day's NO2 severity of each test year
-  hotspots   observed and predicted mean z of the held-out year 1404 (c1404_sage5_v1)
+  hotspots   observed and predicted mean z of the held-out year 1404 (c1404_sage5_v1); not shown on the page (d342)
   inventory  L1 sector totals
 hotspots and inventory do not depend on RQ3: when their runs are registered but not on this machine, the current
 data.js keeps them.
