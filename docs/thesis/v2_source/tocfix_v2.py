@@ -90,6 +90,7 @@ if mode == "structure":
     ref = next(i for i in range(h1, len(E)) if 'w:val="Heading1"' in E[i][3] and ptext(E[i][3]) == "مراجع")
     num = (D / "word/numbering.xml").read_text(encoding="utf-8")
     st0 = re.search(r'<w:num w:numId="44">(?:(?!</w:num>).)*?<w:startOverride w:val="(\d+)"/>', num, flags=re.S)
+    seen = set()
     heads, c = [], [int(st0.group(1)) - 1 if st0 else 0, 0, 0]
     for i in range(h1, ref):
         p = E[i][3]
@@ -97,6 +98,11 @@ if mode == "structure":
         if not lv:
             continue
         lv = int(lv.group(1))
+        own = re.search(r'<w:numId w:val="(\d+)"/>', p) if lv == 1 else None
+        if own and own.group(1) not in seen:   # a chapter heading with a numbering of its own (review copy without chapter 2)
+            seen.add(own.group(1))
+            st = re.search(rf'<w:num w:numId="{own.group(1)}">(?:(?!</w:num>).)*?<w:startOverride w:val="(\d+)"/>', num, flags=re.S)
+            c[0] = int(st.group(1)) - 1 if st else c[0]
         c[lv - 1] += 1
         c[lv:] = [0] * (3 - lv)
         number = (f"فصل {c[0]}: " if lv == 1 else "-".join(str(n) for n in c[:lv]) + "- ").translate(FA)
