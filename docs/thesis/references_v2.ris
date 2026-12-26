@@ -519,21 +519,6 @@ DO  - 10.1111/ecog.02881
 ER  - 
 
 TY  - JOUR
-TI  - Equivalence Tests
-AU  - Daniël Lakens
-PY  - 2017
-T2  - Social Psychological and Personality Science
-VL  - 8
-IS  - 4
-SP  - 355-362
-DO  - 10.1177/1948550617697177
-ER  - 
-
-TY  - GEN
-N1  - S. Holm, "A simple sequentially rejective multiple test procedure," Scandinavian Journal of Statistics, vol. 6, no. 2, pp. 65–70, 1979.
-ER  - 
-
-TY  - JOUR
 TI  - Spatial validation reveals poor predictive performance of large-scale ecological mapping models
 AU  - Pierre Ploton
 AU  - Frédéric Mortier
@@ -798,6 +783,46 @@ UR  - https://arxiv.org/abs/2408.06762
 ER  - 
 
 TY  - JOUR
+TI  - Statistical Emulation of Winter Ambient Fine Particulate Matter Concentrations From Emission Changes in China
+AU  - Luke Conibear
+AU  - Carly L. Reddington
+AU  - Ben J. Silver
+AU  - Ying Chen
+AU  - Christoph Knote
+AU  - Stephen R. Arnold
+AU  - Dominick V. Spracklen
+PY  - 2021
+T2  - GeoHealth
+VL  - 5
+IS  - 5
+SP  - e2021GH000391
+DO  - 10.1029/2021GH000391
+ER  - 
+
+TY  - JOUR
+TI  - From COVID-19 to future electrification: Assessing traffic impacts on air quality by a machine-learning model
+AU  - Jiani Yang
+AU  - Yifan Wen
+AU  - Yuan Wang
+AU  - Shaojun Zhang
+AU  - Joseph P. Pinto
+AU  - Elyse A. Pennington
+AU  - Zhou Wang
+AU  - Ye Wu
+AU  - Stanley P. Sander
+AU  - Jonathan H. Jiang
+AU  - Jiming Hao
+AU  - Yuk L. Yung
+AU  - John H. Seinfeld
+PY  - 2021
+T2  - Proceedings of the National Academy of Sciences
+VL  - 118
+IS  - 26
+SP  - e2102705118
+DO  - 10.1073/pnas.2102705118
+ER  - 
+
+TY  - JOUR
 TI  - Evaluating impacts of traffic regulations in complex mobility systems using scenario-based simulations
 AU  - Arianna Burzacchi
 AU  - Marco Pistore
@@ -940,4 +965,3 @@ ER  -
 TY  - GEN
 N1  - L. Breiman, "Random forests," Machine Learning, vol. 45, no. 1, pp. 5–32, 2001.
 ER  - 
-
