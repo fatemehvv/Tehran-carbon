@@ -128,7 +128,7 @@ def main(F: Path, M: Path) -> None:
     # put together: front matter of the copy, chapter 1, chapters 3 to 5, references, appendices
     p = Ef[section_end_before(xf, Ef, hf[H[0]])][1]
     front = xf[:p]
-    c = "<w:t>فصل‌های سوم و چهارم</w:t>"
+    c = "<w:t>فصل‌های سوم، چهارم و پنجم</w:t>"
     assert front.count(c) == 1
     x2 = front.replace(c, "<w:t>فصل‌های اول، سوم، چهارم و پنجم</w:t>") + block + xf[p:b0] + body
 
